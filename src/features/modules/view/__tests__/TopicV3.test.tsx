@@ -44,17 +44,22 @@ const evaluations = release.evaluations as unknown as Evaluation[];
 
 let mockHub: Record<string, unknown> = {};
 const mockPush = jest.fn();
+const mockUseLessonHub = jest.fn();
+let mockParams: Record<string, string> = { id: 'demo-t1' };
 
 jest.mock('expo-router', () => ({
   useRouter: () => ({ push: mockPush, replace: jest.fn(), back: jest.fn() }),
   useFocusEffect: jest.fn(),
-  useLocalSearchParams: () => ({ id: 'demo-t1' }),
+  useLocalSearchParams: () => mockParams,
 }));
 jest.mock('@/features/modules/viewmodel/useCourses', () => ({
   useCourses: () => ({ activeCatalogId: 'demo' }),
 }));
 jest.mock('@/features/modules/viewmodel/useLessonHub', () => ({
-  useLessonHub: () => mockHub,
+  useLessonHub: (...args: unknown[]) => {
+    mockUseLessonHub(...args);
+    return mockHub;
+  },
 }));
 jest.mock('@/features/auth/viewmodel/useSession', () => ({
   useSession: () => ({ record: jest.fn() }),
@@ -100,6 +105,8 @@ function makeHub(overrides: Record<string, unknown> = {}) {
 
 beforeEach(() => {
   mockPush.mockClear();
+  mockUseLessonHub.mockClear();
+  mockParams = { id: 'demo-t1' };
   makeHub();
 });
 
@@ -115,6 +122,14 @@ describe('TopicScreen', () => {
     expect(getByLabelText('Ejercicios. Pon en práctica lo aprendido')).toBeTruthy();
     expect(getByLabelText('Lecciones. Contenido teórico')).toBeTruthy();
     expect(queryByLabelText('Evaluación. 15 reactivos · Resultados al finalizar')).toBeNull();
+  });
+
+  it('prefiere el catálogo del parámetro sobre el curso activo', () => {
+    mockParams = { id: 'demo-t1', catalog: 'otro' };
+
+    render(<TopicScreen />);
+
+    expect(mockUseLessonHub).toHaveBeenCalledWith('demo-t1', 'otro');
   });
 
   it('abre los ejemplos y ejercicios del subtema', () => {

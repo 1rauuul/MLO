@@ -3,33 +3,55 @@ import { useCallback } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/shared/components/AppText';
-import { PrimaryButton } from '@/shared/components/Buttons';
+import { PrimaryButton, SecondaryButton } from '@/shared/components/Buttons';
 import { EmptyState } from '@/shared/components/EmptyState';
 import { RichContent } from '@/features/modules/view/RichContent';
 import { Screen } from '@/shared/components/Screen';
 import { ScreenHeader } from '@/shared/components/ScreenHeader';
-import { nextLessonHref } from '@/shared/utils/navigation/locationRoutes';
 import { useTheme } from '@/shared/theme/ThemeProvider';
 import { useCatalog } from '@/features/modules/viewmodel/useCatalog';
 import { useExercisesForLesson } from '@/features/exercises/viewmodel/useExerciseEngine';
 import { useLessonContent } from '@/features/modules/viewmodel/useLessonContent';
 import { useModuleProgress } from '@/features/modules/viewmodel/useModuleProgress';
 import { useEvaluationForLesson } from '@/features/evaluations/viewmodel/useQuizEngine';
-import { useLessonCatalogId } from '@/features/classes/viewmodel/useActiveGroup';
+import { useActiveGroup, useLessonCatalogId } from '@/features/classes/viewmodel/useActiveGroup';
 import { useSession } from '@/features/auth/viewmodel/useSession';
 
 export default function LessonDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const lessonId = id ?? null;
   const { lesson, lessonExtras, isLoading, error } = useLessonContent(lessonId);
-  const { exercises } = useExercisesForLesson(lessonId);
-  const { evaluation } = useEvaluationForLesson(lessonId);
   const { markCompleted } = useModuleProgress();
   const lessonCatalogId = useLessonCatalogId(lessonId);
+  const groupId = useActiveGroup(lessonCatalogId);
   const { lessonsByUnit } = useCatalog(lessonCatalogId);
   const { record } = useSession();
   const router = useRouter();
   const { colors, radius, spacing } = useTheme();
+
+  const topicId = lesson ? lesson.topicId ?? `t-${lesson.id}` : null;
+  const topicLessons = lesson
+    ? (lessonsByUnit[lesson.unitId] ?? [])
+        .filter(item => (item.topicId ?? `t-${item.id}`) === topicId)
+        .sort(
+          (a, b) =>
+            a.position - b.position ||
+            a.code.localeCompare(b.code) ||
+            a.id.localeCompare(b.id),
+        )
+    : [];
+  const lessonIndex = lesson ? topicLessons.findIndex(item => item.id === lesson.id) : -1;
+  // Sin catálogo todavía no sabemos si es la última; el default seguro es Terminar → hub.
+  const isLastLesson = lessonIndex !== -1 && lessonIndex === topicLessons.length - 1;
+  // El CMS guarda ejemplos, ejercicios y evaluaciones del subtema con su primera lección.
+  const topicContextLessonId = topicLessons[0]?.id ?? lessonId;
+  const { exercises } = useExercisesForLesson(topicContextLessonId);
+  const { evaluation } = useEvaluationForLesson(
+    topicContextLessonId,
+    null,
+    lessonCatalogId,
+    groupId,
+  );
 
   useFocusEffect(
     useCallback(() => {
@@ -63,31 +85,46 @@ export default function LessonDetailScreen() {
     );
   }
 
-  const firstExercise = exercises[0];
-
-  const finalLabel = firstExercise
-    ? 'Ver ejemplos'
-    : evaluation
-      ? 'Evaluación'
-      : null;
-
-  const goNext = () => {
-    void markCompleted(lesson.id);
-    if (firstExercise) {
-      router.push({ pathname: '/ejemplos', params: { lesson: lesson.id } });
-    } else if (evaluation) {
-      router.push({ pathname: '/evaluacion', params: { lesson: lesson.id } });
-    }
+  const goToTopic = () => {
+    router.dismissTo({
+      pathname: '/tema/[id]',
+      params: { id: lesson.topicId ?? `t-${lesson.id}`, catalog: lessonCatalogId },
+    });
   };
 
-  const finish = () => {
+  const finishToTopic = () => {
     void markCompleted(lesson.id);
-    router.navigate(nextLessonHref(lessonsByUnit[lesson.unitId] ?? [], lesson.id));
+    goToTopic();
+  };
+
+  const continuationLabel = exercises.length > 0
+    ? 'Terminar y seguir a ejemplos'
+    : evaluation
+      ? 'Terminar y seguir a la evaluación'
+      : null;
+
+  const finishToActivity = () => {
+    void markCompleted(lesson.id);
+    if (exercises.length > 0) {
+      router.push({
+        pathname: '/ejemplos',
+        params: { lesson: topicContextLessonId ?? lesson.id },
+      });
+    } else if (evaluation) {
+      router.push({
+        pathname: '/evaluacion',
+        params: {
+          lesson: topicContextLessonId ?? lesson.id,
+          catalog: lessonCatalogId,
+          evaluationId: evaluation.id,
+        },
+      });
+    }
   };
 
   return (
     <Screen>
-      <ScreenHeader onBack={() => router.back()} title="Lecciones" />
+      <ScreenHeader onBack={goToTopic} title="Lecciones" />
 
       <View style={styles.reading}>
         {lesson.eyebrow ? <AppText variant="small">{lesson.eyebrow}</AppText> : null}
@@ -127,10 +164,13 @@ export default function LessonDetailScreen() {
       </View>
 
       <View style={styles.footer}>
-        {finalLabel ? (
-          <PrimaryButton label={finalLabel} onPress={goNext} style={styles.footerButton} />
+        {isLastLesson && continuationLabel ? (
+          <>
+            <PrimaryButton label={continuationLabel} onPress={finishToActivity} />
+            <SecondaryButton label="Regresar a lecciones" onPress={finishToTopic} />
+          </>
         ) : (
-          <PrimaryButton compact label="Terminar" onPress={finish} />
+          <PrimaryButton label="Terminar" onPress={finishToTopic} />
         )}
       </View>
     </Screen>
@@ -140,6 +180,5 @@ export default function LessonDetailScreen() {
 const styles = StyleSheet.create({
   reading: { gap: 12 },
   classExtra: { borderWidth: 1, padding: 14, gap: 4 },
-  footer: { flexDirection: 'row', gap: 12, marginTop: 20 },
-  footerButton: { flex: 1 },
+  footer: { gap: 12, marginTop: 20 },
 });

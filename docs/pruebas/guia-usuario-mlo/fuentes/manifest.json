@@ -1,0 +1,136 @@
+{
+  "referencia_sha256": "4b25cfd8b3b63390247e523c20419bd9745bf169301b928b7d843c1c01616b50",
+  "capitulos": [
+    "Preparar el acceso",
+    "Crear tu cuenta",
+    "Iniciar y cerrar sesión",
+    "Recuperar tu contraseña",
+    "Revisar tu perfil",
+    "Unirte mediante una invitación",
+    "Unirte con el código de la clase",
+    "Comprobar tu incorporación al curso",
+    "Resolver problemas de acceso e incorporación"
+  ],
+  "imagenes": [
+    {
+      "archivo": "2026-11-30-registro-07-cursos.png",
+      "recorte": [
+        0,
+        100,
+        1080,
+        1700
+      ],
+      "descripcion": "Mis cursos antes de incorporarse a una clase."
+    },
+    {
+      "archivo": "2026-11-30-registro-02-datos-correctos.png",
+      "recorte": [
+        0,
+        100,
+        1080,
+        1550
+      ],
+      "descripcion": "Registro de datos personales a la izquierda y confirmación de contraseña a la derecha."
+    },
+    {
+      "archivo": "2026-11-30-registro-04-resultado.png",
+      "recorte": [
+        0,
+        1050,
+        1080,
+        2330
+      ],
+      "descripcion": "Registro de datos personales a la izquierda y confirmación de contraseña a la derecha."
+    },
+    {
+      "archivo": "2026-11-30-sesion-02-login-tras-salir.png",
+      "recorte": [
+        0,
+        350,
+        1080,
+        2150
+      ],
+      "descripcion": "Formulario de acceso con usuario y contraseña."
+    },
+    {
+      "archivo": "2026-11-30-recuperacion-01-correo.png",
+      "recorte": [
+        0,
+        600,
+        1080,
+        2040
+      ],
+      "descripcion": "Solicitud del código por correo y formulario para cambiar la contraseña."
+    },
+    {
+      "archivo": "2026-11-30-recuperacion-03-codigo.png",
+      "recorte": [
+        0,
+        100,
+        1080,
+        2080
+      ],
+      "descripcion": "Solicitud del código por correo y formulario para cambiar la contraseña."
+    },
+    {
+      "archivo": "2026-11-30-registro-06-perfil.png",
+      "recorte": [
+        0,
+        100,
+        1080,
+        2160
+      ],
+      "descripcion": "Perfil con usuario, ajustes de lectura y correo de recuperación."
+    },
+    {
+      "archivo": "2026-11-30-union-14-pagina-bd.png",
+      "recorte": [
+        0,
+        560,
+        1080,
+        2070
+      ],
+      "descripcion": "Página de invitación a la izquierda y aceptación dentro de MLO a la derecha."
+    },
+    {
+      "archivo": "2026-11-30-union-15-abrir-mlo.png",
+      "recorte": [
+        0,
+        100,
+        1080,
+        1050
+      ],
+      "descripcion": "Página de invitación a la izquierda y aceptación dentro de MLO a la derecha."
+    },
+    {
+      "archivo": "2026-11-30-union-08-pantalla-codigo.png",
+      "recorte": [
+        0,
+        100,
+        1080,
+        850
+      ],
+      "descripcion": "Entrada del código a la izquierda y revisión de la clase antes de confirmar a la derecha."
+    },
+    {
+      "archivo": "2026-11-30-union-10-preview.png",
+      "recorte": [
+        0,
+        100,
+        1080,
+        1120
+      ],
+      "descripcion": "Entrada del código a la izquierda y revisión de la clase antes de confirmar a la derecha."
+    },
+    {
+      "archivo": "2026-11-30-union-16-dos-cursos.png",
+      "recorte": [
+        0,
+        100,
+        1080,
+        2170
+      ],
+      "descripcion": "Mis cursos con las incorporaciones a Bases de datos y Diseño UI."
+    }
+  ]
+}

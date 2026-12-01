@@ -271,7 +271,10 @@ export async function applyV3Release(
   const topicUnits = new Map(topics.map(topic => [topic.id, topic.unitId]));
   const firstLesson = new Map<string, string>();
   for (const lesson of [...lessons].sort(
-    (a, b) => a.position - b.position || a.id.localeCompare(b.id),
+    (a, b) =>
+      a.position - b.position ||
+      a.code.localeCompare(b.code) ||
+      a.id.localeCompare(b.id),
   )) {
     if (!firstLesson.has(lesson.topicId)) {
       firstLesson.set(lesson.topicId, lesson.id);
@@ -563,7 +566,10 @@ export async function applyV3GroupRelease(
   const topicUnits = new Map(topics.map(topic => [topic.id, topic.unitId]));
   const firstLesson = new Map<string, string>();
   for (const lesson of [...lessons].sort(
-    (a, b) => a.position - b.position || a.id.localeCompare(b.id),
+    (a, b) =>
+      a.position - b.position ||
+      a.code.localeCompare(b.code) ||
+      a.id.localeCompare(b.id),
   )) {
     if (!firstLesson.has(lesson.topicId)) {
       firstLesson.set(lesson.topicId, lesson.id);

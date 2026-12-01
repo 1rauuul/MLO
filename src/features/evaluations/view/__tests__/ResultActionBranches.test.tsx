@@ -116,6 +116,7 @@ jest.mock('@/features/modules/viewmodel/useLessonContent', () => ({
 }));
 jest.mock('@/features/classes/viewmodel/useActiveGroup', () => ({
   useActiveGroup: () => null,
+  useLessonCatalogId: () => 'base',
 }));
 jest.mock('@/features/exercises/viewmodel/usePracticeEngine', () => ({
   usePracticeEngine: () => ({ phase: 'summary', summary: lessonSummary, review: [] }),

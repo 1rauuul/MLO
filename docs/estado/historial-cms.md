@@ -4,6 +4,96 @@ Registro legible de los cambios del panel y su impacto en la app. El estado deta
 panel vive en el repositorio `mlo-teachers` (`PLAN.md`); los contratos, en
 `mlo-teachers/docs/contracts/`; y la cronología de la app en `linea-de-tiempo.md`.
 
+## 2026-11-30 · Jerarquía `unidad.subtema.lección` y navegación por subtema
+
+> Cambios **en curso y sin commit** en el árbol de trabajo. Los tests nuevos de
+> `lesson-code` pasan (2 en el panel y 3 en la app); la suite completa no se ejecutó.
+
+### Panel (`mlo-teachers`)
+
+- **Código de tres niveles.** `lib/content/lesson-code.ts` centraliza
+  `buildLessonCode(unidad, subtema, lección)` y `renumberLessonCodes`, que renumera por
+  `position`, luego `code` y luego `id`. Test en `lib/content/lesson-code.test.ts`.
+- **Migración.** `20261130000002_lesson_code_hierarchy.sql` renumera las lecciones
+  existentes como `unidad.subtema.lección` con `row_number()` por subtema, sin tocar
+  `content_id` (la identidad y el progreso se conservan).
+- **Alta y reordenamiento.** `createLesson` toma el número de subtema desde
+  `resolveContentTargets` (nuevo campo `topicPosition`) y asigna el siguiente número de
+  lección; `moveUnit`, `moveTopic` y `moveLesson` renumeran los códigos afectados dentro de
+  la misma transacción.
+- **Importación del core.** `applyCourseContent` genera el código desde el número de unidad
+  y la posición del subtema; `import-base.db.test.ts` verifica que toda lección conserva el
+  formato `^\d+\.\d+\.\d+$` al reimportar.
+
+### App (`MLO-Ingenieria-software`)
+
+- **Código visible.** `src/shared/utils/lessonCode.ts` añade `topicCodeOf`, que recorta
+  `1.1.1` a `1.1` para las cabeceras; acepta códigos antiguos de dos niveles y cadenas sin
+  separadores. Test en `src/shared/utils/__tests__/lessonCode.test.ts`.
+- **Navegación por subtema.** Tocar una lección abre siempre el hub del subtema
+  (`/tema/[id]`), sin el caso especial de `1.1`; se eliminaron `nextLessonHref` y el
+  parámetro `from=examples`. El hub acepta `catalog` y normaliza un id de lección a su id
+  de subtema.
+- **Salidas al hub.** Lección, ejercicios y evaluación vuelven con `router.dismissTo` al
+  subtema (con `catalog`), en lugar de navegar a `/` o a la lección anterior.
+- **Fin de lección.** La última lección del subtema ofrece **Terminar y seguir a
+  ejemplos/evaluación** y **Regresar a lecciones**; las demás solo **Terminar**, que vuelve
+  al hub. Los ejercicios y la evaluación se resuelven contra la primera lección del
+  subtema, que es donde el CMS guarda el contenido del tema, y la evaluación recibe
+  catálogo y grupo.
+- **Datos y pruebas.** `applyV3Content` usa `code` como desempate al ordenar lecciones;
+  `versionCode` 15; se actualizaron las pruebas de fin de lección, bloqueo de actividades,
+  hub v3, resultados, ejemplos y rutas.
+
+## 2026-11-30 · Editor por secciones, banco de preguntas y carga de prueba
+
+### Panel (`mlo-teachers`)
+
+- **Rediseño de `/contenido-extra`.** El editor pasa a un armazón por secciones (datos,
+  actividad, solución, destino y revisión) con navegación vertical accesible, barra de
+  guardado fija y resumen del destino. Lección, ejemplo, ejercicio y evaluación comparten
+  el mismo lenguaje visual y conservan la vista previa al lado. Los mockups de escritorio
+  quedan en `mockups/cms-desktop/` (commit `6deb05b`).
+- **Banco de preguntas.** Migración `20261130000000_question_bank.sql`: tabla
+  `question_bank` por docente y subtema, con tipo, enunciado, opciones, respuesta,
+  configuración y explicación. Se pueden guardar preguntas sin crear evaluación y
+  reutilizarlas; las preguntas de evaluaciones existentes también se ofrecen y se
+  deduplican por contenido (`lib/studio.ts`).
+- **Evaluación completa en un editor.** El formulario exige el mínimo de política (10
+  preguntas y 5 ejercicios) y permite más; combina preguntas del banco con preguntas
+  nuevas (guardándolas también en el banco si se marca), rechaza reactivos repetidos y
+  guarda de forma atómica para uno o varios grupos. Los ejercicios heredados se copian al
+  curso del grupo para que cada release sea autocontenido.
+- **Fix de publicación.** Las preguntas se publicaban con ids `q-1…q-N` por evaluación; dos
+  evaluaciones del mismo subtema repetían `q-1` y el validador rechazaba el release. Ahora,
+  si el id ya está ocupado, se prefija con la evaluación (y un sufijo si hiciera falta), y
+  `evaluation.questionIds` usa el mismo id. Test de regresión en `lib/content/v3.test.ts`
+  (commit `cdf053c`).
+- **Carga de prueba y evidencias.** Dos cursos nuevos (Bases de datos y Diseño UI) con 2
+  unidades y 4 subtemas cada uno, seis lecciones por curso, 40 ejercicios (20 por banco,
+  cinco por formato), seis ejemplos, 28 preguntas de banco por curso, cuatro evaluaciones
+  de 14 preguntas y 8 ejercicios, imágenes y videos. Los cuatro grupos QA quedaron
+  publicados en v1; se enviaron invitaciones y el mismo alumno se unió a los dos grupos
+  QA-A (BD por enlace, UI por código). Inventario en
+  `evidencias/prueba-2026-11-30/INVENTARIO.md` y guía de usuario en
+  `evidencias/prueba-2026-11-30/guia-usuario-cms/`.
+- **Verificación.** `npm test` con 198 pruebas, `npx tsc --noEmit` y `npm run lint` sin
+  errores. **Pendiente:** desplegar `cdf053c` a producción; mientras el CMS desplegado siga
+  con el código anterior, una nueva publicación desde ahí repetirá el error de ids.
+
+### App (`MLO-Ingenieria-software`)
+
+- **Nombre visible.** `app.json` pasa a **MLO CINVESTAV**; se mantienen `versionCode` 14 y
+  los iconos de curso en `assets/course-icons/` (commit `b375c7d`).
+- **Pruebas manuales en dispositivo.** Capturas del registro, recuperación de contraseña,
+  cierre y entrada de sesión y unión a grupo en `docs/pruebas/`. La biblioteca muestra los
+  dos grupos unidos; queda comprobar dentro del curso que el release descargado pinta las
+  unidades (las tarjetas de la captura marcan 0 unidades).
+
+> Estado al registrar esta entrada: el lote del 30 nov está commiteado en el CMS
+> (`6deb05b`, `cdf053c`) y en la app (`b375c7d`). Las evidencias del CMS y `docs/pruebas/`
+> de la app siguen sin commit.
+
 ## 2026-11-27 · Iconos de curso y rediseño de la experiencia
 
 ### Panel (`mlo-teachers`)
@@ -38,8 +128,8 @@ panel vive en el repositorio `mlo-teachers` (`PLAN.md`); los contratos, en
   `remote_courses.level`; `versionCode` 14.
 - **Verificación.** 615 pruebas Jest, `tsc` y `lint` limpios.
 
-> Estado al registrar esta entrada: los dos repos tienen cambios **sin commit** de esta
-> iteración (iconos de curso en el CMS y rediseño en la app); no se hizo commit ni push.
+> Estado al registrar esta entrada: los dos repos tenían cambios **sin commit** de esta
+> iteración; se confirmaron el 27 nov en `72da478` (CMS) y `b375c7d` (app).
 
 ## 2026-11-26 · Cierre pre-deadline: API v3 única, migraciones registradas y CI
 

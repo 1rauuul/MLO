@@ -112,14 +112,10 @@ export default function ModulesScreen() {
     router.push({ pathname: '/tema/[id]', params: { id: topic.id } });
   };
   const openLesson = (lesson: Lesson) => {
-    if (lesson.code === '1.1') {
-      router.push({ pathname: '/lecciones/[id]', params: { id: lesson.id } });
-    } else {
-      router.push({
-        pathname: '/tema/[id]',
-        params: { id: lesson.topicId ?? `t-${lesson.id}` },
-      });
-    }
+    router.push({
+      pathname: '/tema/[id]',
+      params: { id: lesson.topicId ?? `t-${lesson.id}` },
+    });
   };
 
   const handleContinue = () => {

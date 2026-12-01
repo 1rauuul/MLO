@@ -1,4 +1,5 @@
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
+import { topicCodeOf } from '@/shared/utils/lessonCode';
 import { useCallback, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -25,14 +26,16 @@ import { useLessonContent } from '@/features/modules/viewmodel/useLessonContent'
 import { usePracticeEngine } from '@/features/exercises/viewmodel/usePracticeEngine';
 import { useSession } from '@/features/auth/viewmodel/useSession';
 import { useExitGuard } from '@/shared/hooks/useExitGuard';
+import { useLessonCatalogId } from '@/features/classes/viewmodel/useActiveGroup';
 
 function formatPoints(value: number): string {
   return Number(value.toFixed(1)).toString();
 }
 
 export default function PracticeScreen() {
-  const { lesson: lessonParam, from } = useLocalSearchParams<{ lesson?: string; from?: string }>();
+  const { lesson: lessonParam } = useLocalSearchParams<{ lesson?: string }>();
   const { lesson } = useLessonContent(lessonParam ?? null);
+  const lessonCatalogId = useLessonCatalogId(lessonParam ?? null);
   const engine = usePracticeEngine(lessonParam ?? null);
   const { record } = useSession();
   const router = useRouter();
@@ -56,9 +59,15 @@ export default function PracticeScreen() {
   );
 
   const goBack = () => {
-    // Si venimos de ejemplos, ese flujo ya terminó: se sale al hub, no a ejemplos.
-    if (from === 'examples') {
-      router.navigate('/');
+    const hubId = lesson?.topicId ?? lessonParam;
+    if (hubId) {
+      router.dismissTo({
+        pathname: '/tema/[id]',
+        params: {
+          id: hubId,
+          ...(lesson ? { catalog: lessonCatalogId } : {}),
+        },
+      });
       return;
     }
     router.back();
@@ -92,7 +101,7 @@ export default function PracticeScreen() {
 
     return (
       <Screen>
-        <ScreenHeader onBack={goBack} eyebrow={lesson ? `Tema ${lesson.code}` : 'Ejercicios'} title="Resultado" />
+        <ScreenHeader onBack={goBack} eyebrow={lesson ? `Tema ${topicCodeOf(lesson.code)}` : 'Ejercicios'} title="Resultado" />
         <ResultScoreCard
           eyebrow="Puntaje de ejercicios"
           percent={percent}
@@ -201,7 +210,7 @@ export default function PracticeScreen() {
   if (engine.isLoading) {
     return (
       <Screen>
-        <ScreenHeader onBack={goBack} eyebrow={lesson ? `Tema ${lesson.code}` : 'Ejercicios'} title="Ejercicios" />
+        <ScreenHeader onBack={goBack} eyebrow={lesson ? `Tema ${topicCodeOf(lesson.code)}` : 'Ejercicios'} title="Ejercicios" />
         <EmptyState loading title="Cargando" message="Preparando los ejercicios del tema." />
       </Screen>
     );
@@ -210,7 +219,7 @@ export default function PracticeScreen() {
   if (engine.items.length === 0 || !engine.current) {
     return (
       <Screen>
-        <ScreenHeader onBack={goBack} eyebrow={lesson ? `Tema ${lesson.code}` : 'Ejercicios'} title="Ejercicios" />
+        <ScreenHeader onBack={goBack} eyebrow={lesson ? `Tema ${topicCodeOf(lesson.code)}` : 'Ejercicios'} title="Ejercicios" />
         <EmptyState title="Sin ejercicios" message="Este tema aún no tiene ejercicios." />
       </Screen>
     );
@@ -225,7 +234,7 @@ export default function PracticeScreen() {
     <Screen keyboardAvoiding>
       <ScreenHeader
         onBack={handleBack}
-        eyebrow={lesson ? `Tema ${lesson.code} · ${TYPE_LABELS[exercise.type] ?? exercise.type}` : (TYPE_LABELS[exercise.type] ?? exercise.type)}
+        eyebrow={lesson ? `Tema ${topicCodeOf(lesson.code)} · ${TYPE_LABELS[exercise.type] ?? exercise.type}` : (TYPE_LABELS[exercise.type] ?? exercise.type)}
         title="Ejercicios"
         trailing={`${engine.index + 1}/${engine.total}`}
       />

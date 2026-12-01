@@ -11,6 +11,7 @@ import { ScreenHeader } from '@/shared/components/ScreenHeader';
 import { useExamplesEngine } from '@/features/examples/viewmodel/useExamplesEngine';
 import { useLessonContent } from '@/features/modules/viewmodel/useLessonContent';
 import { useSession } from '@/features/auth/viewmodel/useSession';
+import { topicCodeOf } from '@/shared/utils/lessonCode';
 
 export default function ExamplesScreen() {
   const { lesson: lessonParam } = useLocalSearchParams<{ lesson?: string }>();
@@ -20,7 +21,7 @@ export default function ExamplesScreen() {
   const router = useRouter();
   const [finished, setFinished] = useState(false);
   const [draw, setDraw] = useState(0);
-  const goExercises = () => router.replace({ pathname: '/ejercicios', params: { lesson: lessonParam, from: 'examples' } });
+  const goExercises = () => router.replace({ pathname: '/ejercicios', params: { lesson: lessonParam } });
   const redraw = () => { setFinished(false); setDraw(current => current + 1); engine.redraw(); };
 
   useFocusEffect(
@@ -39,7 +40,7 @@ export default function ExamplesScreen() {
   const header = (
     <ScreenHeader
       onBack={() => router.back()}
-      eyebrow={lesson ? `Tema ${lesson.code}` : 'Ejemplos'}
+      eyebrow={lesson ? `Tema ${topicCodeOf(lesson.code)}` : 'Ejemplos'}
       title="Ejemplos guiados"
     />
   );

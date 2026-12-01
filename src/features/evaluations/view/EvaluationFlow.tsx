@@ -115,6 +115,17 @@ export default function EvaluationFlow() {
     restartEvaluation();
     confirmExitGuard();
   }, [restartEvaluation, confirmExitGuard]);
+  const goToTopic = () => {
+    const hubId = lesson ? lesson.topicId ?? `t-${lesson.id}` : lessonParam;
+    if (!hubId) {
+      router.back();
+      return;
+    }
+    router.dismissTo({
+      pathname: '/tema/[id]',
+      params: { id: hubId, catalog: catalogId },
+    });
+  };
   // Un contenido nuevo no debe reemplazar los reactivos de una evaluación abierta.
   useBlockContentUpdates(started && engine.phase === 'running');
 
@@ -147,6 +158,7 @@ export default function EvaluationFlow() {
   if (!isLoading && (!evaluation || engine.total === 0)) {
     return (
       <Screen>
+        <ScreenHeader onBack={() => router.back()} eyebrow="Evaluación" title="Sin evaluación" />
         <EmptyState
           title="Sin evaluación"
           message={error ?? 'Este tema aún no tiene evaluación. Se agregará en una próxima actualización.'}
@@ -237,9 +249,9 @@ export default function EvaluationFlow() {
             />
           ) : null}
           {recommendation !== 'none' && lessonParam ? (
-            <SecondaryButton label="Volver al subtema" onPress={() => lesson ? router.navigate({ pathname: '/tema/[id]', params: { id: lesson.topicId ?? `t-${lesson.id}` } }) : router.navigate('/')} />
+            <SecondaryButton label="Volver al subtema" onPress={goToTopic} />
           ) : (
-            <PrimaryButton label="Volver al subtema" onPress={() => lesson ? router.navigate({ pathname: '/tema/[id]', params: { id: lesson.topicId ?? `t-${lesson.id}` } }) : router.navigate('/')} />
+            <PrimaryButton label="Volver al subtema" onPress={goToTopic} />
           )}
           <SecondaryButton label="Reintentar evaluación" onPress={engine.restart} />
         </View>

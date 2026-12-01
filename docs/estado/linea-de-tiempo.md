@@ -6,7 +6,7 @@ del usuario, 6 090 mensajes en total) entre el 21 de septiembre y el 13 de novie
 (base local de OpenCode), contrastadas con los 37 commits del historial de git. Las fechas son
 locales (America/Mexico_City).  
 **Corte:** 13 de noviembre de 2026.  
-**Actualización:** 27 de noviembre de 2026 (iconos de curso y rediseño de la experiencia).  
+**Actualización:** 30 de noviembre de 2026 (editor por secciones, banco de preguntas, fix de publicación, carga de prueba y jerarquía de códigos).  
 **Historial del CMS:** [`historial-cms.md`](./historial-cms.md).
 
 ## Resumen por fases
@@ -416,31 +416,79 @@ contrato v3 con los bloques nuevos.
 - **Datos locales.** `DATABASE_VERSION` 25 (`remote_courses.icon/level`); `versionCode` 14;
   iconos en `assets/course-icons/`.
 - **Verificación.** CMS 188 pruebas unitarias + 13 de base, `lint`, `tsc` y build; app 615
-  pruebas Jest, `tsc` y lint. Sin commit ni push de esta iteración.
+  pruebas Jest, `tsc` y lint. El lote se confirmó el 27 nov en `72da478` (CMS) y `b375c7d`
+  (app).
+
+### 30 nov — Editor de contenido, banco de preguntas y unión de alumnos
+
+- **Editor de contenido.** El CMS rehace `/contenido-extra` por secciones (datos, actividad,
+  solución, destino y revisión), con barra de guardado fija, banco de preguntas
+  reutilizables (`question_bank`, migración `20261130000000_question_bank.sql`) y un editor
+  de evaluación completa (mínimo 10 preguntas y 5 ejercicios; combina banco y preguntas
+  nuevas y guarda de forma atómica en varios grupos).
+- **Publicación.** Se corrigió el id de las preguntas del release v3: dos evaluaciones podían
+  repetir `q-1` y bloqueaban la publicación; ahora se prefija con la evaluación.
+  `lib/content/v3.test.ts` cubre el caso.
+- **Carga de prueba.** Dos cursos (Bases de datos y Diseño UI) con 2 unidades y 4 subtemas,
+  seis lecciones por curso, 40 ejercicios, seis ejemplos, 28 preguntas de banco por curso y
+  cuatro evaluaciones de 14 preguntas y 8 ejercicios; imágenes y videos. Los cuatro grupos
+  QA quedaron en v1.
+- **Invitaciones y unión.** Se enviaron invitaciones a `tehuacan.tecnm.mx` (una quedó usada y
+  otra pendiente); el mismo alumno se unió a los dos grupos QA-A, uno por enlace y otro por
+  código. La entrega del correo no se pudo confirmar: Outlook la envió a «Correo no
+  deseado».
+- **App.** `app.json` pasa a **MLO CINVESTAV** con `versionCode` 14; se conservaron capturas
+  del registro, recuperación de contraseña, sesión y unión en `docs/pruebas/`. La biblioteca
+  muestra los dos grupos unidos; queda comprobar dentro del curso que el release descargado
+  pinta las unidades (las tarjetas marcan 0 unidades en la captura).
+- **Pendiente.** Desplegar `cdf053c` a producción (el CMS desplegado aún repite el error de
+  ids) y probar el contenido del release dentro de la app MLO (lecciones, ejercicios y
+  evaluación).
+
+### 30 nov — Jerarquía de códigos y navegación por subtema (sin commit)
+
+- **CMS.** `lib/content/lesson-code.ts` centraliza el código `unidad.subtema.lección`; la
+  migración `20261130000002_lesson_code_hierarchy.sql` renumera las lecciones existentes sin
+  tocar `content_id`, y el alta, la importación del core y los movimientos de unidad, tema y
+  lección recalculan los códigos (con test de regresión).
+- **App.** `topicCodeOf` recorta `1.1.1` a `1.1` para las cabeceras; tocar una lección abre
+  siempre el hub del subtema y las salidas usan `dismissTo` al hub con su catálogo. La
+  última lección del subtema ofrece **Terminar y seguir a ejemplos/evaluación** y
+  **Regresar a lecciones**; las demás solo **Terminar** (vuelve al hub). Los ejercicios y
+  la evaluación se leen desde la primera lección del subtema. `versionCode` 15.
+- **Estado.** Cambios **sin commit** en ambos repos; los tests nuevos de `lesson-code`
+  pasan (2 en el panel y 3 en la app) y la suite completa sigue pendiente.
 
 ## Estado del repositorio
 
-- App en `b30c597` («UI rework», 27 nov) más el lote sin commit de iconos de curso, tarjetas,
-  progreso por subtema y resultados; `DATABASE_VERSION` 25 y `versionCode` 14.
-- CMS en `846050d` («UI buttons position in grupos/id», 27 nov) más el cambio sin commit de
-  iconos de curso; migración `20261127000000_course_icon.sql` aplicada.
+- App en `b375c7d` («UI rework and change name», 27 nov) más el lote sin commit de
+  jerarquía de códigos y navegación por subtema; `DATABASE_VERSION` 25 y `versionCode` 15.
+- CMS en `cdf053c` («Fix publish Id», 30 nov); el editor y el banco de preguntas están en
+  `6deb05b`, y la jerarquía de códigos (`lib/content/lesson-code.ts` y migración
+  `20261130000002_lesson_code_hierarchy.sql`) sigue sin commit.
+- Las evidencias `evidencias/prueba-2026-11-30/` y `docs/pruebas/` siguen sin commit.
+- Fix de ids de preguntas probado (198 pruebas), pero **sin desplegar** a producción.
 - Contrato v3 con `icon`/`level` en la lista de cursos; la descripción del curso se publica
   en el release v3.
-- Sin commit ni push de esta iteración al registrar esta entrada.
 
 ## Pendientes señalados en las propias sesiones
 
 - Probar en dispositivo el rediseño: iconos de curso, tarjetas, progreso por subtema,
   resultados y feedback de actividades.
-- Generar y validar un APK con `versionCode` 14, además de los perfiles EAS `preview` y
+- Generar y validar un APK con `versionCode` 15, además de los perfiles EAS `preview` y
   `production`.
-- Commitear y subir el lote pendiente de ambos repos (iconos de curso y rediseño de la app).
-- Probar en dispositivo el flujo completo de cuentas: registrar, avanzar, sincronizar, borrar
-  datos, entrar y restaurar; vincular una cuenta antigua; sin red después de entrar; token
-  caducado; límite de intentos.
+- Desplegar el fix de ids (`cdf053c`) y el editor del CMS a producción (Vercel/Git).
+- Comprobar que la migración `20261130000002_lesson_code_hierarchy.sql` está aplicada en la
+  base y probar la renumeración al mover unidades, subtemas y lecciones.
+- Probar la navegación lección → hub → ejercicios/evaluación y el regreso al subtema.
+- Revisar en la app que el release de los grupos unidos pinte las unidades; la biblioteca
+  quedó en 0 unidades en la captura del 30 nov.
+- Completar en dispositivo el flujo de cuentas: sincronizar, borrar datos, entrar y
+  restaurar; vincular una cuenta antigua; sin red después de entrar; token caducado; límite
+  de intentos.
 - Probar en dispositivo la migración del token de SQLite a SecureStore.
 - Generar y validar un build EAS `preview` y uno `production` (no se han generado).
-- Recuperación y cambio de contraseña quedaron fuera de alcance; tampoco hay merge de progreso
+- El cambio de contraseña desde el perfil quedó fuera de alcance; tampoco hay merge de progreso
   entre dispositivos (gana la última escritura).
 - Probar en dispositivo la portada, **Salir del curso** y la lección de una sola pantalla.
 - Probar en dispositivo la sincronización de imágenes (offline) y el reproductor de YouTube con

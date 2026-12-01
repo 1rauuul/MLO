@@ -52,9 +52,10 @@ function ActivityRow({
 }
 
 export default function TopicHubScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, catalog } = useLocalSearchParams<{ id: string; catalog?: string }>();
   const topicId = id ?? null;
   const { activeCatalogId } = useCourses();
+  const hubCatalogId = catalog ?? activeCatalogId;
   const {
     topic,
     unit,
@@ -68,7 +69,7 @@ export default function TopicHubScreen() {
     isLoading,
     error,
     refresh,
-  } = useLessonHub(topicId, activeCatalogId);
+  } = useLessonHub(topicId, hubCatalogId);
   const { record } = useSession();
   const router = useRouter();
   const { colors, radius, mode } = useTheme();
@@ -94,6 +95,13 @@ export default function TopicHubScreen() {
     }
   }, [topic, contextLesson, record]);
 
+  // Un hub abierto por id de lección pasa a su id de subtema para que dismissTo lo encuentre.
+  useEffect(() => {
+    if (topic && topicId !== topic.id) {
+      router.setParams({ id: topic.id, catalog: hubCatalogId });
+    }
+  }, [topic, topicId, hubCatalogId, router]);
+
   if (isLoading) {
     return (
       <Screen>
@@ -105,6 +113,7 @@ export default function TopicHubScreen() {
   if (error) {
     return (
       <Screen>
+        <ScreenHeader onBack={() => router.back()} title="Subtema" />
         <EmptyState title="No se pudo cargar" message={error} />
       </Screen>
     );
@@ -113,6 +122,7 @@ export default function TopicHubScreen() {
   if (!topic) {
     return (
       <Screen>
+        <ScreenHeader onBack={() => router.back()} title="Subtema" />
         <EmptyState title="Subtema no encontrado" message="Este subtema ya no está disponible." />
       </Screen>
     );

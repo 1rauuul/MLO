@@ -30,6 +30,7 @@ interface CapturedActivityProps {
 const mockBack = jest.fn();
 const mockNavigate = jest.fn();
 const mockPush = jest.fn();
+const mockDismissTo = jest.fn();
 const mockMarkCompleted = jest.fn();
 const mockRecord = jest.fn(async () => {});
 const noneSummary: PracticeSummary = { total: 0, correct: 0, accuracy: 1, byType: {}, byQuestion: [] };
@@ -68,7 +69,13 @@ const fillQuestion: Question = {
 jest.mock('expo-sqlite', () => ({ useSQLiteContext: () => ({}) }));
 jest.mock('expo-router', () => ({
   useLocalSearchParams: () => mockParams,
-  useRouter: () => ({ back: mockBack, navigate: mockNavigate, push: mockPush, replace: jest.fn() }),
+  useRouter: () => ({
+    back: mockBack,
+    navigate: mockNavigate,
+    push: mockPush,
+    replace: jest.fn(),
+    dismissTo: mockDismissTo,
+  }),
   useNavigation: () => ({
     addListener: jest.fn(() => () => {}),
     setOptions: jest.fn(),
@@ -126,10 +133,11 @@ jest.mock('@/shared/theme/ThemeProvider', () => ({
 }));
 jest.mock('@/shared/hooks/useReducedMotion', () => ({ useReducedMotion: () => true }));
 jest.mock('@/features/modules/viewmodel/useLessonContent', () => ({
-  useLessonContent: () => ({ lesson: { id: 'lesson-2', code: '2.1', title: 'Tema 2' } }),
+  useLessonContent: () => mockLessonContent,
 }));
 jest.mock('@/features/classes/viewmodel/useActiveGroup', () => ({
   useActiveGroup: () => null,
+  useLessonCatalogId: () => 'base',
 }));
 jest.mock('@/features/modules/viewmodel/useModuleProgress', () => ({
   useModuleProgress: () => ({ markCompleted: mockMarkCompleted }),
@@ -294,6 +302,11 @@ const makeEvaluationEngine = (answered: boolean): EvaluationEngine => ({
 });
 
 let mockParams: Record<string, string> = { lesson: 'lesson-2' };
+let mockLessonContent: {
+  lesson: { id: string; topicId: string; code: string; title: string } | null;
+} = {
+  lesson: { id: 'lesson-2', topicId: 'topic-2', code: '2.1', title: 'Tema 2' },
+};
 let mockActivityViewReal = false;
 let mockCapturedActivityProps: CapturedActivityProps | null = null;
 let mockQuestion: Question = fillQuestion;
@@ -306,9 +319,13 @@ beforeEach(() => {
   mockBack.mockClear();
   mockNavigate.mockClear();
   mockPush.mockClear();
+  mockDismissTo.mockClear();
   mockMarkCompleted.mockClear();
   mockRecord.mockClear();
   mockParams = { lesson: 'lesson-2' };
+  mockLessonContent = {
+    lesson: { id: 'lesson-2', topicId: 'topic-2', code: '2.1', title: 'Tema 2' },
+  };
   mockActivityViewReal = false;
   mockCapturedActivityProps = null;
   mockQuestion = fillQuestion;
@@ -596,14 +613,31 @@ describe('Ejercicios screen wiring', () => {
     expect(mockCapturedActivityProps?.locked).toBe(false);
   });
 
-  it('sale al hub al abandonar ejercicios si vino de ejemplos', () => {
-    mockParams = { lesson: 'lesson-2', from: 'examples' };
+  it('sale al hub al abandonar ejercicios', () => {
     const { getByRole } = render(<PracticeScreen />);
 
     fireEvent.press(getByRole('button', { name: 'Volver' }));
     fireEvent.press(getByRole('button', { name: 'Salir' }));
 
-    expect(mockNavigate).toHaveBeenCalledWith('/');
+    expect(mockDismissTo).toHaveBeenCalledWith({
+      pathname: '/tema/[id]',
+      params: { id: 'topic-2', catalog: 'base' },
+    });
+    expect(mockNavigate).not.toHaveBeenCalledWith('/');
+    expect(mockBack).not.toHaveBeenCalled();
+  });
+
+  it('vuelve al hub con el id de la ruta mientras la lección carga', () => {
+    mockLessonContent = { lesson: null };
+    const { getByRole } = render(<PracticeScreen />);
+
+    fireEvent.press(getByRole('button', { name: 'Volver' }));
+    fireEvent.press(getByRole('button', { name: 'Salir' }));
+
+    expect(mockDismissTo).toHaveBeenCalledWith({
+      pathname: '/tema/[id]',
+      params: { id: 'lesson-2' },
+    });
     expect(mockBack).not.toHaveBeenCalled();
   });
 });

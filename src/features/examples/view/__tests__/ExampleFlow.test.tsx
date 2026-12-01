@@ -166,7 +166,7 @@ describe('Ejemplos sequential flow', () => {
     fireEvent.press(getByRole('button', { name: 'Continuar a ejercicios' }));
     expect(mockReplace).toHaveBeenCalledWith({
       pathname: '/ejercicios',
-      params: { lesson: 'lesson-2', from: 'examples' },
+      params: { lesson: 'lesson-2' },
     });
     expect(mockPush).not.toHaveBeenCalled();
   });
