@@ -167,6 +167,7 @@ describe('restoreAccountState', () => {
       moduleProgress: [],
       attempts: [],
       evaluationResults: [],
+      practiceResults: [],
       exampleState: [],
       lastLocation: null,
     });

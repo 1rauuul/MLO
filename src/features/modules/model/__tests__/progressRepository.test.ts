@@ -96,6 +96,7 @@ describe('progressRepository', () => {
       expect(deleted).toEqual([
         expect.stringContaining('DELETE FROM module_progress'),
         expect.stringContaining('DELETE FROM evaluation_results'),
+        expect.stringContaining('DELETE FROM practice_results'),
         expect.stringContaining('DELETE FROM attempts'),
         expect.stringContaining('DELETE FROM example_state'),
         expect.stringContaining('DELETE FROM last_location'),

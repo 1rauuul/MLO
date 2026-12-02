@@ -1,9 +1,8 @@
-import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams, useRouter, type Href } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/shared/components/AppText';
-import { Chevron } from '@/shared/components/Chevron';
 import { EmptyState } from '@/shared/components/EmptyState';
 import { Screen } from '@/shared/components/Screen';
 import { ScreenHeader } from '@/shared/components/ScreenHeader';
@@ -13,6 +12,7 @@ import { useTheme } from '@/shared/theme/ThemeProvider';
 import { learningAccents } from '@/shared/theme/tokens';
 import { useLessonHub } from '@/features/modules/viewmodel/useLessonHub';
 import { useCourses } from '@/features/modules/viewmodel/useCourses';
+import { usePracticeHistory } from '@/features/exercises/viewmodel/usePracticeResults';
 import { useSession } from '@/features/auth/viewmodel/useSession';
 import type { IconName } from '@/shared/components/Icon';
 
@@ -24,31 +24,6 @@ interface HubAction {
   accent: string;
   onPress: () => void;
   status?: string;
-}
-
-function ActivityRow({
-  label,
-  detail,
-  onPress,
-}: {
-  label: string;
-  detail: string;
-  onPress: () => void;
-}) {
-  const { colors, radius } = useTheme();
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={`${label}: ${detail}`}
-      onPress={onPress}
-      style={[styles.activityRow, { borderColor: colors.line, borderRadius: radius.control }]}>
-      <View style={styles.flex}>
-        <AppText variant="eyebrow">{label}</AppText>
-        <AppText weight="600">{detail}</AppText>
-      </View>
-      <Chevron direction="right" size={16} color={colors.muted} strokeWidth={2.2} />
-    </Pressable>
-  );
 }
 
 export default function TopicHubScreen() {
@@ -64,7 +39,7 @@ export default function TopicHubScreen() {
     exercises,
     evaluations,
     completed,
-    completionMap = {},
+    readMap = {},
     progress,
     isLoading,
     error,
@@ -74,16 +49,18 @@ export default function TopicHubScreen() {
   const router = useRouter();
   const { colors, radius, mode } = useTheme();
   const accents = learningAccents[mode ?? 'dark'];
-  const [showLessons, setShowLessons] = useState(true);
-  const [showEvaluations, setShowEvaluations] = useState(true);
+  const [showLessons, setShowLessons] = useState(false);
+
+  const contextLesson = lessons[0]?.id ?? null;
+  const { results: practiceRounds, refresh: refreshPracticeRounds } = usePracticeHistory(contextLesson);
 
   useFocusEffect(
     useCallback(() => {
       void refresh();
-    }, [refresh]),
+      void refreshPracticeRounds();
+    }, [refresh, refreshPracticeRounds]),
   );
 
-  const contextLesson = lessons[0]?.id ?? null;
   useEffect(() => {
     if (topic && contextLesson) {
       record({
@@ -102,6 +79,14 @@ export default function TopicHubScreen() {
     }
   }, [topic, topicId, hubCatalogId, router]);
 
+  const goBack = () => {
+    if (hubCatalogId) {
+      router.dismissTo({ pathname: '/curso/[id]', params: { id: hubCatalogId } });
+      return;
+    }
+    router.back();
+  };
+
   if (isLoading) {
     return (
       <Screen>
@@ -113,7 +98,7 @@ export default function TopicHubScreen() {
   if (error) {
     return (
       <Screen>
-        <ScreenHeader onBack={() => router.back()} title="Subtema" />
+        <ScreenHeader onBack={goBack} title="Subtema" />
         <EmptyState title="No se pudo cargar" message={error} />
       </Screen>
     );
@@ -122,25 +107,17 @@ export default function TopicHubScreen() {
   if (!topic) {
     return (
       <Screen>
-        <ScreenHeader onBack={() => router.back()} title="Subtema" />
+        <ScreenHeader onBack={goBack} title="Subtema" />
         <EmptyState title="Subtema no encontrado" message="Este subtema ya no está disponible." />
       </Screen>
     );
   }
 
-  const go = (pathname: '/ejemplos' | '/ejercicios' | '/evaluacion', evaluationId?: string) => {
+  const go = (pathname: '/ejemplos') => {
     if (contextLesson) {
-      router.push({
-        pathname,
-        params: {
-          lesson: contextLesson,
-          ...(evaluationId ? { evaluationId } : {}),
-          ...(evaluationId && activeCatalogId ? { catalog: activeCatalogId } : {}),
-        },
-      });
+      router.push({ pathname, params: { lesson: contextLesson } });
     }
   };
-
   const actions: HubAction[] = [];
   if (lessons.length > 0) {
     actions.push({
@@ -154,10 +131,15 @@ export default function TopicHubScreen() {
           : progress.lessons.state === 'in-progress'
             ? `En progreso · ${progress.lessons.done} de ${progress.lessons.total}`
             : 'Pendiente'
-        : `${lessons.filter(lesson => completionMap[lesson.id]).length} de ${lessons.length} lecciones completadas`,
+        : `${lessons.filter(lesson => readMap[lesson.id]).length} de ${lessons.length} lecciones leídas`,
       accent: accents.lesson,
-      onPress: () => lessons.length > 1 ? setShowLessons(current => !current) :
-        router.push({ pathname: '/lecciones/[id]', params: { id: lessons[0]!.id } }),
+      onPress: () => {
+        if (lessons.length === 1) {
+          router.push({ pathname: '/lecciones/[id]', params: { id: lessons[0]!.id } });
+          return;
+        }
+        setShowLessons(current => !current);
+      },
     });
   }
   if (contextLesson && examples.length > 0) {
@@ -185,7 +167,15 @@ export default function TopicHubScreen() {
             : 'Pendiente'
         : `${exercises.length} ejercicios`,
       accent: accents.exercises,
-      onPress: () => go('/ejercicios'),
+      onPress: () => {
+        if (practiceRounds.length > 0) {
+          router.push(
+            `/ejercicios/historial?lesson=${encodeURIComponent(contextLesson)}` as Href,
+          );
+          return;
+        }
+        router.push({ pathname: '/ejercicios', params: { lesson: contextLesson } });
+      },
     });
   }
   if (contextLesson && evaluations.length > 0) {
@@ -193,12 +183,16 @@ export default function TopicHubScreen() {
       key: 'eval',
       icon: 'eval',
       label: 'Evaluación',
-      note: evaluations.length === 1 ? '15 reactivos · Resultados al finalizar' : `${evaluations.length} evaluaciones disponibles`,
+      note: `${evaluations.length} ${evaluations.length === 1 ? 'evaluación disponible' : 'evaluaciones disponibles'}`,
       status: progress?.evaluation.score != null
         ? `Mejor resultado: ${progress.evaluation.score}%`
         : 'Pendiente',
       accent: accents.evaluation,
-      onPress: () => evaluations.length > 1 ? setShowEvaluations(current => !current) : go('/evaluacion', evaluations[0]!.id),
+      onPress: () =>
+        router.push({
+          pathname: '/tema/[id]/evaluaciones',
+          params: { id: topic.id, ...(hubCatalogId ? { catalog: hubCatalogId } : {}) },
+        } as never),
     });
   }
 
@@ -211,7 +205,7 @@ export default function TopicHubScreen() {
   return (
     <Screen contentStyle={styles.content}>
       <ScreenHeader
-        onBack={() => router.back()}
+        onBack={goBack}
         eyebrow={unit ? `Unidad ${unit.number} · Subtema` : 'Subtema'}
         title={topic.title}
         stacked
@@ -258,6 +252,9 @@ export default function TopicHubScreen() {
                 accent={action.accent}
                 onPress={action.onPress}
                 status={action.status}
+                expanded={
+                  action.key === 'lesson' && lessons.length > 1 ? showLessons : undefined
+                }
               />
               {action.key === 'lesson' && lessons.length > 1 && showLessons ? (
                 <View style={styles.list}>
@@ -265,22 +262,10 @@ export default function TopicHubScreen() {
                     <SubtopicRow
                       key={lesson.id}
                       lesson={lesson}
-                      completed={!!completionMap[lesson.id]}
+                      completed={!!readMap[lesson.id]}
                       onPress={() =>
                         router.push({ pathname: '/lecciones/[id]', params: { id: lesson.id } })
                       }
-                    />
-                  ))}
-                </View>
-              ) : null}
-              {action.key === 'eval' && evaluations.length > 1 && showEvaluations ? (
-                <View style={styles.list}>
-                  {evaluations.map(evaluation => (
-                    <ActivityRow
-                      key={evaluation.id}
-                      label="Evaluación"
-                      detail={evaluation.title}
-                      onPress={() => go('/evaluacion', evaluation.id)}
                     />
                   ))}
                 </View>
@@ -312,11 +297,4 @@ const styles = StyleSheet.create({
   grid: { gap: 12 },
   summary: { marginBottom: 20 },
   list: { gap: 10 },
-  activityRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    padding: 14,
-    borderWidth: 1,
-  },
 });

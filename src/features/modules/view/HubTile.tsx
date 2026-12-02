@@ -14,9 +14,18 @@ interface HubTileProps {
   accent: string;
   onPress: () => void;
   status?: string;
+  expanded?: boolean;
 }
 
-export function HubTile({ icon, label, note, accent, onPress, status }: HubTileProps) {
+export function HubTile({
+  icon,
+  label,
+  note,
+  accent,
+  onPress,
+  status,
+  expanded,
+}: HubTileProps) {
   const { colors, radius } = useTheme();
   const reduced = useReducedMotion();
 
@@ -24,6 +33,7 @@ export function HubTile({ icon, label, note, accent, onPress, status }: HubTileP
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={`${label}. ${note}`}
+      accessibilityState={expanded === undefined ? undefined : { expanded }}
       onPress={onPress}
       style={({ pressed }) => [
         styles.tile,
@@ -44,7 +54,11 @@ export function HubTile({ icon, label, note, accent, onPress, status }: HubTileP
         <AppText variant="small">{note}</AppText>
         {status ? <AppText variant="small" color={accent} weight="600">{status}</AppText> : null}
       </View>
-      <Chevron direction="right" size={20} color={colors.muted} />
+      <Chevron
+        direction={expanded === undefined ? 'right' : expanded ? 'up' : 'down'}
+        size={20}
+        color={colors.muted}
+      />
     </Pressable>
   );
 }

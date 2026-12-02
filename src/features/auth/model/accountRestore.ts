@@ -22,6 +22,7 @@ function emptyProgress(): ProgressBackup {
     moduleProgress: [],
     attempts: [],
     evaluationResults: [],
+    practiceResults: [],
     exampleState: [],
     lastLocation: null,
   };

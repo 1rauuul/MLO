@@ -22,6 +22,7 @@ export function progressHasData(backup: ProgressBackup): boolean {
     backup.moduleProgress.length > 0 ||
     backup.attempts.length > 0 ||
     backup.evaluationResults.length > 0 ||
+    (backup.practiceResults?.length ?? 0) > 0 ||
     backup.exampleState.length > 0 ||
     backup.lastLocation !== null
   );

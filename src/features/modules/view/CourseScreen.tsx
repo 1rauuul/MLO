@@ -62,7 +62,7 @@ export default function CourseScreen() {
       </Pressable>
     ) : undefined;
   const header = (
-    <ScreenHeader onBack={() => router.back()} title="Inicio" action={menuButton} />
+    <ScreenHeader onBack={() => router.back()} title="Curso" action={menuButton} />
   );
 
   if (!catalogId) {

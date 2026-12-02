@@ -2,7 +2,7 @@ import { usePathname, useRouter } from 'expo-router';
 
 import { runOrGuardExit } from '@/shared/services/navigation/exitGuard';
 import { isSubtopicPath, topicHref } from '@/shared/utils/navigation/locationRoutes';
-import { homeTabForRoute, type HomeTab } from '@/shared/utils/navigation/tabRoutes';
+import { homeTabForRoute, tabRoot, type HomeTab } from '@/shared/utils/navigation/tabRoutes';
 import { useSession } from '@/features/auth/viewmodel/useSession';
 
 import { BottomTabBar } from '@/shared/components/BottomTabBar';
@@ -34,7 +34,15 @@ export function AppTabBar({ routeName, onNavigateTab, bottomInset }: AppTabBarPr
   return (
     <BottomTabBar
       active={homeTabForRoute(routeName)}
-      onChange={tab => runOrGuardExit(() => onNavigateTab(tab))}
+      onChange={tab =>
+        runOrGuardExit(() => {
+          if (tab === homeTabForRoute(routeName)) {
+            router.dismissTo(tabRoot(tab));
+            return;
+          }
+          onNavigateTab(tab);
+        })
+      }
       bottomInset={bottomInset}
     />
   );

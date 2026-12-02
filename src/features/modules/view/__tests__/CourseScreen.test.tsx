@@ -108,7 +108,7 @@ describe('CourseScreen', () => {
   it('muestra el curso, sus unidades y el avance de cada subtema', () => {
     const { getByText, getByLabelText, queryByText } = render(<CourseScreen />);
 
-    expect(getByText('Inicio')).toBeTruthy();
+    expect(getByText('Curso')).toBeTruthy();
     expect(getByText('Ingeniería de Software')).toBeTruthy();
     expect(getByText('Curso base')).toBeTruthy();
     expect(getByText('Nivel Fundamental')).toBeTruthy();

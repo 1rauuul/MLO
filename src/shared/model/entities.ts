@@ -194,6 +194,16 @@ export interface EvaluationResult {
   createdAt: string;
 }
 
+/** Resultado agregado de un sorteo de práctica completado. */
+export interface PracticeResult {
+  id: number;
+  lessonId: string;
+  score: number;
+  correctCount: number;
+  totalCount: number;
+  createdAt: string;
+}
+
 export interface Account {
   id: number;
   username: string;

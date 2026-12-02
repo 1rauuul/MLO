@@ -30,6 +30,15 @@ export interface BackupAttempt {
   createdAt: string;
 }
 
+export interface BackupPracticeResult {
+  lessonId: string;
+  score: number;
+  correctCount: number;
+  totalCount: number;
+  detail: string;
+  createdAt: string;
+}
+
 export interface BackupExampleState {
   lessonId: string;
   payload: ExampleState;
@@ -62,6 +71,8 @@ export interface ProgressBackup {
     totalCount: number;
     createdAt: string;
   }[];
+  /** Historial de sorteos; opcional para respaldos anteriores a esta versión. */
+  practiceResults?: BackupPracticeResult[];
   exampleState: BackupExampleState[];
   lastLocation: BackupLastLocation | null;
 }
@@ -185,6 +196,25 @@ export function parseProgressBackup(raw: string): ProgressBackup {
     throw new Error('Los resultados del respaldo no son válidos.');
   }
 
+  const practiceResults = value.practiceResults;
+  if (practiceResults !== undefined) {
+    if (
+      !Array.isArray(practiceResults) ||
+      !practiceResults.every(
+        item =>
+          isRecord(item) &&
+          isString(item.lessonId) &&
+          isNumber(item.score) &&
+          isNumber(item.correctCount) &&
+          isNumber(item.totalCount) &&
+          isString(item.detail) &&
+          isString(item.createdAt),
+      )
+    ) {
+      throw new Error('El historial de práctica del respaldo no es válido.');
+    }
+  }
+
   const isV2 = version >= 2;
   const exampleState = isV2 ? value.exampleState : [];
   if (
@@ -263,6 +293,14 @@ export function parseProgressBackup(raw: string): ProgressBackup {
     moduleProgress: moduleProgress as ProgressBackup['moduleProgress'],
     attempts: attempts.map(parseAttempt),
     evaluationResults: evaluationResults as ProgressBackup['evaluationResults'],
+    practiceResults: ((practiceResults ?? []) as BackupPracticeResult[]).map(item => ({
+      lessonId: item.lessonId,
+      score: item.score,
+      correctCount: item.correctCount,
+      totalCount: item.totalCount,
+      detail: item.detail,
+      createdAt: item.createdAt,
+    })),
     exampleState: (exampleState as BackupExampleState[]).map(item => ({
       lessonId: item.lessonId,
       payload: parseExampleState(item.payload),

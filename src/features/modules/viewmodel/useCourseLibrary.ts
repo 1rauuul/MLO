@@ -12,9 +12,9 @@ import { useRepositories } from '@/shared/services/data/DataProvider';
 export interface CourseLibraryEntry {
   catalogId: string;
   title: string;
+  icon?: string;
   /** Nivel de la primera unidad del curso, según el CMS. */
   level?: string;
-  description?: string;
   unitCount?: number;
   /** Lecciones completadas sobre el total del curso. */
   percent: number;
@@ -98,11 +98,12 @@ export function useCourseLibrary(): CourseLibraryResult {
       .map(course => {
         const className = classByCourse.get(course.catalogId) ?? null;
         const level = course.level?.trim();
+        const icon = course.icon?.trim();
         return {
           catalogId: course.catalogId,
           title: displayCourseTitle(course),
+          ...(icon ? { icon } : {}),
           ...(level ? { level } : {}),
-          ...(course.description?.trim() ? { description: course.description.trim() } : {}),
           ...(unitCounts[course.catalogId] !== undefined ? { unitCount: unitCounts[course.catalogId] } : {}),
           percent: percents[course.catalogId] ?? 0,
           className,

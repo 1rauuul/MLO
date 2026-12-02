@@ -39,6 +39,11 @@ import {
 } from '@/features/examples/model/exampleRepository';
 import { insertAttempt, selectAttemptsByLesson } from '@/features/exercises/model/attemptRepository';
 import {
+  insertPracticeResult,
+  selectPracticeResultById,
+  selectPracticeResultsByLesson,
+} from '@/features/exercises/model/practiceResultRepository';
+import {
   removeAccountClass,
   saveAccountClass,
   selectAccountClasses,
@@ -199,6 +204,29 @@ export function createRepositories(db: SQLiteDatabase) {
       ) => insertAttempt(db, accountId, source, itemId, itemType, lessonId, correct, score),
       selectAttemptsByLesson: (accountId: number, lessonId: string) =>
         selectAttemptsByLesson(db, accountId, lessonId),
+    },
+    practiceResults: {
+      insert: (
+        accountId: number,
+        lessonId: string,
+        score: number,
+        correctCount: number,
+        totalCount: number,
+        detail: string,
+      ) =>
+        insertPracticeResult(
+          db,
+          accountId,
+          lessonId,
+          score,
+          correctCount,
+          totalCount,
+          detail,
+        ),
+      selectByLesson: (accountId: number, lessonId: string) =>
+        selectPracticeResultsByLesson(db, accountId, lessonId),
+      selectById: (accountId: number, id: number) =>
+        selectPracticeResultById(db, accountId, id),
     },
     exampleState: {
       selectExampleState: (accountId: number, lessonId: string) =>

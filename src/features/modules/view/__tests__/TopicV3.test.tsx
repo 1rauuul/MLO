@@ -44,11 +44,17 @@ const evaluations = release.evaluations as unknown as Evaluation[];
 
 let mockHub: Record<string, unknown> = {};
 const mockPush = jest.fn();
+const mockDismissTo = jest.fn();
 const mockUseLessonHub = jest.fn();
 let mockParams: Record<string, string> = { id: 'demo-t1' };
 
 jest.mock('expo-router', () => ({
-  useRouter: () => ({ push: mockPush, replace: jest.fn(), back: jest.fn() }),
+  useRouter: () => ({
+    push: mockPush,
+    replace: jest.fn(),
+    back: jest.fn(),
+    dismissTo: mockDismissTo,
+  }),
   useFocusEffect: jest.fn(),
   useLocalSearchParams: () => mockParams,
 }));
@@ -63,6 +69,15 @@ jest.mock('@/features/modules/viewmodel/useLessonHub', () => ({
 }));
 jest.mock('@/features/auth/viewmodel/useSession', () => ({
   useSession: () => ({ record: jest.fn() }),
+}));
+let mockRounds: unknown[] = [];
+jest.mock('@/features/exercises/viewmodel/usePracticeResults', () => ({
+  usePracticeHistory: () => ({
+    results: mockRounds,
+    isLoading: false,
+    error: null,
+    refresh: jest.fn(),
+  }),
 }));
 jest.mock('@/shared/hooks/useReducedMotion', () => ({ useReducedMotion: () => true }));
 jest.mock('@/shared/theme/ThemeProvider', () => ({
@@ -105,8 +120,10 @@ function makeHub(overrides: Record<string, unknown> = {}) {
 
 beforeEach(() => {
   mockPush.mockClear();
+  mockDismissTo.mockClear();
   mockUseLessonHub.mockClear();
   mockParams = { id: 'demo-t1' };
+  mockRounds = [];
   makeHub();
 });
 
@@ -121,7 +138,7 @@ describe('TopicScreen', () => {
     expect(getByLabelText('Ejemplos. Demostración y acompañamiento')).toBeTruthy();
     expect(getByLabelText('Ejercicios. Pon en práctica lo aprendido')).toBeTruthy();
     expect(getByLabelText('Lecciones. Contenido teórico')).toBeTruthy();
-    expect(queryByLabelText('Evaluación. 15 reactivos · Resultados al finalizar')).toBeNull();
+    expect(queryByLabelText('Evaluación. 1 evaluación disponible')).toBeNull();
   });
 
   it('prefiere el catálogo del parámetro sobre el curso activo', () => {
@@ -130,6 +147,27 @@ describe('TopicScreen', () => {
     render(<TopicScreen />);
 
     expect(mockUseLessonHub).toHaveBeenCalledWith('demo-t1', 'otro');
+  });
+
+  it('marca la lección leída aunque sus actividades del subtema sigan pendientes', () => {
+    const first = lessons[0]!;
+    makeHub({ readMap: { [first.id]: true } });
+
+    const { getByLabelText } = render(<TopicScreen />);
+
+    fireEvent.press(getByLabelText('Lecciones. Contenido teórico'));
+    expect(getByLabelText(`${first.code} ${first.title}, completado`)).toBeTruthy();
+  });
+
+  it('vuelve al curso, no a Inicio, desde el hub', () => {
+    const { getByRole } = render(<TopicScreen />);
+
+    fireEvent.press(getByRole('button', { name: 'Volver' }));
+
+    expect(mockDismissTo).toHaveBeenCalledWith({
+      pathname: '/curso/[id]',
+      params: { id: 'demo' },
+    });
   });
 
   it('abre los ejemplos y ejercicios del subtema', () => {
@@ -148,22 +186,67 @@ describe('TopicScreen', () => {
     });
   });
 
-  it('lista las lecciones y evaluaciones cuando hay más de una', () => {
-    const { getByText, getByLabelText } = render(<TopicScreen />);
+  it('abre el historial cuando ya se terminó una ronda', () => {
+    mockRounds = [
+      {
+        id: 1,
+        lessonId: 'demo-l1.1',
+        score: 80,
+        correctCount: 8,
+        totalCount: 10,
+        createdAt: '2026-12-01T10:30:00.000Z',
+      },
+    ];
 
-    expect(getByText('Primera lección')).toBeTruthy();
-    expect(getByText('Segunda lección')).toBeTruthy();
-    expect(getByText('Evaluación uno')).toBeTruthy();
-    expect(getByText('Evaluación dos')).toBeTruthy();
+    const { getByLabelText } = render(<TopicScreen />);
 
-    fireEvent.press(getByLabelText('Evaluación: Evaluación dos'));
-    expect(mockPush).toHaveBeenCalledWith({
-      pathname: '/evaluacion',
-      params: { lesson: 'demo-l1.1', evaluationId: 'demo-ev2', catalog: 'demo' },
+    fireEvent.press(getByLabelText('Ejercicios. Pon en práctica lo aprendido'));
+    expect(mockPush).toHaveBeenCalledWith('/ejercicios/historial?lesson=demo-l1.1');
+  });
+
+  it('expande y colapsa la lista de lecciones', () => {
+    const first = lessons[0]!;
+    const second = lessons[1]!;
+    makeHub({
+      lessons: [
+        { ...first, code: '1.1.1' },
+        { ...second, code: '1.1.2' },
+      ],
+    });
+
+    const { getByLabelText, queryByLabelText } = render(<TopicScreen />);
+
+    expect(queryByLabelText('1.1.1 Primera lección')).toBeNull();
+    expect(getByLabelText('Lecciones. Contenido teórico').props.accessibilityState).toEqual({
+      expanded: false,
+    });
+
+    fireEvent.press(getByLabelText('Lecciones. Contenido teórico'));
+
+    expect(getByLabelText('1.1.1 Primera lección')).toBeTruthy();
+    expect(getByLabelText('1.1.2 Segunda lección')).toBeTruthy();
+    expect(getByLabelText('Lecciones. Contenido teórico').props.accessibilityState).toEqual({
+      expanded: true,
+    });
+
+    fireEvent.press(getByLabelText('Lecciones. Contenido teórico'));
+    expect(queryByLabelText('1.1.1 Primera lección')).toBeNull();
+    expect(getByLabelText('Lecciones. Contenido teórico').props.accessibilityState).toEqual({
+      expanded: false,
     });
   });
 
-  it('abre directo la única lección y la única evaluación', () => {
+  it('abre la pantalla de evaluaciones del subtema', () => {
+    const { getByLabelText } = render(<TopicScreen />);
+
+    fireEvent.press(getByLabelText('Evaluación. 2 evaluaciones disponibles'));
+    expect(mockPush).toHaveBeenCalledWith({
+      pathname: '/tema/[id]/evaluaciones',
+      params: { id: 'demo-t1', catalog: 'demo' },
+    });
+  });
+
+  it('abre directo la única lección', () => {
     makeHub({ lessons: [lessons[0]], evaluations: [evaluations[0]] });
 
     const { getByLabelText, queryByText } = render(<TopicScreen />);
@@ -173,12 +256,6 @@ describe('TopicScreen', () => {
     expect(mockPush).toHaveBeenCalledWith({
       pathname: '/lecciones/[id]',
       params: { id: 'demo-l1.1' },
-    });
-
-    fireEvent.press(getByLabelText('Evaluación. 15 reactivos · Resultados al finalizar'));
-    expect(mockPush).toHaveBeenCalledWith({
-      pathname: '/evaluacion',
-      params: { lesson: 'demo-l1.1', evaluationId: 'demo-ev1', catalog: 'demo' },
     });
   });
 

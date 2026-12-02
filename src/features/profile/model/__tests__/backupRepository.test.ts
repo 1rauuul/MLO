@@ -33,6 +33,16 @@ describe('replaceProgressFromBackup', () => {
       moduleProgress: [],
       attempts: [],
       evaluationResults: [],
+      practiceResults: [
+        {
+          lessonId: 'l1.2',
+          score: 41,
+          correctCount: 4.1,
+          totalCount: 10,
+          detail: '{"summary":{}}',
+          createdAt: '2026-10-15T00:00:00.000Z',
+        },
+      ],
       exampleState: [
         {
           lessonId: 'l1.2',
@@ -56,7 +66,9 @@ describe('replaceProgressFromBackup', () => {
 
     const statements = runAsync.mock.calls.map(call => String(call[0]));
     expect(statements.filter(statement => statement.includes('DELETE FROM example_state'))).toHaveLength(1);
+    expect(statements.filter(statement => statement.includes('DELETE FROM practice_results'))).toHaveLength(1);
     expect(statements.filter(statement => statement.includes('DELETE FROM last_location'))).toHaveLength(1);
+    expect(statements.some(statement => statement.includes('INSERT INTO practice_results'))).toBe(true);
     expect(statements.some(statement => statement.includes('INSERT INTO example_state'))).toBe(true);
     expect(statements.some(statement => statement.includes('INSERT INTO last_location'))).toBe(true);
     expect(statements.some(statement => statement.includes('UPDATE accounts SET external_key'))).toBe(true);
@@ -126,6 +138,18 @@ describe('selectProgressBackup', () => {
             },
           ];
         }
+        if (sql.includes('practice_results')) {
+          return [
+            {
+              lesson_id: 'l1.2',
+              score: 41,
+              correct_count: 4.1,
+              total_count: 10,
+              detail: '{"summary":{}}',
+              created_at: '2026-01-01',
+            },
+          ];
+        }
         if (sql.includes('example_state')) {
           return [
             {
@@ -191,6 +215,14 @@ describe('selectProgressBackup', () => {
       correct: false,
       scoreCorrect: 3,
       scoreTotal: 4,
+      createdAt: '2026-01-01',
+    });
+    expect(backup.practiceResults?.[0]).toEqual({
+      lessonId: 'l1.2',
+      score: 41,
+      correctCount: 4.1,
+      totalCount: 10,
+      detail: '{"summary":{}}',
       createdAt: '2026-01-01',
     });
     expect(backup.exampleState[0]?.payload.drawExerciseIds).toEqual(['b']);

@@ -2,6 +2,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/shared/components/AppText';
 import { Chevron } from '@/shared/components/Chevron';
+import { CourseIcon } from '@/shared/components/CourseIcon';
 import { useTheme } from '@/shared/theme/ThemeProvider';
 import { initials } from '@/features/auth/viewmodel/auth.logic';
 import type { CourseLibraryEntry } from '@/features/modules/viewmodel/useCourseLibrary';
@@ -48,9 +49,13 @@ export function CourseCard({
       ]}>
       <View style={styles.header}>
         <View style={[styles.badge, { backgroundColor: colors.soft, borderRadius: radius.control }]}>
-          <AppText color={colors.primary} weight="700">
-            {initials(entry.title)}
-          </AppText>
+          {entry.icon ? (
+            <CourseIcon name={entry.icon} color={colors.primary} size={22} />
+          ) : (
+            <AppText color={colors.primary} weight="700">
+              {initials(entry.title)}
+            </AppText>
+          )}
         </View>
         <View style={styles.copy}>
           <View style={styles.titleRow}>
@@ -62,11 +67,6 @@ export function CourseCard({
           {group ? (
             <AppText variant="small" style={metadataStyle} numberOfLines={1}>
               {group}
-            </AppText>
-          ) : null}
-          {entry.description ? (
-            <AppText variant="small" style={metadataStyle} numberOfLines={2}>
-              {entry.description}
             </AppText>
           ) : null}
           {level ? (

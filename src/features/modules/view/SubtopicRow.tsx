@@ -39,7 +39,7 @@ export function SubtopicRow({ lesson, completed, onPress, inline = false }: Subt
         pressed && !reduced ? (inline ? { opacity: 0.65 } : { transform: [{ scale: 0.99 }] }) : null,
       ]}>
       <View style={[styles.code, { backgroundColor: colors.soft, borderRadius: radius.control }]}>
-        <AppText variant="code" color={accent}>
+        <AppText variant="code" color={accent} numberOfLines={1}>
           {lesson.code}
         </AppText>
       </View>
@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   code: {
-    width: 44,
+    width: 60,
     height: 34,
     alignItems: 'center',
     justifyContent: 'center',

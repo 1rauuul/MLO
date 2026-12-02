@@ -28,7 +28,13 @@ export function ResultScoreCard({ eyebrow, percent, detail, title }: ResultScore
     <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.line, borderRadius: radius.card }]}>
       <AppText variant="eyebrow">{eyebrow}</AppText>
       <View style={styles.ring}>
-        <ProgressRing value={safePercent} size={148} color={color} label={`${safePercent}%`} />
+        <ProgressRing
+          value={safePercent}
+          size={148}
+          color={color}
+          label={`${safePercent}%`}
+          strokeWidth={5}
+        />
       </View>
       {title ? (
         <AppText variant="heading" center>

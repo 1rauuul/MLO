@@ -33,6 +33,7 @@ const mockPush = jest.fn();
 const mockDismissTo = jest.fn();
 const mockMarkCompleted = jest.fn();
 const mockRecord = jest.fn(async () => {});
+const mockRecordPractice = jest.fn(async () => {});
 const noneSummary: PracticeSummary = { total: 0, correct: 0, accuracy: 1, byType: {}, byQuestion: [] };
 const fillExercise: Exercise = {
   id: 'fill-1',
@@ -144,6 +145,9 @@ jest.mock('@/features/modules/viewmodel/useModuleProgress', () => ({
 }));
 jest.mock('@/features/exercises/viewmodel/usePracticeEngine', () => ({
   usePracticeEngine: () => mockPracticeEngine,
+}));
+jest.mock('@/features/exercises/viewmodel/usePracticeResults', () => ({
+  useRecordPracticeResult: () => mockRecordPractice,
 }));
 jest.mock('@/features/evaluations/viewmodel/useQuizEngine', () => ({
   useEvaluationForLesson: () => ({
@@ -322,6 +326,7 @@ beforeEach(() => {
   mockDismissTo.mockClear();
   mockMarkCompleted.mockClear();
   mockRecord.mockClear();
+  mockRecordPractice.mockClear();
   mockParams = { lesson: 'lesson-2' };
   mockLessonContent = {
     lesson: { id: 'lesson-2', topicId: 'topic-2', code: '2.1', title: 'Tema 2' },
@@ -611,6 +616,26 @@ describe('Ejercicios screen wiring', () => {
     render(<PracticeScreen />);
 
     expect(mockCapturedActivityProps?.locked).toBe(false);
+  });
+
+  it('guarda el sorteo una sola vez al llegar al resumen', () => {
+    mockPracticeEngine = {
+      ...makePracticeEngine(false),
+      phase: 'summary',
+      summary: {
+        total: 2,
+        correct: 1,
+        accuracy: 0.5,
+        byType: { fill: { total: 2, correct: 1 } },
+        byTopic: {},
+        byQuestion: [],
+      },
+    };
+    const { rerender } = render(<PracticeScreen />);
+
+    expect(mockRecordPractice).toHaveBeenCalledTimes(1);
+    rerender(<PracticeScreen />);
+    expect(mockRecordPractice).toHaveBeenCalledTimes(1);
   });
 
   it('sale al hub al abandonar ejercicios', () => {

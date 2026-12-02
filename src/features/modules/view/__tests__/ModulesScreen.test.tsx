@@ -1,6 +1,7 @@
 import { fireEvent, render, waitFor } from '@testing-library/react-native';
 
 import ModulesScreen from '@/features/modules/view/ModulesScreen';
+import { initials } from '@/features/auth/viewmodel/auth.logic';
 
 const mockPush = jest.fn();
 const mockNavigate = jest.fn();
@@ -35,6 +36,12 @@ jest.mock('@/features/modules/viewmodel/useCatalog', () => ({ useCatalog: () => 
 jest.mock('@/features/modules/viewmodel/useCourseLibrary', () => ({
   useCourseLibrary: () => mockLibrary,
 }));
+jest.mock('@/shared/components/CourseIcon', () => {
+  const { Text: MockText } = jest.requireActual('react-native') as typeof import('react-native');
+  return {
+    CourseIcon: ({ name }: { name?: string }) => <MockText>{`icon:${name ?? ''}`}</MockText>,
+  };
+});
 jest.mock('@/shared/services/data/dataMode', () => ({ isHybrid: () => true }));
 jest.mock('@/shared/hooks/useReducedMotion', () => ({ useReducedMotion: () => true }));
 jest.mock('@/shared/theme/ThemeProvider', () => ({
@@ -110,6 +117,8 @@ const entries = [
   {
     catalogId: 'demo',
     title: 'Diseño de experiencias',
+    description: 'Descripción larga del curso',
+    icon: 'database',
     level: 'Fundamental',
     percent: 25,
     className: 'QA Fase 6',
@@ -153,6 +162,9 @@ describe('ModulesScreen', () => {
     expect(getByText('Mis cursos')).toBeTruthy();
     expect(queryByText('Tu biblioteca')).toBeNull();
     expect(queryByText('02')).toBeNull();
+    expect(queryByText('Descripción larga del curso')).toBeNull();
+    expect(getByText('icon:database')).toBeTruthy();
+    expect(getByText(initials('Ingeniería de Software'))).toBeTruthy();
     expect(getByText('Diseño de experiencias')).toBeTruthy();
     expect(getByText('QA Fase 6')).toBeTruthy();
     expect(getByText('Nivel: Fundamental')).toBeTruthy();

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { useRepositories } from '@/shared/services/data/DataProvider';
 import type {
@@ -24,6 +24,7 @@ interface TopicHubResult {
   evaluations: Evaluation[];
   completed: boolean;
   completionMap: Record<string, boolean>;
+  readMap: Record<string, boolean>;
   progress: TopicProgress | null;
   isLoading: boolean;
   error: string | null;
@@ -44,6 +45,7 @@ export function useLessonHub(
     exercises: exerciseRepository,
     evaluations,
     attempts,
+    progress: progressRepository,
   } = useRepositories();
   const { account } = useAuth();
   const { units, completionMap, activeGroupId, refresh } = useCatalog(catalogId);
@@ -52,6 +54,7 @@ export function useLessonHub(
   const [examples, setExamples] = useState<Example[]>([]);
   const [exercises, setExercises] = useState<Exercise[]>([]);
   const [evaluationsByTopic, setEvaluationsByTopic] = useState<Evaluation[]>([]);
+  const [readMap, setReadMap] = useState<Record<string, boolean>>({});
   const [progress, setProgress] = useState<TopicProgress | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -63,6 +66,7 @@ export function useLessonHub(
       setExamples([]);
       setExercises([]);
       setEvaluationsByTopic([]);
+      setReadMap({});
       setProgress(null);
       setIsLoading(false);
       return;
@@ -87,6 +91,7 @@ export function useLessonHub(
             setExamples([]);
             setExercises([]);
             setEvaluationsByTopic([]);
+            setReadMap({});
             setProgress(null);
           }
           return;
@@ -99,7 +104,13 @@ export function useLessonHub(
             evaluations.selectEvaluationsByTopic(loadedTopic.id, catalogId, activeGroupId),
           ]);
         let loadedProgress: TopicProgress | null = null;
+        let loadedReadMap: Record<string, boolean> = {};
         if (account) {
+          try {
+            loadedReadMap = await progressRepository.selectProgressMap(account.id, catalogId);
+          } catch {
+            // La lectura es lo mínimo para marcar lecciones; si falla, el resto sigue.
+          }
           try {
             const [attemptGroups, evaluationScores] = await Promise.all([
               Promise.all(
@@ -109,7 +120,7 @@ export function useLessonHub(
             ]);
             loadedProgress = computeTopicProgress({
               lessonIds: loadedLessons.map(lesson => lesson.id),
-              completionMap,
+              completionMap: loadedReadMap,
               exercises: loadedExercises,
               attempts: attemptGroups.flat(),
               evaluationScores,
@@ -127,6 +138,7 @@ export function useLessonHub(
         setExamples(loadedExamples);
         setExercises(loadedExercises);
         setEvaluationsByTopic(loadedEvaluations);
+        setReadMap(loadedReadMap);
         setProgress(loadedProgress);
       } catch {
         if (active) {
@@ -147,6 +159,7 @@ export function useLessonHub(
     exerciseRepository,
     evaluations,
     attempts,
+    progressRepository,
     account,
     topicId,
     catalogId,
@@ -158,7 +171,7 @@ export function useLessonHub(
   const completed =
     lessonsByTopic.length > 0 &&
     lessonsByTopic.every(lesson => !!completionMap[lesson.id]);
-  const lessonsDone = lessonsByTopic.filter(lesson => !!completionMap[lesson.id]).length;
+  const lessonsDone = lessonsByTopic.filter(lesson => !!readMap[lesson.id]).length;
 
   return {
     topic,
@@ -169,6 +182,7 @@ export function useLessonHub(
     evaluations: evaluationsByTopic,
     completed,
     completionMap,
+    readMap,
     progress: progress
       ? { ...progress, lessons: topicSection(lessonsDone, lessonsByTopic.length) }
       : null,

@@ -550,6 +550,27 @@ export async function migrateAndSeed(db: SQLiteDatabase): Promise<void> {
     version = 25;
   }
 
+  if (version < 26) {
+    await db.withTransactionAsync(async () => {
+      await db.execAsync(`
+        CREATE TABLE IF NOT EXISTS practice_results (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          account_id INTEGER NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+          lesson_id TEXT NOT NULL REFERENCES lessons(id) ON DELETE CASCADE,
+          score INTEGER NOT NULL,
+          correct_count REAL NOT NULL,
+          total_count REAL NOT NULL,
+          detail TEXT NOT NULL DEFAULT '{}',
+          created_at TEXT NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS idx_practice_results_account_lesson
+          ON practice_results(account_id, lesson_id, created_at);
+      `);
+      await db.execAsync('PRAGMA user_version = 26');
+    });
+    version = 26;
+  }
+
   await db.withTransactionAsync(() => backfillLegacyTopics(db));
   await applyStoredV3Content(db);
 }

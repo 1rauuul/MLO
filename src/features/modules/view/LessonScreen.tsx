@@ -92,8 +92,8 @@ export default function LessonDetailScreen() {
     });
   };
 
-  const finishToTopic = () => {
-    void markCompleted(lesson.id);
+  const finishToTopic = async () => {
+    await markCompleted(lesson.id);
     goToTopic();
   };
 
@@ -103,8 +103,8 @@ export default function LessonDetailScreen() {
       ? 'Terminar y seguir a la evaluación'
       : null;
 
-  const finishToActivity = () => {
-    void markCompleted(lesson.id);
+  const finishToActivity = async () => {
+    await markCompleted(lesson.id);
     if (exercises.length > 0) {
       router.push({
         pathname: '/ejemplos',

@@ -88,6 +88,44 @@ describe('parseProgressBackup', () => {
     expect(backup.attempts[0]?.scoreCorrect).toBe(3);
   });
 
+  it('acepta y normaliza el historial de práctica', () => {
+    const backup = parse({
+      ...v2Backup,
+      version: 5,
+      practiceResults: [
+        {
+          lessonId: 'l1.2',
+          score: 41,
+          correctCount: 4.1,
+          totalCount: 10,
+          detail: '{"summary":{}}',
+          createdAt: '2026-12-01',
+        },
+      ],
+    });
+
+    expect(backup.practiceResults).toEqual([
+      {
+        lessonId: 'l1.2',
+        score: 41,
+        correctCount: 4.1,
+        totalCount: 10,
+        detail: '{"summary":{}}',
+        createdAt: '2026-12-01',
+      },
+    ]);
+  });
+
+  it('rechaza un historial de práctica incompleto', () => {
+    expect(() =>
+      parse({
+        ...v2Backup,
+        version: 5,
+        practiceResults: [{ lessonId: 'l1.2' }],
+      }),
+    ).toThrow('El historial de práctica del respaldo no es válido.');
+  });
+
   it('los respaldos v4 importan sus clases como curso base', () => {
     const backup = parse({
       ...v2Backup,

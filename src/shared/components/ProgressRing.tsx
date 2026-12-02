@@ -10,15 +10,23 @@ interface ProgressRingProps {
   size?: number;
   label?: string;
   color?: string;
+  strokeWidth?: number;
 }
 
-export function ProgressRing({ value, size = 56, label, color }: ProgressRingProps) {
+export function ProgressRing({
+  value,
+  size = 56,
+  label,
+  color,
+  strokeWidth,
+}: ProgressRingProps) {
   const { colors } = useTheme();
   const clamped = Math.max(0, Math.min(100, value));
   const radius = 20;
   const circumference = 2 * Math.PI * radius;
   const strokeColor =
     color ?? (clamped >= 100 ? colors.success : clamped > 0 ? colors.primary : colors.line);
+  const progressWidth = strokeWidth ?? Math.max(1.5, size / 16);
 
   return (
     <View
@@ -34,7 +42,7 @@ export function ProgressRing({ value, size = 56, label, color }: ProgressRingPro
           cy={24}
           r={radius}
           stroke={strokeColor}
-          strokeWidth={Math.max(1.5, size / 16)}
+          strokeWidth={progressWidth}
           fill="none"
           strokeDasharray={circumference}
           strokeDashoffset={circumference * (1 - clamped / 100)}

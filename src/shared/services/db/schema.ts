@@ -1,4 +1,4 @@
-export const DATABASE_VERSION = 25;
+export const DATABASE_VERSION = 26;
 
 export const SCHEMA_DDL = `
 CREATE TABLE IF NOT EXISTS accounts (
@@ -224,6 +224,17 @@ CREATE TABLE IF NOT EXISTS evaluation_results (
   created_at TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS practice_results (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  account_id INTEGER NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+  lesson_id TEXT NOT NULL REFERENCES lessons(id) ON DELETE CASCADE,
+  score INTEGER NOT NULL,
+  correct_count REAL NOT NULL,
+  total_count REAL NOT NULL,
+  detail TEXT NOT NULL DEFAULT '{}',
+  created_at TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS learner_profile (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   account_id INTEGER NOT NULL UNIQUE REFERENCES accounts(id) ON DELETE CASCADE,
@@ -299,6 +310,8 @@ CREATE INDEX IF NOT EXISTS idx_evaluations_lesson ON evaluations(lesson_id);
 CREATE INDEX IF NOT EXISTS idx_questions_evaluation ON questions(evaluation_id);
 CREATE INDEX IF NOT EXISTS idx_progress_account ON module_progress(account_id);
 CREATE INDEX IF NOT EXISTS idx_eval_results_account ON evaluation_results(account_id);
+CREATE INDEX IF NOT EXISTS idx_practice_results_account_lesson
+  ON practice_results(account_id, lesson_id, created_at);
 CREATE INDEX IF NOT EXISTS idx_attempts_account_lesson ON attempts(account_id, lesson_id);
 CREATE INDEX IF NOT EXISTS idx_attempts_account_type ON attempts(account_id, item_type);
 CREATE INDEX IF NOT EXISTS idx_units_catalog ON units(catalog_id);
@@ -326,6 +339,7 @@ DROP TABLE IF EXISTS evaluation_exercises;
 DROP TABLE IF EXISTS account_courses;
 DROP TABLE IF EXISTS remote_courses;
 DROP TABLE IF EXISTS evaluation_results;
+DROP TABLE IF EXISTS practice_results;
 DROP TABLE IF EXISTS module_progress;
 DROP TABLE IF EXISTS last_location;
 DROP TABLE IF EXISTS example_state;

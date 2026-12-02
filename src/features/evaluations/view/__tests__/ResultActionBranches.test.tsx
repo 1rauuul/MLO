@@ -121,6 +121,9 @@ jest.mock('@/features/classes/viewmodel/useActiveGroup', () => ({
 jest.mock('@/features/exercises/viewmodel/usePracticeEngine', () => ({
   usePracticeEngine: () => ({ phase: 'summary', summary: lessonSummary, review: [] }),
 }));
+jest.mock('@/features/exercises/viewmodel/usePracticeResults', () => ({
+  useRecordPracticeResult: () => jest.fn(async () => {}),
+}));
 jest.mock('@/features/modules/viewmodel/useModuleProgress', () => ({
   useModuleProgress: () => ({ markCompleted: mockMarkCompleted }),
 }));

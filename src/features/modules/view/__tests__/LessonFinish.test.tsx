@@ -1,4 +1,4 @@
-import { fireEvent, render } from '@testing-library/react-native';
+import { fireEvent, render, waitFor } from '@testing-library/react-native';
 
 import type { Evaluation, Exercise, Lesson } from '@/shared/model/entities';
 
@@ -138,43 +138,49 @@ beforeEach(() => {
   mockEvaluation = null;
 });
 
-it('Terminar en una lección intermedia vuelve al hub y no ofrece ejemplos', () => {
+it('Terminar en una lección intermedia vuelve al hub y no ofrece ejemplos', async () => {
   const { getByRole, queryByRole } = render(<LessonDetailScreen />);
 
   expect(queryByRole('button', { name: 'Terminar y seguir a ejemplos' })).toBeNull();
   fireEvent.press(getByRole('button', { name: 'Terminar' }));
 
+  await waitFor(() =>
+    expect(mockDismissTo).toHaveBeenCalledWith({
+      pathname: '/tema/[id]',
+      params: { id: 'topic-1', catalog: 'base' },
+    }),
+  );
   expect(mockMarkCompleted).toHaveBeenCalledWith('lesson-2');
-  expect(mockDismissTo).toHaveBeenCalledWith({
-    pathname: '/tema/[id]',
-    params: { id: 'topic-1', catalog: 'base' },
-  });
   expect(mockPush).not.toHaveBeenCalled();
 });
 
-it('La última lección del subtema termina en ejemplos o regresa a lecciones', () => {
+it('La última lección del subtema termina en ejemplos o regresa a lecciones', async () => {
   mockLessonId = 'lesson-3';
   const { getByRole } = render(<LessonDetailScreen />);
 
   fireEvent.press(getByRole('button', { name: 'Terminar y seguir a ejemplos' }));
 
+  await waitFor(() =>
+    expect(mockPush).toHaveBeenCalledWith({
+      pathname: '/ejemplos',
+      params: { lesson: 'lesson-1' },
+    }),
+  );
   expect(mockMarkCompleted).toHaveBeenCalledWith('lesson-3');
-  expect(mockPush).toHaveBeenCalledWith({
-    pathname: '/ejemplos',
-    params: { lesson: 'lesson-1' },
-  });
 
   mockMarkCompleted.mockClear();
   fireEvent.press(getByRole('button', { name: 'Regresar a lecciones' }));
 
+  await waitFor(() =>
+    expect(mockDismissTo).toHaveBeenCalledWith({
+      pathname: '/tema/[id]',
+      params: { id: 'topic-1', catalog: 'base' },
+    }),
+  );
   expect(mockMarkCompleted).toHaveBeenCalledWith('lesson-3');
-  expect(mockDismissTo).toHaveBeenCalledWith({
-    pathname: '/tema/[id]',
-    params: { id: 'topic-1', catalog: 'base' },
-  });
 });
 
-it('La última lección sin ejemplos solo muestra Terminar', () => {
+it('La última lección sin ejemplos solo muestra Terminar', async () => {
   mockLessonId = 'lesson-3';
   mockExercises = [];
   const { getByRole, queryByRole } = render(<LessonDetailScreen />);
@@ -182,13 +188,15 @@ it('La última lección sin ejemplos solo muestra Terminar', () => {
   expect(queryByRole('button', { name: 'Terminar y seguir a ejemplos' })).toBeNull();
   fireEvent.press(getByRole('button', { name: 'Terminar' }));
 
-  expect(mockDismissTo).toHaveBeenCalledWith({
-    pathname: '/tema/[id]',
-    params: { id: 'topic-1', catalog: 'base' },
-  });
+  await waitFor(() =>
+    expect(mockDismissTo).toHaveBeenCalledWith({
+      pathname: '/tema/[id]',
+      params: { id: 'topic-1', catalog: 'base' },
+    }),
+  );
 });
 
-it('La última lección sin ejemplos sigue a la evaluación cuando existe', () => {
+it('La última lección sin ejemplos sigue a la evaluación cuando existe', async () => {
   mockLessonId = 'lesson-3';
   mockExercises = [];
   mockEvaluation = evaluation;
@@ -196,20 +204,22 @@ it('La última lección sin ejemplos sigue a la evaluación cuando existe', () =
 
   fireEvent.press(getByRole('button', { name: 'Terminar y seguir a la evaluación' }));
 
+  await waitFor(() =>
+    expect(mockPush).toHaveBeenCalledWith({
+      pathname: '/evaluacion',
+      params: {
+        lesson: 'lesson-1',
+        catalog: 'base',
+        evaluationId: 'evaluation-1',
+      },
+    }),
+  );
   expect(mockUseEvaluationForLesson).toHaveBeenCalledWith(
     'lesson-1',
     null,
     'base',
     'group-1',
   );
-  expect(mockPush).toHaveBeenCalledWith({
-    pathname: '/evaluacion',
-    params: {
-      lesson: 'lesson-1',
-      catalog: 'base',
-      evaluationId: 'evaluation-1',
-    },
-  });
 });
 
 it('Volver desde la lección abre el hub sin marcarla completada', () => {

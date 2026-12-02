@@ -5,6 +5,7 @@ import type { LocationSection } from '@/shared/model/entities';
 import { AppTabBar } from '@/shared/components/AppTabBar';
 
 const mockNavigate = jest.fn();
+const mockDismissTo = jest.fn();
 let mockPathname = '/';
 let mockLocation: {
   unitId: string | null;
@@ -15,7 +16,7 @@ let mockLocation: {
 
 jest.mock('expo-router', () => ({
   usePathname: () => mockPathname,
-  useRouter: () => ({ navigate: mockNavigate }),
+  useRouter: () => ({ navigate: mockNavigate, dismissTo: mockDismissTo }),
 }));
 jest.mock('@/shared/theme/ThemeProvider', () => ({
   useTheme: () => ({
@@ -36,6 +37,7 @@ jest.mock('@/features/auth/viewmodel/useSession', () => ({
 
 beforeEach(() => {
   mockNavigate.mockClear();
+  mockDismissTo.mockClear();
   mockPathname = '/';
   mockLocation = { unitId: 'u1', lessonId: 'lesson-2', lessonCode: '2.1', section: 'lesson' };
 });
@@ -52,6 +54,18 @@ it('keeps the Cursos, Evaluaciones and Perfil bar outside subtopics', () => {
 
   fireEvent.press(getByRole('tab', { name: 'Perfil' }));
   expect(onNavigateTab).toHaveBeenCalledWith('profile');
+});
+
+it('returns to the tab root when pressing the active tab', () => {
+  const onNavigateTab = jest.fn();
+  const { getByRole } = render(
+    <AppTabBar routeName="(profile)" onNavigateTab={onNavigateTab} bottomInset={0} />,
+  );
+
+  fireEvent.press(getByRole('tab', { name: 'Perfil' }));
+
+  expect(mockDismissTo).toHaveBeenCalledWith('/perfil');
+  expect(onNavigateTab).not.toHaveBeenCalled();
 });
 
 it('renders Inicio and Tema inside a subtopic with working targets', () => {

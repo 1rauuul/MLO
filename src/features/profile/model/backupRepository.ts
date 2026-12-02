@@ -29,6 +29,15 @@ interface EvaluationResultRow {
   created_at: string;
 }
 
+interface PracticeResultRow {
+  lesson_id: string;
+  score: number;
+  correct_count: number;
+  total_count: number;
+  detail: string;
+  created_at: string;
+}
+
 interface ExampleStateRow {
   lesson_id: string;
   payload: string;
@@ -75,6 +84,7 @@ export async function selectProgressBackup(db: SQLiteDatabase, accountId: number
     moduleProgress,
     attempts,
     evaluationResults,
+    practiceResults,
     exampleState,
     lastLocation,
     account,
@@ -90,6 +100,10 @@ export async function selectProgressBackup(db: SQLiteDatabase, accountId: number
     ),
     db.getAllAsync<EvaluationResultRow>(
       'SELECT evaluation_id, score, correct_count, total_count, created_at FROM evaluation_results WHERE account_id = ? ORDER BY id',
+      accountId,
+    ),
+    db.getAllAsync<PracticeResultRow>(
+      'SELECT lesson_id, score, correct_count, total_count, detail, created_at FROM practice_results WHERE account_id = ? ORDER BY id',
       accountId,
     ),
     db.getAllAsync<ExampleStateRow>(
@@ -152,6 +166,14 @@ export async function selectProgressBackup(db: SQLiteDatabase, accountId: number
       totalCount: row.total_count,
       createdAt: row.created_at,
     })),
+    practiceResults: practiceResults.map(row => ({
+      lessonId: row.lesson_id,
+      score: row.score,
+      correctCount: row.correct_count,
+      totalCount: row.total_count,
+      detail: row.detail,
+      createdAt: row.created_at,
+    })),
     exampleState: exampleState.map(row => ({
       lessonId: row.lesson_id,
       payload: parsePayload(row.payload),
@@ -197,6 +219,7 @@ export async function replaceProgressFromBackup(
     await db.runAsync('DELETE FROM module_progress WHERE account_id = ?', accountId);
     await db.runAsync('DELETE FROM attempts WHERE account_id = ?', accountId);
     await db.runAsync('DELETE FROM evaluation_results WHERE account_id = ?', accountId);
+    await db.runAsync('DELETE FROM practice_results WHERE account_id = ?', accountId);
     await db.runAsync('DELETE FROM example_state WHERE account_id = ?', accountId);
     await db.runAsync('DELETE FROM last_location WHERE account_id = ?', accountId);
 
@@ -298,6 +321,25 @@ export async function replaceProgressFromBackup(
         result.score,
         result.correctCount,
         result.totalCount,
+        result.createdAt,
+      );
+    }
+
+    for (const result of backup.practiceResults ?? []) {
+      if (!lessonIds.has(result.lessonId)) {
+        omitted += 1;
+        continue;
+      }
+      await db.runAsync(
+        `INSERT INTO practice_results
+           (account_id, lesson_id, score, correct_count, total_count, detail, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?)`,
+        accountId,
+        result.lessonId,
+        result.score,
+        result.correctCount,
+        result.totalCount,
+        result.detail,
         result.createdAt,
       );
     }
