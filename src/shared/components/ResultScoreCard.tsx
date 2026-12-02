@@ -33,7 +33,7 @@ export function ResultScoreCard({ eyebrow, percent, detail, title }: ResultScore
           size={148}
           color={color}
           label={`${safePercent}%`}
-          strokeWidth={5}
+          strokeWidth={3}
         />
       </View>
       {title ? (

@@ -38,7 +38,12 @@ interface EvaluationResultRow {
   score: number;
   correct_count: number;
   total_count: number;
+  detail?: string;
   created_at: string;
+}
+
+export interface EvaluationResultDetail extends EvaluationResult {
+  detail: string;
 }
 
 function mapEvaluation(row: EvaluationRow): Evaluation {
@@ -190,23 +195,72 @@ export async function insertEvaluationResult(
   score: number,
   correctCount: number,
   totalCount: number,
+  detail: string,
 ): Promise<void> {
   // Cada intento agrega una fila; los resultados anteriores nunca se sobrescriben.
   await db.runAsync(
-    'INSERT INTO evaluation_results (account_id, evaluation_id, score, correct_count, total_count, created_at) VALUES (?, ?, ?, ?, ?, ?)',
+    'INSERT INTO evaluation_results (account_id, evaluation_id, score, correct_count, total_count, detail, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
     accountId,
     evaluationId,
     Math.round(score),
     correctCount,
     totalCount,
+    detail,
     new Date().toISOString(),
   );
+}
+
+export async function selectEvaluationResultById(
+  db: SQLiteDatabase,
+  accountId: number,
+  id: number,
+): Promise<EvaluationResultDetail | null> {
+  const row = await db.getFirstAsync<EvaluationResultRow>(
+    `SELECT er.id, er.evaluation_id, er.score, er.correct_count, er.total_count, er.detail, er.created_at
+       FROM evaluation_results er
+      WHERE er.account_id = ? AND er.id = ?`,
+    accountId,
+    id,
+  );
+  return row
+    ? {
+        id: row.id,
+        evaluationId: row.evaluation_id,
+        score: row.score,
+        correctCount: row.correct_count,
+        totalCount: row.total_count,
+        createdAt: row.created_at,
+        detail: row.detail ?? '{}',
+      }
+    : null;
+}
+
+export async function selectEvaluationBestScores(
+  db: SQLiteDatabase,
+  accountId: number,
+  catalogId = 'base',
+): Promise<Record<string, number>> {
+  const rows = await db.getAllAsync<{ evaluation_id: string; score: number }>(
+    `SELECT er.evaluation_id, MAX(er.score) AS score
+       FROM evaluation_results er
+       JOIN evaluations e ON e.id = er.evaluation_id
+       JOIN lessons l ON l.id = e.lesson_id
+      WHERE er.account_id = ? AND l.catalog_id = ?
+      GROUP BY er.evaluation_id`,
+    accountId,
+    catalogId,
+  );
+  const map: Record<string, number> = {};
+  for (const row of rows) {
+    map[row.evaluation_id] = row.score;
+  }
+  return map;
 }
 
 export async function selectRecentEvaluationResults(
   db: SQLiteDatabase,
   accountId: number,
-  limit = 5,
+  limit: number | null = 5,
   catalogId = 'base',
 ): Promise<EvaluationResult[]> {
   const rows = await db.getAllAsync<EvaluationResultRow>(
@@ -218,11 +272,10 @@ export async function selectRecentEvaluationResults(
          JOIN lessons l ON l.id = e.lesson_id
          WHERE l.catalog_id = ? AND e.archived_at IS NULL AND l.archived_at IS NULL
        )
-     ORDER BY er.created_at DESC
-     LIMIT ?`,
+     ORDER BY er.created_at DESC${limit === null ? '' : '\n     LIMIT ?'}`,
     accountId,
     catalogId,
-    limit,
+    ...(limit === null ? [] : [limit]),
   );
   return rows.map(row => ({
     id: row.id,

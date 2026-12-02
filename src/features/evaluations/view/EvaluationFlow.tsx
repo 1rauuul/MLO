@@ -4,22 +4,19 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ActivityView } from '@/features/exercises/view/activities/ActivityView';
 import { AppText } from '@/shared/components/AppText';
-import { AnswerReview } from '@/shared/components/AnswerReview';
 import { PrimaryButton, SecondaryButton } from '@/shared/components/Buttons';
 import { ConfirmModal } from '@/shared/components/ConfirmModal';
-import { DisclosureRow } from '@/shared/components/DisclosureRow';
 import { EmptyState } from '@/shared/components/EmptyState';
 import { Icon } from '@/shared/components/Icon';
-import { PerformanceBreakdown } from '@/shared/components/PerformanceBreakdown';
 import { QuizOption } from '@/features/exercises/view/QuizOption';
-import { ResultScoreCard } from '@/shared/components/ResultScoreCard';
 import { Screen } from '@/shared/components/Screen';
 import { ScreenHeader } from '@/shared/components/ScreenHeader';
-import type { ActivityType, Exercise, ExerciseType, Question } from '@/shared/model/entities';
+import type { Exercise, ExerciseType, Question } from '@/shared/model/entities';
 import { ACTIVITY_TYPE_LABELS as TYPE_LABELS } from '@/shared/utils/activityLabels';
 import { useTheme } from '@/shared/theme/ThemeProvider';
 import { recommendReview } from '@/features/evaluations/viewmodel/analytics.logic';
 import { isAnswerComplete, summarizeAnswers } from '@/features/evaluations/viewmodel/evaluation.logic';
+import { EvaluationSummaryView } from '@/features/evaluations/view/EvaluationSummaryView';
 import {
   useEvaluationEngine,
   useEvaluationForLesson,
@@ -105,7 +102,6 @@ export default function EvaluationFlow() {
   const [startedRun, setStartedRun] = useState<number | null>(null);
   const [confirmFinish, setConfirmFinish] = useState(false);
   const [showNavigator, setShowNavigator] = useState(false);
-  const [showReview, setShowReview] = useState(false);
   const started = startedRun === engine.runId;
   const exitGuard = useExitGuard(started && engine.phase === 'running');
   const restartEvaluation = engine.restart;
@@ -143,17 +139,25 @@ export default function EvaluationFlow() {
   );
 
   useEffect(() => {
-    setShowReview(false);
-  }, [engine.runId]);
-
-  useEffect(() => {
     if (engine.phase !== 'summary' || !evaluation || recordedRunRef.current === engine.runId) {
       return;
     }
     recordedRunRef.current = engine.runId;
     const percent = engine.total === 0 ? 0 : Math.round((engine.correctCount / engine.total) * 100);
-    void record(evaluation.id, percent, engine.correctCount, engine.total);
-  }, [engine.phase, engine.runId, engine.correctCount, engine.total, evaluation, record]);
+    void record(evaluation.id, percent, engine.correctCount, engine.total, {
+      summary: engine.summary,
+      review: feedback,
+    });
+  }, [
+    engine.phase,
+    engine.runId,
+    engine.correctCount,
+    engine.total,
+    engine.summary,
+    feedback,
+    evaluation,
+    record,
+  ]);
 
   if (!isLoading && (!evaluation || engine.total === 0)) {
     return (
@@ -176,87 +180,35 @@ export default function EvaluationFlow() {
   }
 
   if (engine.phase === 'summary') {
-    const percent = engine.total === 0 ? 0 : Math.round((engine.correctCount / engine.total) * 100);
     const recommendation = recommendReview(engine.summary);
-    const typeRows = Object.entries(engine.summary.byType).map(([type, bucket]) => ({
-      key: type,
-      label: TYPE_LABELS[type as ActivityType] ?? type,
-      percent: bucket.total === 0 ? 0 : (bucket.correct / bucket.total) * 100,
-      detail: `${bucket.correct} de ${bucket.total}`,
-    }));
     return (
       <Screen>
         <ScreenHeader onBack={() => router.back()} eyebrow="Evaluación" title="Resultado" />
-        <ResultScoreCard
-          eyebrow="Puntaje final"
-          percent={percent}
-          title="Evaluación finalizada"
-          detail={`${engine.correctCount} de ${engine.total} ${
-            engine.total === 1 ? 'reactivo correcto' : 'reactivos correctos'
-          }`}
-        />
-        <PerformanceBreakdown
-          rows={typeRows}
-          correct={engine.correctCount}
-          incorrect={engine.total - engine.correctCount}
-        />
-
-        {recommendation !== 'none' ? (
-          <View
-            style={[styles.feedback, { borderColor: colors.warning, backgroundColor: colors.card, borderRadius: radius.control }]}>
-            <AppText color={colors.warning} weight="700">
-              {recommendation === 'lesson' ? 'Recomendación: repasa la lección' : 'Recomendación: resuelve más ejercicios'}
-            </AppText>
-            <AppText variant="small">
-              {recommendation === 'lesson'
-                ? 'Los errores sugieren repasar el contenido del tema.'
-                : 'Hay tipos de ejercicio con varios errores; resuélvelos en los ejercicios.'}
-            </AppText>
+        <EvaluationSummaryView summary={engine.summary} review={feedback}>
+          <View style={{ gap: spacing.sm, marginTop: spacing.lg }}>
+            {recommendation === 'lesson' && lessonParam ? (
+              <PrimaryButton
+                label="Repasar la lección"
+                onPress={() =>
+                  router.push({ pathname: '/(app)/(modules)/lecciones/[id]', params: { id: lessonParam } })
+                }
+              />
+            ) : recommendation === 'practice' && lessonParam ? (
+              <PrimaryButton
+                label="Resolver ejercicios"
+                onPress={() =>
+                  router.push({ pathname: '/(app)/(modules)/ejercicios', params: { lesson: lessonParam } })
+                }
+              />
+            ) : null}
+            {recommendation !== 'none' && lessonParam ? (
+              <SecondaryButton label="Volver al subtema" onPress={goToTopic} />
+            ) : (
+              <PrimaryButton label="Volver al subtema" onPress={goToTopic} />
+            )}
+            <SecondaryButton label="Reintentar evaluación" onPress={engine.restart} />
           </View>
-        ) : (
-          <View
-            style={[styles.feedback, { borderColor: colors.success, backgroundColor: colors.card, borderRadius: radius.control }]}>
-            <AppText color={colors.success} weight="700">
-              ¡Buen resultado!
-            </AppText>
-            <AppText variant="small">Puedes continuar con el siguiente tema.</AppText>
-          </View>
-        )}
-
-        <View style={styles.disclosures}>
-          <DisclosureRow
-            label="Revisar respuestas"
-            expanded={showReview}
-            onPress={() => setShowReview(visible => !visible)}
-            trailing={`${feedback.length} reactivos`}
-          />
-        </View>
-
-        <View style={{ gap: spacing.sm, marginTop: spacing.lg }}>
-          {recommendation === 'lesson' && lessonParam ? (
-            <PrimaryButton
-              label="Repasar la lección"
-              onPress={() =>
-                router.push({ pathname: '/(app)/(modules)/lecciones/[id]', params: { id: lessonParam } })
-              }
-            />
-          ) : recommendation === 'practice' && lessonParam ? (
-            <PrimaryButton
-              label="Resolver ejercicios"
-              onPress={() =>
-                router.push({ pathname: '/(app)/(modules)/ejercicios', params: { lesson: lessonParam } })
-              }
-            />
-          ) : null}
-          {recommendation !== 'none' && lessonParam ? (
-            <SecondaryButton label="Volver al subtema" onPress={goToTopic} />
-          ) : (
-            <PrimaryButton label="Volver al subtema" onPress={goToTopic} />
-          )}
-          <SecondaryButton label="Reintentar evaluación" onPress={engine.restart} />
-        </View>
-
-        {showReview ? <AnswerReview items={feedback} showHeading={false} /> : null}
+        </EvaluationSummaryView>
       </Screen>
     );
   }
@@ -446,8 +398,6 @@ const styles = StyleSheet.create({
   progressTrack: { height: 4, borderRadius: 99, overflow: 'hidden', marginBottom: 20 },
   progressValue: { height: '100%' },
   prompt: { marginTop: 8 },
-  feedback: { borderWidth: 1, padding: 14, gap: 4, marginTop: 14 },
-  disclosures: { gap: 10, marginTop: 16 },
   nav: { flexDirection: 'row', gap: 12 },
   navButton: { flex: 1 },
   introduction: { gap: 20 },

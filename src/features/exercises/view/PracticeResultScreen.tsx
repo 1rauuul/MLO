@@ -4,8 +4,6 @@ import { View } from 'react-native';
 import { EmptyState } from '@/shared/components/EmptyState';
 import { Screen } from '@/shared/components/Screen';
 import { ScreenHeader } from '@/shared/components/ScreenHeader';
-import { useLessonCatalogId } from '@/features/classes/viewmodel/useActiveGroup';
-import { useLessonContent } from '@/features/modules/viewmodel/useLessonContent';
 import { PracticeSummaryView } from '@/features/exercises/view/PracticeSummaryView';
 import { usePracticeResult } from '@/features/exercises/viewmodel/usePracticeResults';
 
@@ -13,8 +11,6 @@ export default function PracticeResultScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const resultId = id ? Number(id) : null;
   const { result, isLoading, error } = usePracticeResult(resultId);
-  const { lesson } = useLessonContent(result?.lessonId ?? null);
-  const lessonCatalogId = useLessonCatalogId(result?.lessonId ?? null);
   const router = useRouter();
 
   const goHistory = () => {
@@ -22,21 +18,6 @@ export default function PracticeResultScreen() {
       router.dismissTo(
         `/ejercicios/historial?lesson=${encodeURIComponent(result.lessonId)}` as Href,
       );
-      return;
-    }
-    router.back();
-  };
-
-  const goTopic = () => {
-    const hubId = lesson?.topicId ?? result?.lessonId;
-    if (hubId) {
-      router.dismissTo({
-        pathname: '/tema/[id]',
-        params: {
-          id: hubId,
-          ...(lesson ? { catalog: lessonCatalogId } : {}),
-        },
-      });
       return;
     }
     router.back();
@@ -60,7 +41,7 @@ export default function PracticeResultScreen() {
     return (
       <Screen>
         {header}
-        <EmptyState loading title="Cargando" message="Preparando el resultado del sorteo." />
+        <EmptyState loading title="Cargando" message="Preparando el resultado del intento." />
       </Screen>
     );
   }
@@ -70,7 +51,7 @@ export default function PracticeResultScreen() {
       <Screen>
         {header}
         <EmptyState
-          title="Sorteo no encontrado"
+          title="Intento no encontrado"
           message={error ?? 'Este resultado ya no está disponible.'}
         />
       </Screen>
@@ -86,8 +67,6 @@ export default function PracticeResultScreen() {
           review={result.detail.review}
           onGoLesson={goLesson}
           onGoEvaluation={goEvaluation}
-          onGoHistory={goHistory}
-          onGoTopic={goTopic}
         />
       </View>
     </Screen>

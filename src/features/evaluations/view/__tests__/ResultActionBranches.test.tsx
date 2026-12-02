@@ -156,21 +156,21 @@ it('keeps the lesson recommendation and shows no exit button in the exercise sum
   expect(queryByRole('button', { name: 'Volver a módulos' })).toBeNull();
 });
 
-it('muestra el desempeño por tipo y colapsa el desglose por pregunta', () => {
-  const { getByRole, getByText, getAllByText, queryByText } = render(<PracticeScreen />);
+it('muestra el desempeño por tipo y despliega el desglose por ejercicio', () => {
+  const { getByRole, getByText, queryByText } = render(<PracticeScreen />);
 
   expect(getByText('Desempeño por tipo')).toBeTruthy();
-  expect(queryByText('Desglose por pregunta')).toBeNull();
+  expect(queryByText('Ejercicio 1')).toBeNull();
 
-  fireEvent.press(getByRole('button', { name: 'Ver desglose completo' }));
+  fireEvent.press(getByRole('button', { name: /Ordena/ }));
 
-  expect(getByText('Desglose por pregunta')).toBeTruthy();
-  expect(getByText('Ordena · 1 de 4')).toBeTruthy();
-  expect(getAllByText('25%').length).toBeGreaterThan(0);
+  expect(getByText('Ejercicio 1')).toBeTruthy();
+  expect(getByText('1 de 4')).toBeTruthy();
+  expect(getByText('25%')).toBeTruthy();
 
-  fireEvent.press(getByRole('button', { name: 'Ver desglose completo' }));
+  fireEvent.press(getByRole('button', { name: /Ordena/ }));
 
-  expect(queryByText('Desglose por pregunta')).toBeNull();
+  expect(queryByText('Ejercicio 1')).toBeNull();
 });
 
 it('shows no review action for an evaluation result with no recommendation', () => {

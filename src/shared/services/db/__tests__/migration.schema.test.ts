@@ -106,7 +106,7 @@ function expectMigrated(db: InstanceType<NonNullable<typeof DatabaseSync>>): voi
     .get() as { name?: string } | undefined;
   expect(table?.name).toBe('content_references');
   const version = db.prepare('PRAGMA user_version').get() as { user_version: number };
-  expect(version.user_version).toBe(26);
+  expect(version.user_version).toBe(27);
   const remoteSession = db
     .prepare("SELECT name FROM sqlite_master WHERE name = 'remote_session'")
     .get() as { name?: string } | undefined;
@@ -115,6 +115,10 @@ function expectMigrated(db: InstanceType<NonNullable<typeof DatabaseSync>>): voi
     .prepare("SELECT name FROM sqlite_master WHERE name = 'practice_results'")
     .get() as { name?: string } | undefined;
   expect(practiceResults?.name).toBe('practice_results');
+  const evaluationResults = db.prepare('PRAGMA table_info(evaluation_results)').all() as {
+    name: string;
+  }[];
+  expect(evaluationResults.map(column => column.name)).toContain('detail');
   const accounts = db.prepare('PRAGMA table_info(accounts)').all() as { name: string }[];
   expect(accounts.map(column => column.name)).toContain('email');
   const lessons = db.prepare('PRAGMA table_info(lessons)').all() as { name: string }[];

@@ -15,7 +15,7 @@ export interface ReviewItem {
   explanation: string;
 }
 
-export function AnswerReview({ items, showHeading = true }: { items: ReviewItem[]; showHeading?: boolean }) {
+export function AnswerReview({ items, showHeading = true, itemNoun = 'Reactivo' }: { items: ReviewItem[]; showHeading?: boolean; itemNoun?: string }) {
   const { colors, radius } = useTheme();
   const [filter, setFilter] = useState<'all' | 'correct' | 'incorrect'>('all');
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -39,12 +39,12 @@ export function AnswerReview({ items, showHeading = true }: { items: ReviewItem[
         const index = items.indexOf(item);
         return (
           <View key={item.questionId} style={[styles.item, { borderColor: colors.line, borderRadius: radius.card }]}>
-            <Pressable accessibilityRole="button" accessibilityLabel={`Reactivo ${index + 1}: ${item.prompt}`}
+            <Pressable accessibilityRole="button" accessibilityLabel={`${itemNoun} ${index + 1}: ${item.prompt}`}
               accessibilityState={{ expanded: open }} onPress={() => setExpanded(open ? null : item.questionId)} style={styles.toggle}>
               <Icon name={item.correct ? 'check' : 'close'} size={20} color={item.correct ? colors.success : colors.danger} />
               <View style={styles.copy}>
                 <AppText weight="600">{item.prompt}</AppText>
-                <AppText variant="small">{`Reactivo ${index + 1} · ${item.correct ? 'Correcto' : 'Por revisar'}`}</AppText>
+                <AppText variant="small">{`${itemNoun} ${index + 1} · ${item.correct ? 'Correcto' : 'Por revisar'}`}</AppText>
               </View>
               <Chevron direction={open ? 'up' : 'down'} size={18} color={colors.muted} />
             </Pressable>

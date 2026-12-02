@@ -89,7 +89,7 @@ export function usePracticeResult(id: number | null) {
       const row = await practiceResults.selectById(account.id, id);
       if (!row) {
         setResult(null);
-        setError('No se encontró el sorteo.');
+        setError('No se encontró el intento.');
         return;
       }
       const parsed = JSON.parse(row.detail) as PracticeResultPayload;
@@ -99,7 +99,7 @@ export function usePracticeResult(id: number | null) {
       setResult({ ...row, detail: parsed });
       setError(null);
     } catch {
-      setError('No se pudo cargar el sorteo.');
+      setError('No se pudo cargar el intento.');
     } finally {
       setIsLoading(false);
     }

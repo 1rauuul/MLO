@@ -18,9 +18,9 @@ jest.mock('@/shared/theme/ThemeProvider', () => ({
   useTheme: () => ({ colors: { bg: '#10171E' }, spacing: { lg: 16, xl: 24, xxl: 32 } }),
 }));
 
-function Probe({ target }: { target: { current: ViewInstance | null } }) {
+function Probe({ target, align }: { target: { current: ViewInstance | null }; align?: 'start' | 'end' }) {
   const reveal = useRevealElement();
-  return <Pressable accessibilityRole="button" accessibilityLabel="Comprobar" onPress={() => reveal(target)} />;
+  return <Pressable accessibilityRole="button" accessibilityLabel="Comprobar" onPress={() => reveal(target, align)} />;
 }
 
 afterEach(() => jest.restoreAllMocks());
@@ -44,6 +44,25 @@ it('revela el botón al pie del área visible sin avanzar y respeta movimiento r
   expect(scrollTo).not.toHaveBeenCalled();
   act(() => frame?.(0));
   expect(scrollTo).toHaveBeenCalledWith({ y: 372, animated: false });
+});
+
+it('alinea el inicio de una sección arriba del área visible', () => {
+  const content = {} as ViewInstance;
+  const scrollTo = jest.fn();
+  const viewport = { current: { getInnerViewRef: () => content, scrollTo } as unknown as ScrollViewInstance };
+  const measureLayout = jest.fn((_relative, success) => success(0, 900, 300, 48));
+  const target = { current: { measureLayout } as unknown as ViewInstance };
+  let frame: FrameRequestCallback | undefined;
+  jest.spyOn(global, 'requestAnimationFrame').mockImplementation(callback => { frame = callback; return 1; });
+  jest.spyOn(global, 'cancelAnimationFrame').mockImplementation(() => {});
+  jest.spyOn(Keyboard, 'dismiss').mockImplementation(() => {});
+  jest.spyOn(Keyboard, 'isVisible').mockReturnValue(false);
+
+  const screen = render(<Screen scrollRef={viewport}><Probe target={target} align="start" /></Screen>);
+  fireEvent(screen.getByTestId('viewport'), 'layout', { nativeEvent: { layout: { height: 600 } } });
+  fireEvent.press(screen.getByRole('button', { name: 'Comprobar' }));
+  act(() => frame?.(0));
+  expect(scrollTo).toHaveBeenCalledWith({ y: 884, animated: false });
 });
 
 it('descarta mediciones tardías si se abandona la pantalla antes de terminar el desplazamiento', () => {

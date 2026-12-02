@@ -75,23 +75,30 @@ beforeEach(() => {
   jest.clearAllMocks();
 });
 
-it('muestra el resumen y permite abrir el desglose y las respuestas', () => {
-  const { getByRole, getByText } = render(<PracticeResultScreen />);
+it('muestra el resumen, el desglose por ejercicio y las respuestas', () => {
+  const { getByRole, getByText, queryByRole, queryByText } = render(<PracticeResultScreen />);
 
   expect(getByText('Ejercicios finalizados')).toBeTruthy();
   expect(getByText('Puntaje de ejercicios')).toBeTruthy();
+  expect(getByRole('button', { name: 'Repasar la lección' })).toBeTruthy();
+  expect(getByRole('button', { name: 'Ir a la evaluación' })).toBeTruthy();
+  expect(queryByRole('button', { name: 'Ver historial' })).toBeNull();
+  expect(queryByRole('button', { name: 'Volver al subtema' })).toBeNull();
+  expect(queryByText('Ejercicio 1')).toBeNull();
 
-  fireEvent.press(getByRole('button', { name: 'Ver desglose completo' }));
-  expect(getByText('Pregunta 1')).toBeTruthy();
+  fireEvent.press(getByRole('button', { name: /Completa/ }));
+  expect(getByText('Ejercicio 1')).toBeTruthy();
+  expect(getByText('1 de 1')).toBeTruthy();
 
   fireEvent.press(getByRole('button', { name: 'Revisar respuestas' }));
   expect(getByText('Completa A')).toBeTruthy();
+  expect(getByText('Ejercicio 1 · Correcto')).toBeTruthy();
 });
 
 it('vuelve al historial del subtema', () => {
   const { getByRole } = render(<PracticeResultScreen />);
 
-  fireEvent.press(getByRole('button', { name: 'Ver historial' }));
+  fireEvent.press(getByRole('button', { name: 'Volver' }));
 
   expect(mockDismissTo).toHaveBeenCalledWith('/ejercicios/historial?lesson=lesson-1');
 });

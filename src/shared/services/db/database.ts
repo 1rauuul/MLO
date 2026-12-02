@@ -571,6 +571,14 @@ export async function migrateAndSeed(db: SQLiteDatabase): Promise<void> {
     version = 26;
   }
 
+  if (version < 27) {
+    await db.withTransactionAsync(async () => {
+      await ensureColumn(db, 'evaluation_results', 'detail', "TEXT NOT NULL DEFAULT '{}'");
+      await db.execAsync('PRAGMA user_version = 27');
+    });
+    version = 27;
+  }
+
   await db.withTransactionAsync(() => backfillLegacyTopics(db));
   await applyStoredV3Content(db);
 }

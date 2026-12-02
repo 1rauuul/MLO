@@ -1,4 +1,4 @@
-export const DATABASE_VERSION = 26;
+export const DATABASE_VERSION = 27;
 
 export const SCHEMA_DDL = `
 CREATE TABLE IF NOT EXISTS accounts (
@@ -221,6 +221,7 @@ CREATE TABLE IF NOT EXISTS evaluation_results (
   score INTEGER NOT NULL,
   correct_count INTEGER NOT NULL,
   total_count INTEGER NOT NULL,
+  detail TEXT NOT NULL DEFAULT '{}',
   created_at TEXT NOT NULL
 );
 

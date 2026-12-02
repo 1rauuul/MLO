@@ -15,6 +15,7 @@ import {
   shuffleQuestionOptions,
   summarizeEvaluation,
   type EvaluationAnswer,
+  type EvaluationResultPayload,
 } from '@/features/evaluations/viewmodel/evaluation.logic';
 import { shuffleItems } from '@/features/exercises/viewmodel/exercise.logic';
 import { useAuth } from '@/features/auth/viewmodel/useAuth';
@@ -140,11 +141,18 @@ export function useRecordEvaluationResult(): (
   score: number,
   correctCount: number,
   totalCount: number,
+  detail: EvaluationResultPayload,
 ) => Promise<void> {
   const { evaluations } = useRepositories();
   const { account } = useAuth();
   return useCallback(
-    async (evaluationId: string, score: number, correctCount: number, totalCount: number) => {
+    async (
+      evaluationId: string,
+      score: number,
+      correctCount: number,
+      totalCount: number,
+      detail: EvaluationResultPayload,
+    ) => {
       if (!account) {
         return;
       }
@@ -154,6 +162,7 @@ export function useRecordEvaluationResult(): (
         score,
         correctCount,
         totalCount,
+        JSON.stringify(detail),
       );
     },
     [evaluations, account],

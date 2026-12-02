@@ -1,4 +1,4 @@
-import { useFocusEffect, useLocalSearchParams, useRouter, type Href } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { topicCodeOf } from '@/shared/utils/lessonCode';
 import { useCallback, useEffect, useRef } from 'react';
 import { View } from 'react-native';
@@ -83,14 +83,6 @@ export default function PracticeScreen() {
     }
   };
 
-  const goHistory = () => {
-    if (lessonParam) {
-      router.dismissTo(
-        `/ejercicios/historial?lesson=${encodeURIComponent(lessonParam)}` as Href,
-      );
-    }
-  };
-
   if (engine.phase === 'summary') {
     return (
       <Screen>
@@ -104,8 +96,6 @@ export default function PracticeScreen() {
           review={engine.review}
           onGoLesson={lessonParam ? goLesson : undefined}
           onGoEvaluation={lessonParam ? goEvaluation : undefined}
-          onGoHistory={lessonParam ? goHistory : undefined}
-          onGoTopic={goBack}
         />
       </Screen>
     );

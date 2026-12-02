@@ -14,7 +14,7 @@ interface RecentResultsResult {
   refresh: () => Promise<void>;
 }
 
-export function useRecentResults(limit = 5): RecentResultsResult {
+export function useRecentResults(limit: number | null = 5): RecentResultsResult {
   const { evaluations } = useRepositories();
   const { account } = useAuth();
   const { activeCatalogId } = useCourses();

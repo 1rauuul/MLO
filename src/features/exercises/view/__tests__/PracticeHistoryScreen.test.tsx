@@ -56,20 +56,53 @@ beforeEach(() => {
   };
 });
 
-it('muestra los sorteos del subtema y abre su detalle', () => {
+it('muestra los intentos del subtema y abre su detalle', () => {
   const { getByLabelText, getByText, getAllByText, queryByText } = render(
     <PracticeHistoryScreen />,
   );
 
   expect(getAllByText('Ejercicios')).toHaveLength(2);
   expect(queryByText('Práctica')).toBeNull();
-  expect(queryByText('Tus sorteos')).toBeNull();
+  expect(queryByText('Tus intentos')).toBeNull();
   expect(getByText('41%')).toBeTruthy();
-  expect(getByText(/4.1 de 10 puntos/)).toBeTruthy();
+  expect(getByText('Calificación intento 1')).toBeTruthy();
+  expect(getByText(/\d{1,2}\/\d{1,2}\/2026/)).toBeTruthy();
+  expect(queryByText(/puntos/)).toBeNull();
 
-  fireEvent.press(getByLabelText(/Abrir sorteo/));
+  fireEvent.press(getByLabelText(/Abrir calificación del intento 1/));
 
   expect(mockPush).toHaveBeenCalledWith('/ejercicios/resultado/12');
+});
+
+it('numera los intentos con el más reciente como el mayor', () => {
+  mockHistory = {
+    results: [
+      {
+        id: 13,
+        lessonId: 'lesson-1',
+        score: 70,
+        correctCount: 7,
+        totalCount: 10,
+        createdAt: '2026-12-02T10:00:00.000Z',
+      },
+      {
+        id: 12,
+        lessonId: 'lesson-1',
+        score: 41,
+        correctCount: 4.1,
+        totalCount: 10,
+        createdAt: '2026-12-01T10:30:00.000Z',
+      },
+    ],
+    isLoading: false,
+    error: null,
+    refresh: jest.fn(),
+  };
+
+  const { getByText } = render(<PracticeHistoryScreen />);
+
+  expect(getByText('Calificación intento 2')).toBeTruthy();
+  expect(getByText('Calificación intento 1')).toBeTruthy();
 });
 
 it('inicia una nueva ronda', () => {
@@ -83,7 +116,7 @@ it('inicia una nueva ronda', () => {
   });
 });
 
-it('muestra el vacío cuando no hay sorteos', () => {
+it('muestra el vacío cuando no hay intentos', () => {
   mockHistory = {
     results: [],
     isLoading: false,
@@ -93,5 +126,5 @@ it('muestra el vacío cuando no hay sorteos', () => {
 
   const { getByText } = render(<PracticeHistoryScreen />);
 
-  expect(getByText('Sin sorteos todavía')).toBeTruthy();
+  expect(getByText('Sin intentos todavía')).toBeTruthy();
 });

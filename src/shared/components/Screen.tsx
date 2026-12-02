@@ -16,10 +16,11 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTheme } from '@/shared/theme/ThemeProvider';
 import { useReducedMotion } from '@/shared/hooks/useReducedMotion';
 
-type RevealElement = (target: RefObject<ViewInstance | null>) => void;
+type RevealAlign = 'start' | 'end';
+type RevealElement = (target: RefObject<ViewInstance | null>, align?: RevealAlign) => void;
 const RevealElementContext = createContext<RevealElement>(() => {});
 
-/** Reveal a continuation control inside its containing screen. */
+/** Reveal a continuation control (end) or the top of a section (start) inside its screen. */
 export function useRevealElement(): RevealElement {
   return useContext(RevealElementContext);
 }
@@ -47,6 +48,7 @@ export function Screen({
   const viewportRef = scrollRef ?? internalRef;
   const viewportHeight = useRef(0);
   const pendingTarget = useRef<RefObject<ViewInstance | null> | null>(null);
+  const pendingAlign = useRef<RevealAlign>('end');
   const frame = useRef<number | null>(null);
 
   const scheduleReveal = useCallback(() => {
@@ -61,18 +63,21 @@ export function Screen({
       }
       target.measureLayout(content, (_x, y, _width, height) => {
         if (pendingTarget.current?.current !== target) return;
-        // Align the action near the bottom, keeping the preceding feedback visible.
-        const offset = viewportHeight.current > 0
-          ? y + height - viewportHeight.current + spacing.xl
-          : y - spacing.lg;
+        // Align the target near the bottom, or its top when revealing a section.
+        const offset = pendingAlign.current === 'start'
+          ? y - spacing.lg
+          : viewportHeight.current > 0
+            ? y + height - viewportHeight.current + spacing.xl
+            : y - spacing.lg;
         viewportRef.current?.scrollTo({ y: Math.max(0, offset), animated: !reducedMotion });
         if (!Keyboard.isVisible()) pendingTarget.current = null;
       }, () => { pendingTarget.current = null; });
     });
   }, [viewportRef, reducedMotion, spacing.lg, spacing.xl]);
 
-  const revealElement = useCallback<RevealElement>(target => {
+  const revealElement = useCallback<RevealElement>((target, align = 'end') => {
     pendingTarget.current = target;
+    pendingAlign.current = align;
     Keyboard.dismiss();
     scheduleReveal();
   }, [scheduleReveal]);

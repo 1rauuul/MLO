@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { StyleSheet, View, type ViewInstance } from 'react-native';
 
 import { AnswerReview } from '@/shared/components/AnswerReview';
 import { AppText } from '@/shared/components/AppText';
@@ -10,6 +10,7 @@ import {
   type PerformanceRow,
 } from '@/shared/components/PerformanceBreakdown';
 import { ResultScoreCard } from '@/shared/components/ResultScoreCard';
+import { useRevealElement } from '@/shared/components/Screen';
 import type { ActivityType } from '@/shared/model/entities';
 import { TOPIC_LABELS } from '@/shared/services/content/topics';
 import { ACTIVITY_TYPE_LABELS as TYPE_LABELS } from '@/shared/utils/activityLabels';
@@ -27,8 +28,6 @@ interface PracticeSummaryViewProps {
   review: AnswerFeedback[];
   onGoLesson?: () => void;
   onGoEvaluation?: () => void;
-  onGoHistory?: () => void;
-  onGoTopic?: () => void;
 }
 
 /** Resumen compartido por el runner de práctica y el detalle de un sorteo guardado. */
@@ -37,24 +36,38 @@ export function PracticeSummaryView({
   review,
   onGoLesson,
   onGoEvaluation,
-  onGoHistory,
-  onGoTopic,
 }: PracticeSummaryViewProps) {
   const { colors, radius, spacing } = useTheme();
-  const [showBreakdown, setShowBreakdown] = useState(false);
   const [showReview, setShowReview] = useState(false);
+  const reveal = useRevealElement();
+  const reviewTarget = useRef<ViewInstance>(null);
   const recommendation = recommendReview(summary);
   const topics = weakTopics(summary);
   const percent = Math.round(summary.accuracy * 100);
-  const colorFor = (fraction: number) =>
-    fraction === 1 ? colors.success : fraction === 0 ? colors.danger : colors.warning;
   const typeRows: PerformanceRow[] = Object.entries(summary.byType).map(([type, bucket]) => ({
     key: type,
     label: TYPE_LABELS[type as ActivityType] ?? type,
     percent: bucket.total === 0 ? 0 : (bucket.correct / bucket.total) * 100,
     detail: `${formatPoints(bucket.total)} ${bucket.total === 1 ? 'actividad' : 'actividades'}`,
+    details: summary.byQuestion
+      .filter(question => question.type === type)
+      .map(question => ({
+        key: question.exerciseId,
+        label: `Ejercicio ${question.index + 1}`,
+        percent: question.total === 0 ? 0 : (question.correct / question.total) * 100,
+        detail: `${formatPoints(question.correct)} de ${formatPoints(question.total)}`,
+      })),
   }));
-  const hasActions = Boolean(onGoLesson || onGoEvaluation || onGoHistory || onGoTopic);
+  const hasActions = Boolean(onGoLesson || onGoEvaluation);
+  const lessonPrimary = recommendation === 'lesson' && Boolean(onGoLesson);
+
+  const toggleReview = () => {
+    setShowReview(visible => !visible);
+  };
+
+  useEffect(() => {
+    if (showReview) reveal(reviewTarget, 'start');
+  }, [showReview, reveal]);
 
   return (
     <View style={styles.root}>
@@ -119,80 +132,58 @@ export function PracticeSummaryView({
         </View>
       )}
 
-      <View style={styles.disclosures}>
-        <DisclosureRow
-          label="Ver desglose completo"
-          expanded={showBreakdown}
-          onPress={() => setShowBreakdown(visible => !visible)}
-        />
-        {review.length > 0 ? (
+      {review.length > 0 ? (
+        <View style={styles.disclosures}>
           <DisclosureRow
             label="Revisar respuestas"
             expanded={showReview}
-            onPress={() => setShowReview(visible => !visible)}
-            trailing={`${review.length} reactivos`}
+            onPress={toggleReview}
+            trailing={`${review.length} ${review.length === 1 ? 'ejercicio' : 'ejercicios'}`}
           />
-        ) : null}
-      </View>
+        </View>
+      ) : null}
 
       {hasActions ? (
         <View style={styles.actions}>
-          {recommendation === 'lesson' && onGoLesson ? (
-            <PrimaryButton label="Repasar la lección" onPress={onGoLesson} />
-          ) : null}
-          {onGoEvaluation ? (
-            recommendation === 'lesson' ? (
-              <SecondaryButton label="Ir a la evaluación" onPress={onGoEvaluation} />
+          {onGoLesson ? (
+            lessonPrimary ? (
+              <PrimaryButton
+                label="Repasar"
+                accessibilityLabel="Repasar la lección"
+                onPress={onGoLesson}
+                style={styles.action}
+              />
             ) : (
-              <PrimaryButton label="Ir a la evaluación" onPress={onGoEvaluation} />
+              <SecondaryButton
+                label="Repasar"
+                accessibilityLabel="Repasar la lección"
+                onPress={onGoLesson}
+                style={styles.action}
+              />
             )
           ) : null}
-          {onGoHistory ? (
-            <SecondaryButton label="Ver historial" onPress={onGoHistory} />
-          ) : null}
-          {onGoTopic ? (
-            <SecondaryButton label="Volver al subtema" onPress={onGoTopic} />
+          {onGoEvaluation ? (
+            lessonPrimary ? (
+              <SecondaryButton
+                label="Ir a la evaluación"
+                onPress={onGoEvaluation}
+                style={styles.action}
+              />
+            ) : (
+              <PrimaryButton
+                label="Ir a la evaluación"
+                onPress={onGoEvaluation}
+                style={styles.action}
+              />
+            )
           ) : null}
         </View>
       ) : null}
 
-      {showBreakdown ? (
-        <>
-          <AppText variant="eyebrow" style={{ marginTop: spacing.lg }}>
-            Desglose por pregunta
-          </AppText>
-          <View style={styles.list}>
-            {summary.byQuestion.map(question => {
-              const fraction = question.total === 0 ? 0 : question.correct / question.total;
-              return (
-                <View
-                  key={question.exerciseId}
-                  style={[
-                    styles.row,
-                    {
-                      backgroundColor: colors.card,
-                      borderColor: colors.line,
-                      borderRadius: radius.control,
-                    },
-                  ]}>
-                  <View style={styles.flex}>
-                    <AppText weight="600">{`Pregunta ${question.index + 1}`}</AppText>
-                    <AppText variant="small">
-                      {`${TYPE_LABELS[question.type] ?? question.type} · ${formatPoints(question.correct)} de ${formatPoints(question.total)}`}
-                    </AppText>
-                  </View>
-                  <AppText color={colorFor(fraction)} weight="700">
-                    {`${Math.round(fraction * 100)}%`}
-                  </AppText>
-                </View>
-              );
-            })}
-          </View>
-        </>
-      ) : null}
-
       {showReview && review.length > 0 ? (
-        <AnswerReview items={review} showHeading={false} />
+        <View ref={reviewTarget} collapsable={false}>
+          <AnswerReview items={review} showHeading={false} itemNoun="Ejercicio" />
+        </View>
       ) : null}
     </View>
   );
@@ -200,11 +191,9 @@ export function PracticeSummaryView({
 
 const styles = StyleSheet.create({
   root: { gap: 14 },
-  flex: { flex: 1 },
   topicList: { gap: 4, marginTop: 8 },
   feedback: { borderWidth: 1, padding: 14, gap: 4, marginTop: 14 },
-  disclosures: { gap: 10, marginTop: 16 },
-  actions: { gap: 8, marginTop: 8 },
-  list: { gap: 10 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderWidth: 1 },
+  disclosures: { marginTop: 16 },
+  actions: { flexDirection: 'row', gap: 8, marginTop: 8 },
+  action: { flex: 1 },
 });

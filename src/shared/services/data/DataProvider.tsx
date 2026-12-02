@@ -22,9 +22,11 @@ import {
 } from '@/features/auth/model/remoteSessionRepository';
 import {
   insertEvaluationResult,
+  selectEvaluationBestScores,
   selectEvaluationByLesson,
   selectEvaluationById,
   selectEvaluationExercises,
+  selectEvaluationResultById,
   selectEvaluationSummaries,
   selectEvaluationScoresByLesson,
   selectEvaluationsByTopic,
@@ -165,9 +167,23 @@ export function createRepositories(db: SQLiteDatabase) {
         score: number,
         correctCount: number,
         totalCount: number,
-      ) => insertEvaluationResult(db, accountId, evaluationId, score, correctCount, totalCount),
-      selectRecentEvaluationResults: (accountId: number, limit?: number, catalogId?: string) =>
+        detail: string,
+      ) =>
+        insertEvaluationResult(
+          db,
+          accountId,
+          evaluationId,
+          score,
+          correctCount,
+          totalCount,
+          detail,
+        ),
+      selectRecentEvaluationResults: (accountId: number, limit?: number | null, catalogId?: string) =>
         selectRecentEvaluationResults(db, accountId, limit, catalogId),
+      selectEvaluationResultById: (accountId: number, id: number) =>
+        selectEvaluationResultById(db, accountId, id),
+      selectEvaluationBestScores: (accountId: number, catalogId?: string) =>
+        selectEvaluationBestScores(db, accountId, catalogId),
       selectEvaluationSummaries: (catalogId?: string) =>
         selectEvaluationSummaries(db, catalogId),
       selectEvaluationScoresByLesson: (accountId: number) =>

@@ -2,9 +2,11 @@ import type { SQLiteDatabase } from 'expo-sqlite';
 
 import {
   insertEvaluationResult,
+  selectEvaluationBestScores,
   selectEvaluationByLesson,
   selectEvaluationById,
   selectSelectedExercises,
+  selectEvaluationResultById,
   selectEvaluationScoresByLesson,
   selectEvaluationSummaries,
   selectEvaluationsByTopic,
@@ -185,7 +187,7 @@ describe('evaluationRepository', () => {
   it('insertEvaluationResult redondea el score', async () => {
     const { db, calls } = makeDb();
 
-    await insertEvaluationResult(db, 7, 'ev1.2', 66.6, 2, 3);
+    await insertEvaluationResult(db, 7, 'ev1.2', 66.6, 2, 3, '{"summary":{}}');
 
     expect(calls.runAsync).toHaveBeenCalledWith(
       expect.stringContaining('INSERT INTO evaluation_results'),
@@ -194,6 +196,7 @@ describe('evaluationRepository', () => {
       67,
       2,
       3,
+      '{"summary":{}}',
       expect.any(String),
     );
   });
@@ -223,6 +226,54 @@ describe('evaluationRepository', () => {
       },
     ]);
     expect(calls.getAllAsync).toHaveBeenCalledWith(expect.any(String), 7, 'base', 5);
+  });
+
+  it('selectRecentEvaluationResults sin límite no envía LIMIT', async () => {
+    const { db, calls } = makeDb();
+
+    await selectRecentEvaluationResults(db, 7, null);
+
+    expect(calls.getAllAsync).toHaveBeenCalledWith(expect.not.stringContaining('LIMIT'), 7, 'base');
+  });
+
+  it('selectEvaluationResultById mapea el detalle guardado', async () => {
+    const { db, calls } = makeDb({
+      getFirstAsync: jest.fn(async () => ({
+        id: 3,
+        evaluation_id: 'ev1',
+        score: 80,
+        correct_count: 4,
+        total_count: 5,
+        detail: '{"summary":{"total":5}}',
+        created_at: '2026-01-01',
+      })),
+    });
+
+    await expect(selectEvaluationResultById(db, 7, 3)).resolves.toEqual({
+      id: 3,
+      evaluationId: 'ev1',
+      score: 80,
+      correctCount: 4,
+      totalCount: 5,
+      detail: '{"summary":{"total":5}}',
+      createdAt: '2026-01-01',
+    });
+    expect(calls.getFirstAsync).toHaveBeenCalledWith(expect.any(String), 7, 3);
+  });
+
+  it('selectEvaluationBestScores devuelve el mejor score por evaluación', async () => {
+    const { db, calls } = makeDb({
+      getAllAsync: jest.fn(async () => [
+        { evaluation_id: 'ev1', score: 90 },
+        { evaluation_id: 'ev2', score: 40 },
+      ]),
+    });
+
+    await expect(selectEvaluationBestScores(db, 7, 'demo')).resolves.toEqual({
+      ev1: 90,
+      ev2: 40,
+    });
+    expect(calls.getAllAsync).toHaveBeenCalledWith(expect.stringContaining('GROUP BY'), 7, 'demo');
   });
 
   it('selectEvaluationScoresByLesson devuelve el mejor score por lección', async () => {

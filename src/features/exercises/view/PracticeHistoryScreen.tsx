@@ -1,6 +1,6 @@
 import { useFocusEffect, useLocalSearchParams, useRouter, type Href } from 'expo-router';
 import { useCallback } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/shared/components/AppText';
 import { PrimaryButton } from '@/shared/components/Buttons';
@@ -13,15 +13,10 @@ import { useTheme } from '@/shared/theme/ThemeProvider';
 import { topicCodeOf } from '@/shared/utils/lessonCode';
 import { useLessonCatalogId } from '@/features/classes/viewmodel/useActiveGroup';
 import { useLessonContent } from '@/features/modules/viewmodel/useLessonContent';
-import { formatPoints } from '@/features/exercises/view/PracticeSummaryView';
 import { usePracticeHistory } from '@/features/exercises/viewmodel/usePracticeResults';
 
 function formatDate(value: string): string {
-  const date = new Date(value);
-  return `${date.toLocaleDateString('es-ES')} · ${date.toLocaleTimeString('es-ES', {
-    hour: '2-digit',
-    minute: '2-digit',
-  })}`;
+  return new Date(value).toLocaleDateString('es-ES');
 }
 
 export default function PracticeHistoryScreen() {
@@ -86,18 +81,22 @@ export default function PracticeHistoryScreen() {
   }
 
   return (
-    <Screen>
+    <Screen scroll={false}>
       {header}
       <SectionHeading title="Ejercicios" />
 
-      {results.length === 0 ? (
-        <EmptyState
-          title="Sin sorteos todavía"
-          message="Completa una práctica y aquí verás su calificación."
-        />
-      ) : (
-        <View style={styles.list}>
-          {results.map(result => {
+      <ScrollView
+        style={styles.flex}
+        contentContainerStyle={styles.list}
+        showsVerticalScrollIndicator={false}>
+        {results.length === 0 ? (
+          <EmptyState
+            title="Sin intentos todavía"
+            message="Completa una práctica y aquí verás su calificación."
+          />
+        ) : (
+          results.map((result, index) => {
+            const attempt = results.length - index;
             const color =
               result.score >= 80
                 ? colors.success
@@ -109,7 +108,7 @@ export default function PracticeHistoryScreen() {
               <Pressable
                 key={result.id}
                 accessibilityRole="button"
-                accessibilityLabel={`Abrir sorteo del ${date}, ${result.score}%`}
+                accessibilityLabel={`Abrir calificación del intento ${attempt}, ${result.score}%`}
                 onPress={() =>
                   router.push(`/ejercicios/resultado/${result.id}` as Href)
                 }
@@ -128,17 +127,15 @@ export default function PracticeHistoryScreen() {
                   </AppText>
                 </View>
                 <View style={styles.flex}>
-                  <AppText weight="600">{`Sorteo del ${date}`}</AppText>
-                  <AppText variant="small">
-                    {`${formatPoints(result.correctCount)} de ${formatPoints(result.totalCount)} puntos · ${formatPoints(result.totalCount)} ejercicios`}
-                  </AppText>
+                  <AppText weight="600">{`Calificación intento ${attempt}`}</AppText>
+                  <AppText variant="small">{date}</AppText>
                 </View>
                 <Chevron direction="right" size={16} color={colors.muted} strokeWidth={2.2} />
               </Pressable>
             );
-          })}
-        </View>
-      )}
+          })
+        )}
+      </ScrollView>
       <View style={styles.action}>
         <PrimaryButton label="Nueva ronda" onPress={goNew} />
       </View>
@@ -148,8 +145,8 @@ export default function PracticeHistoryScreen() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1, minWidth: 0 },
-  list: { gap: 12, marginTop: 12 },
-  action: { marginTop: 24 },
+  list: { gap: 12, marginTop: 12, paddingBottom: 12 },
+  action: { marginTop: 16 },
   row: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -85,6 +85,12 @@ export interface AnswerFeedback {
   response: string;
 }
 
+/** Detalle guardado de un intento: agregados y respuestas por reactivo. */
+export interface EvaluationResultPayload {
+  summary: AttemptSummary;
+  review: AnswerFeedback[];
+}
+
 export function describeSubmittedAnswer(question: Question, answer: EvaluationAnswer | null): string {
   if (!answer || answer.type !== question.type) return 'Sin respuesta';
   switch (answer.type) {
