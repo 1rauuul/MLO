@@ -1,0 +1,22 @@
+﻿BD-L02 | Evitar duplicaciones y anomalías
+Destino: grupo A, subtema 1.2
+
+CONTENIDO PARA COPIAR
+
+Cuando los datos del libro se repiten en cada préstamo, corregir un título exige cambiar muchas filas. Si una queda sin actualizar, la biblioteca presenta información contradictoria. Esto es una anomalía de actualización.
+
+Separar Libro, Ejemplar y Prestamo permite modificar los datos de una obra en un solo lugar. La clave primaria distingue cada registro. La clave foránea conserva la referencia al registro relacionado y la integridad referencial evita apuntar a un libro o ejemplar inexistente.
+
+En un préstamo nuevo no se copia toda la ficha del libro: se registra el ejemplar y la información propia de la operación. Antes de eliminar una obra hay que revisar sus ejemplares y préstamos, respetando las restricciones definidas.
+
+Comprobación: si cambia el título de Libro 1, sus dos ejemplares conservan la relación y muestran el título actualizado. La identificación de los ejemplares no cambia.
+
+Síntesis: identifica entidades, separa sus atributos y utiliza referencias válidas.
+
+Imagen: recursos/BD-IMG02-normalizacion.png
+Texto alternativo: Comparación de datos repetidos y entidades separadas.
+Pie de imagen: Comparación de datos repetidos y entidades separadas.
+
+Video: https://www.youtube.com/watch?v=lr9p3YHVfJI
+Título del bloque: Evitar duplicaciones y anomalías
+Después del video: escribe qué concepto del recurso se aplica al caso de la biblioteca.

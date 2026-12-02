@@ -1,0 +1,15 @@
+﻿PRUEBAS NEGATIVAS
+1. Curso sin título: guardar debe mostrar el campo obligatorio.
+2. Ejercicio sin solución o con relaciones incompletas: no debe publicarse como válido.
+3. Completar sin palabras marcadas: corregir antes de guardar.
+4. Crucigrama con letras distintas en una intersección: corregir la configuración.
+5. Evaluación con 9 preguntas o 4 ejercicios: comprobar validación de mínimos.
+6. Seleccionar recursos_negativos/formato-no-admitido.txt como imagen: debe rechazarse.
+7. Pegar https://example.invalid/video en el bloque YouTube: debe rechazarse.
+8. Usar un código de clase de 5 caracteres: debe indicarse que requiere 6.
+9. Utilizar una invitación revocada de esta misma ronda: comprobar el mensaje.
+10. Intentar unir al alumno a un segundo grupo del mismo curso: comprobar la restricción; sí debe poder pertenecer a cursos distintos.
+11. Dejar campos de registro vacíos, repetir mal la contraseña y usar credenciales incorrectas.
+12. Cortar internet durante la incorporación o actualización: registrar la respuesta y recuperación.
+
+Para obtener la invitación revocada, créala y revócala dentro de esta ronda. No se distribuyen tokens antiguos como datos fijos.

@@ -1,0 +1,15 @@
+﻿SAMPLE Bases de datos relacionales aplicadas
+Descripción: Modela una biblioteca, relaciona sus datos y practica consultas SQL con actividades guiadas.
+Nivel: Fundamental
+Cargar contenido base: DESACTIVADO
+Grupos nuevos: BD SAMPLE A y BD SAMPLE B
+Sustituye SAMPLE por la fecha o identificador de la ejecución para no mezclar pruebas.
+
+Unidad 1: Modelado e integridad de datos | Color Azul
+Subtema 1.1: Modelo relacional y claves
+Subtema 1.2: Normalización
+Unidad 2: Consultas y operaciones SQL | Color Verde
+Subtema 2.1: Consultas SQL
+Subtema 2.2: Transacciones
+
+

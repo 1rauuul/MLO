@@ -1,0 +1,2048 @@
+﻿{
+  "key": "BD",
+  "folder": "03_curso_bases_de_datos",
+  "title": "SAMPLE Bases de datos relacionales aplicadas",
+  "description": "Modela una biblioteca, relaciona sus datos y practica consultas SQL con actividades guiadas.",
+  "units": [
+    {
+      "number": 1,
+      "title": "Modelado e integridad de datos",
+      "color": "Azul",
+      "topics": [
+        {
+          "number": "1.1",
+          "title": "Modelo relacional y claves"
+        },
+        {
+          "number": "1.2",
+          "title": "Normalización"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Consultas y operaciones SQL",
+      "color": "Verde",
+      "topics": [
+        {
+          "number": "2.1",
+          "title": "Consultas SQL"
+        },
+        {
+          "number": "2.2",
+          "title": "Transacciones"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "BD-L01",
+      "topic": "1.1",
+      "title": "De la biblioteca a las tablas",
+      "text": "Una biblioteca necesita distinguir las obras de sus copias físicas. Libro describe una obra mediante título e ISBN; Ejemplar identifica cada copia con un código de inventario. Dos ejemplares del mismo libro comparten la obra, pero pueden tener disponibilidades diferentes.\n\nUna tabla organiza registros en filas y atributos en columnas. En Libro, cada fila describe una obra y cada columna guarda un dato del mismo tipo. La clave primaria identifica cada registro sin depender de su posición.\n\nCaso de trabajo: Libro 1 tiene el título Introducción a las bases de datos. Los ejemplares E001 y E002 apuntan al mismo libro. Registrar el título en cada préstamo repetiría información: conviene guardar la referencia al ejemplar y recuperar la obra a través de sus relaciones.\n\nTabla para insertar: Entidad | Identificador | Referencia. Libro | id | ninguna. Ejemplar | id | libro_id. Prestamo | id | ejemplar_id.\n\nSíntesis: una fila es un registro, una columna es un atributo y una referencia conecta entidades distintas.",
+      "image": "BD-IMG01-modelo.png",
+      "video": null
+    },
+    {
+      "id": "BD-L02",
+      "topic": "1.2",
+      "title": "Evitar duplicaciones y anomalías",
+      "text": "Cuando los datos del libro se repiten en cada préstamo, corregir un título exige cambiar muchas filas. Si una queda sin actualizar, la biblioteca presenta información contradictoria. Esto es una anomalía de actualización.\n\nSeparar Libro, Ejemplar y Prestamo permite modificar los datos de una obra en un solo lugar. La clave primaria distingue cada registro. La clave foránea conserva la referencia al registro relacionado y la integridad referencial evita apuntar a un libro o ejemplar inexistente.\n\nEn un préstamo nuevo no se copia toda la ficha del libro: se registra el ejemplar y la información propia de la operación. Antes de eliminar una obra hay que revisar sus ejemplares y préstamos, respetando las restricciones definidas.\n\nComprobación: si cambia el título de Libro 1, sus dos ejemplares conservan la relación y muestran el título actualizado. La identificación de los ejemplares no cambia.\n\nSíntesis: identifica entidades, separa sus atributos y utiliza referencias válidas.",
+      "image": "BD-IMG02-normalizacion.png",
+      "video": "https://www.youtube.com/watch?v=lr9p3YHVfJI"
+    },
+    {
+      "id": "BD-L03",
+      "topic": "2.1",
+      "title": "Consultar préstamos con SELECT y JOIN",
+      "text": "SELECT indica qué columnas queremos recuperar y FROM define la tabla de origen. WHERE filtra los registros; ORDER BY organiza la salida. El orden escrito de estas cláusulas no debe confundirse con el orden lógico con que el motor procesa la consulta.\n\nPara mostrar el título de un préstamo se conectan Prestamo, Ejemplar y Libro. El primer JOIN relaciona el ejemplar con el préstamo; el segundo recupera los datos de la obra.\n\nConsulta para insertar como código:\nSELECT l.titulo, p.fecha_prestamo\nFROM Prestamo p\nJOIN Ejemplar e ON e.id = p.ejemplar_id\nJOIN Libro l ON l.id = e.libro_id\nWHERE p.fecha_devolucion IS NULL\nORDER BY p.fecha_prestamo;\n\nCon los datos del archivo biblioteca.csv, la consulta debe mostrar Introducción a las bases de datos para el préstamo pendiente. Un préstamo con fecha de devolución queda fuera del filtro.\n\nSíntesis: selecciona columnas, conecta claves y aplica una condición que corresponda a la pregunta.",
+      "image": null,
+      "video": "https://www.youtube.com/watch?v=0BstRqp6Svg"
+    },
+    {
+      "id": "BD-L04",
+      "topic": "2.2",
+      "title": "Registrar operaciones completas y seguras",
+      "text": "Registrar un préstamo implica guardar la operación y cambiar la disponibilidad del ejemplar. Si solo se guarda una de esas acciones, los datos quedan inconsistentes: puede aparecer un préstamo sin que el ejemplar deje de estar disponible.\n\nUna transacción agrupa cambios que deben confirmarse juntos. BEGIN inicia el conjunto, COMMIT confirma y ROLLBACK revierte lo que aún no se ha confirmado. La aplicación debe comprobar primero que el ejemplar esté disponible.\n\nSecuencia conceptual: iniciar la transacción, insertar el préstamo, actualizar el ejemplar y confirmar. Si una validación o escritura falla, se revierte el conjunto y se informa al usuario. Este paquete no requiere instalar un servidor SQL; la consulta y los datos se usan como contenido didáctico del CMS.\n\nComprobación: tras confirmar, el préstamo existe y el ejemplar está ocupado. Tras revertir una operación fallida, el ejemplar conserva su disponibilidad anterior.\n\nSíntesis: una operación de negocio completa debe dejar un estado coherente.",
+      "image": null,
+      "video": null
+    }
+  ],
+  "exercises": [
+    {
+      "type": "order",
+      "prompt": "Ordena el diseño de una tabla desde los requisitos hasta su registro de prueba.",
+      "instructions": "Coloca los elementos en el orden indicado por la consigna.",
+      "correct_order": [
+        "Identificar los datos del libro",
+        "Definir columnas y tipos",
+        "Elegir la clave primaria",
+        "Crear la tabla",
+        "Insertar un libro de prueba"
+      ],
+      "config": {},
+      "explanation": "Primero se identifica la información; después se estructura, se identifica y se prueba.",
+      "id": "BD-1-E01",
+      "topic": "1.1",
+      "example": {
+        "title": "Ordenar en la biblioteca 1-1",
+        "steps": [
+          {
+            "text": "Identifica los datos de la consigna: Ordena el diseño de una tabla desde los requisitos hasta su registro de prueba.",
+            "why": "La solución debe responder a la tarea concreta."
+          },
+          {
+            "text": "Aplica la solución: Identificar los datos del libro → Definir columnas y tipos → Elegir la clave primaria → Crear la tabla → Insertar un libro de prueba",
+            "why": "Primero se identifica la información; después se estructura, se identifica y se prueba."
+          },
+          {
+            "text": "Comprueba el resultado y explica la relación con la lección.",
+            "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+          }
+        ],
+        "hints": [
+          "Revisa el concepto en la lección del mismo subtema.",
+          "Comprueba cada elemento antes de finalizar."
+        ]
+      }
+    },
+    {
+      "type": "order",
+      "prompt": "Ordena la creación de tablas cuando Prestamo depende de Ejemplar y Ejemplar depende de Libro.",
+      "instructions": "Coloca los elementos en el orden indicado por la consigna.",
+      "correct_order": [
+        "Crear Libro",
+        "Crear Ejemplar con referencia a Libro",
+        "Crear Prestamo con referencia a Ejemplar"
+      ],
+      "config": {},
+      "explanation": "Una clave foránea requiere que la tabla referenciada exista primero.",
+      "id": "BD-1-E02",
+      "topic": "1.1",
+      "example": {
+        "title": "Ordenar en la biblioteca 1-2",
+        "steps": [
+          {
+            "text": "Identifica los datos de la consigna: Ordena la creación de tablas cuando Prestamo depende de Ejemplar y Ejemplar depende de Libro.",
+            "why": "La solución debe responder a la tarea concreta."
+          },
+          {
+            "text": "Aplica la solución: Crear Libro → Crear Ejemplar con referencia a Libro → Crear Prestamo con referencia a Ejemplar",
+            "why": "Una clave foránea requiere que la tabla referenciada exista primero."
+          },
+          {
+            "text": "Comprueba el resultado y explica la relación con la lección.",
+            "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+          }
+        ],
+        "hints": [
+          "Revisa el concepto en la lección del mismo subtema.",
+          "Comprueba cada elemento antes de finalizar."
+        ]
+      }
+    },
+    {
+      "type": "order",
+      "prompt": "Ordena la eliminación de registros para respetar las referencias de este ejemplo.",
+      "instructions": "Coloca los elementos en el orden indicado por la consigna.",
+      "correct_order": [
+        "Eliminar el préstamo del ejemplar",
+        "Eliminar el ejemplar del libro",
+        "Eliminar el libro"
+      ],
+      "config": {},
+      "explanation": "Los registros dependientes se retiran antes que sus referencias cuando no hay borrado en cascada.",
+      "id": "BD-1-E03",
+      "topic": "1.1",
+      "example": {
+        "title": "Ordenar en la biblioteca 1-3",
+        "steps": [
+          {
+            "text": "Identifica los datos de la consigna: Ordena la eliminación de registros para respetar las referencias de este ejemplo.",
+            "why": "La solución debe responder a la tarea concreta."
+          },
+          {
+            "text": "Aplica la solución: Eliminar el préstamo del ejemplar → Eliminar el ejemplar del libro → Eliminar el libro",
+            "why": "Los registros dependientes se retiran antes que sus referencias cuando no hay borrado en cascada."
+          },
+          {
+            "text": "Comprueba el resultado y explica la relación con la lección.",
+            "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+          }
+        ],
+        "hints": [
+          "Revisa el concepto en la lección del mismo subtema.",
+          "Comprueba cada elemento antes de finalizar."
+        ]
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "Completa las oraciones con los conceptos correctos.",
+      "instructions": "Marca en el editor como respuestas las palabras indicadas entre llaves dobles.",
+      "correct_order": [],
+      "config": {
+        "sentences": [
+          "Una {{fila}} representa un registro.",
+          "Una {{columna}} representa un atributo."
+        ],
+        "bank": [
+          "pantalla",
+          "carpeta"
+        ]
+      },
+      "explanation": "Fila es un registro y columna es un dato del mismo tipo.",
+      "id": "BD-1-E04",
+      "topic": "1.1"
+    },
+    {
+      "type": "fill",
+      "prompt": "Completa las oraciones con los conceptos correctos.",
+      "instructions": "Marca en el editor como respuestas las palabras indicadas entre llaves dobles.",
+      "correct_order": [],
+      "config": {
+        "sentences": [
+          "La clave {{primaria}} identifica de forma única un registro.",
+          "La clave {{foranea}} referencia una clave de otra tabla."
+        ],
+        "bank": [
+          "visual",
+          "temporal"
+        ]
+      },
+      "explanation": "Las claves permiten identificar y relacionar registros; se utiliza foranea sin acento como palabra de la actividad.",
+      "id": "BD-1-E05",
+      "topic": "1.1"
+    },
+    {
+      "type": "fill",
+      "prompt": "Completa las oraciones con los conceptos correctos.",
+      "instructions": "Marca en el editor como respuestas las palabras indicadas entre llaves dobles.",
+      "correct_order": [],
+      "config": {
+        "sentences": [
+          "Separar datos repetidos ayuda a la {{normalizacion}}.",
+          "La integridad {{referencial}} evita referencias inexistentes."
+        ],
+        "bank": [
+          "animacion",
+          "decorativa"
+        ]
+      },
+      "explanation": "La normalización reduce redundancia; la integridad referencial mantiene relaciones válidas.",
+      "id": "BD-1-E06",
+      "topic": "1.1"
+    },
+    {
+      "type": "match",
+      "prompt": "Relaciona cada concepto con su definición.",
+      "instructions": "Une cada elemento con una sola correspondencia correcta.",
+      "correct_order": [],
+      "config": {
+        "pairs": [
+          {
+            "left": "Libro",
+            "right": "Obra descrita por título e ISBN"
+          },
+          {
+            "left": "Ejemplar",
+            "right": "Copia física de un libro"
+          },
+          {
+            "left": "Prestamo",
+            "right": "Registro de entrega y devolución"
+          }
+        ]
+      },
+      "explanation": "Una obra puede tener varias copias y cada préstamo corresponde a una copia.",
+      "id": "BD-1-E07",
+      "topic": "1.1"
+    },
+    {
+      "type": "match",
+      "prompt": "Relaciona cada concepto con su definición.",
+      "instructions": "Une cada elemento con una sola correspondencia correcta.",
+      "correct_order": [],
+      "config": {
+        "pairs": [
+          {
+            "left": "Clave primaria",
+            "right": "Identificador único del registro"
+          },
+          {
+            "left": "Clave foránea",
+            "right": "Referencia a otra tabla"
+          },
+          {
+            "left": "Restricción NOT NULL",
+            "right": "Obliga a proporcionar un valor"
+          }
+        ]
+      },
+      "explanation": "Cada restricción cumple una función diferente de integridad.",
+      "id": "BD-1-E08",
+      "topic": "1.1"
+    },
+    {
+      "type": "crossword",
+      "prompt": "Resuelve el crucigrama de conceptos.",
+      "instructions": "Escribe las palabras en mayúsculas, sin espacios ni acentos.",
+      "correct_order": [],
+      "config": {
+        "crossword": {
+          "rows": 5,
+          "cols": 5,
+          "entries": [
+            {
+              "word": "TABLA",
+              "clue": "Estructura que agrupa registros",
+              "row": 3,
+              "col": 0,
+              "direction": "across"
+            },
+            {
+              "word": "FILA",
+              "clue": "Registro horizontal de una tabla",
+              "row": 0,
+              "col": 1,
+              "direction": "down"
+            }
+          ]
+        }
+      },
+      "explanation": "TABLA y FILA comparten una letra en la cuadrícula.",
+      "id": "BD-1-E09",
+      "topic": "1.1"
+    },
+    {
+      "type": "crossword",
+      "prompt": "Resuelve el crucigrama de conceptos.",
+      "instructions": "Escribe las palabras en mayúsculas, sin espacios ni acentos.",
+      "correct_order": [],
+      "config": {
+        "crossword": {
+          "rows": 5,
+          "cols": 5,
+          "entries": [
+            {
+              "word": "CLAVE",
+              "clue": "Atributo identificador o de referencia",
+              "row": 2,
+              "col": 0,
+              "direction": "across"
+            },
+            {
+              "word": "VALOR",
+              "clue": "Dato guardado en una celda",
+              "row": 0,
+              "col": 1,
+              "direction": "down"
+            }
+          ]
+        }
+      },
+      "explanation": "Una clave usa valores para identificar o relacionar registros.",
+      "id": "BD-1-E10",
+      "topic": "1.1"
+    },
+    {
+      "type": "order",
+      "prompt": "Ordena estas cláusulas según su posición en una consulta SELECT.",
+      "instructions": "Coloca los elementos en el orden indicado por la consigna.",
+      "correct_order": [
+        "SELECT",
+        "FROM",
+        "WHERE",
+        "ORDER BY"
+      ],
+      "config": {},
+      "explanation": "Esta es la sintaxis escrita de la consulta, no el orden lógico de procesamiento.",
+      "id": "BD-2-E01",
+      "topic": "2.1",
+      "example": {
+        "title": "Ordenar en la biblioteca 2-1",
+        "steps": [
+          {
+            "text": "Identifica los datos de la consigna: Ordena estas cláusulas según su posición en una consulta SELECT.",
+            "why": "La solución debe responder a la tarea concreta."
+          },
+          {
+            "text": "Aplica la solución: SELECT → FROM → WHERE → ORDER BY",
+            "why": "Esta es la sintaxis escrita de la consulta, no el orden lógico de procesamiento."
+          },
+          {
+            "text": "Comprueba el resultado y explica la relación con la lección.",
+            "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+          }
+        ],
+        "hints": [
+          "Revisa el concepto en la lección del mismo subtema.",
+          "Comprueba cada elemento antes de finalizar."
+        ]
+      }
+    },
+    {
+      "type": "order",
+      "prompt": "Ordena la consulta que obtiene títulos con préstamos pendientes.",
+      "instructions": "Coloca los elementos en el orden indicado por la consigna.",
+      "correct_order": [
+        "SELECT l.titulo",
+        "FROM Libro l",
+        "JOIN Ejemplar e ON e.libro_id = l.id",
+        "JOIN Prestamo p ON p.ejemplar_id = e.id",
+        "WHERE p.fecha_devolucion IS NULL"
+      ],
+      "config": {},
+      "explanation": "Los JOIN conectan las claves y WHERE filtra los préstamos pendientes.",
+      "id": "BD-2-E02",
+      "topic": "2.1",
+      "example": {
+        "title": "Ordenar en la biblioteca 2-2",
+        "steps": [
+          {
+            "text": "Identifica los datos de la consigna: Ordena la consulta que obtiene títulos con préstamos pendientes.",
+            "why": "La solución debe responder a la tarea concreta."
+          },
+          {
+            "text": "Aplica la solución: SELECT l.titulo → FROM Libro l → JOIN Ejemplar e ON e.libro_id = l.id → JOIN Prestamo p ON p.ejemplar_id = e.id → WHERE p.fecha_devolucion IS NULL",
+            "why": "Los JOIN conectan las claves y WHERE filtra los préstamos pendientes."
+          },
+          {
+            "text": "Comprueba el resultado y explica la relación con la lección.",
+            "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+          }
+        ],
+        "hints": [
+          "Revisa el concepto en la lección del mismo subtema.",
+          "Comprueba cada elemento antes de finalizar."
+        ]
+      }
+    },
+    {
+      "type": "order",
+      "prompt": "Ordena una operación de préstamo confirmada correctamente.",
+      "instructions": "Coloca los elementos en el orden indicado por la consigna.",
+      "correct_order": [
+        "BEGIN",
+        "INSERT INTO Prestamo",
+        "UPDATE Ejemplar SET disponible = 0",
+        "COMMIT"
+      ],
+      "config": {},
+      "explanation": "La transacción agrupa los cambios y COMMIT los confirma juntos.",
+      "id": "BD-2-E03",
+      "topic": "2.1",
+      "example": {
+        "title": "Ordenar en la biblioteca 2-3",
+        "steps": [
+          {
+            "text": "Identifica los datos de la consigna: Ordena una operación de préstamo confirmada correctamente.",
+            "why": "La solución debe responder a la tarea concreta."
+          },
+          {
+            "text": "Aplica la solución: BEGIN → INSERT INTO Prestamo → UPDATE Ejemplar SET disponible = 0 → COMMIT",
+            "why": "La transacción agrupa los cambios y COMMIT los confirma juntos."
+          },
+          {
+            "text": "Comprueba el resultado y explica la relación con la lección.",
+            "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+          }
+        ],
+        "hints": [
+          "Revisa el concepto en la lección del mismo subtema.",
+          "Comprueba cada elemento antes de finalizar."
+        ]
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "Completa las oraciones con los conceptos correctos.",
+      "instructions": "Marca en el editor como respuestas las palabras indicadas entre llaves dobles.",
+      "correct_order": [],
+      "config": {
+        "sentences": [
+          "{{SELECT}} indica las columnas que se recuperan.",
+          "{{FROM}} indica la tabla de origen."
+        ],
+        "bank": [
+          "COMMIT",
+          "ROLLBACK"
+        ]
+      },
+      "explanation": "SELECT define la proyección y FROM el origen de los registros.",
+      "id": "BD-2-E04",
+      "topic": "2.1"
+    },
+    {
+      "type": "fill",
+      "prompt": "Completa las oraciones con los conceptos correctos.",
+      "instructions": "Marca en el editor como respuestas las palabras indicadas entre llaves dobles.",
+      "correct_order": [],
+      "config": {
+        "sentences": [
+          "{{WHERE}} filtra los registros.",
+          "{{JOIN}} combina tablas relacionadas."
+        ],
+        "bank": [
+          "BEGIN",
+          "DELETE"
+        ]
+      },
+      "explanation": "WHERE aplica condiciones y JOIN combina filas según una relación.",
+      "id": "BD-2-E05",
+      "topic": "2.1"
+    },
+    {
+      "type": "fill",
+      "prompt": "Completa las oraciones con los conceptos correctos.",
+      "instructions": "Marca en el editor como respuestas las palabras indicadas entre llaves dobles.",
+      "correct_order": [],
+      "config": {
+        "sentences": [
+          "{{COMMIT}} confirma una transacción.",
+          "{{ROLLBACK}} revierte los cambios sin confirmar."
+        ],
+        "bank": [
+          "ORDER",
+          "GROUP"
+        ]
+      },
+      "explanation": "La confirmación y la reversión son salidas distintas de la transacción.",
+      "id": "BD-2-E06",
+      "topic": "2.1"
+    },
+    {
+      "type": "match",
+      "prompt": "Relaciona cada concepto con su definición.",
+      "instructions": "Une cada elemento con una sola correspondencia correcta.",
+      "correct_order": [],
+      "config": {
+        "pairs": [
+          {
+            "left": "SELECT",
+            "right": "Elegir columnas"
+          },
+          {
+            "left": "WHERE",
+            "right": "Aplicar una condición"
+          },
+          {
+            "left": "ORDER BY",
+            "right": "Ordenar el resultado"
+          }
+        ]
+      },
+      "explanation": "Elegir, filtrar y ordenar son operaciones diferentes.",
+      "id": "BD-2-E07",
+      "topic": "2.1"
+    },
+    {
+      "type": "match",
+      "prompt": "Relaciona cada concepto con su definición.",
+      "instructions": "Une cada elemento con una sola correspondencia correcta.",
+      "correct_order": [],
+      "config": {
+        "pairs": [
+          {
+            "left": "BEGIN",
+            "right": "Iniciar una transacción"
+          },
+          {
+            "left": "COMMIT",
+            "right": "Confirmar sus cambios"
+          },
+          {
+            "left": "ROLLBACK",
+            "right": "Deshacer sus cambios pendientes"
+          }
+        ]
+      },
+      "explanation": "Una operación completa termina confirmada o revertida.",
+      "id": "BD-2-E08",
+      "topic": "2.1"
+    },
+    {
+      "type": "crossword",
+      "prompt": "Resuelve el crucigrama de conceptos.",
+      "instructions": "Escribe las palabras en mayúsculas, sin espacios ni acentos.",
+      "correct_order": [],
+      "config": {
+        "crossword": {
+          "rows": 5,
+          "cols": 5,
+          "entries": [
+            {
+              "word": "JOIN",
+              "clue": "Operación que combina tablas",
+              "row": 0,
+              "col": 0,
+              "direction": "across"
+            },
+            {
+              "word": "ORDEN",
+              "clue": "Secuencia aplicada al resultado",
+              "row": 0,
+              "col": 1,
+              "direction": "down"
+            }
+          ]
+        }
+      },
+      "explanation": "JOIN combina registros y ORDER BY permite darles un orden.",
+      "id": "BD-2-E09",
+      "topic": "2.1"
+    },
+    {
+      "type": "crossword",
+      "prompt": "Resuelve el crucigrama de conceptos.",
+      "instructions": "Escribe las palabras en mayúsculas, sin espacios ni acentos.",
+      "correct_order": [],
+      "config": {
+        "crossword": {
+          "rows": 5,
+          "cols": 5,
+          "entries": [
+            {
+              "word": "DATO",
+              "clue": "Unidad de información almacenada",
+              "row": 1,
+              "col": 0,
+              "direction": "across"
+            },
+            {
+              "word": "TABLA",
+              "clue": "Conjunto organizado de registros",
+              "row": 0,
+              "col": 1,
+              "direction": "down"
+            }
+          ]
+        }
+      },
+      "explanation": "Los datos se organizan en tablas relacionadas.",
+      "id": "BD-2-E10",
+      "topic": "2.1"
+    }
+  ],
+  "examples": [
+    {
+      "type": "order",
+      "prompt": "Ordena el diseño de una tabla desde los requisitos hasta su registro de prueba.",
+      "instructions": "Coloca los elementos en el orden indicado por la consigna.",
+      "correct_order": [
+        "Identificar los datos del libro",
+        "Definir columnas y tipos",
+        "Elegir la clave primaria",
+        "Crear la tabla",
+        "Insertar un libro de prueba"
+      ],
+      "config": {},
+      "explanation": "Primero se identifica la información; después se estructura, se identifica y se prueba.",
+      "id": "BD-1-X01",
+      "topic": "1.1",
+      "title": "Ordenar en la biblioteca 1-1",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Ordena el diseño de una tabla desde los requisitos hasta su registro de prueba.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: Identificar los datos del libro → Definir columnas y tipos → Elegir la clave primaria → Crear la tabla → Insertar un libro de prueba",
+          "why": "Primero se identifica la información; después se estructura, se identifica y se prueba."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "order",
+      "prompt": "Ordena la creación de tablas cuando Prestamo depende de Ejemplar y Ejemplar depende de Libro.",
+      "instructions": "Coloca los elementos en el orden indicado por la consigna.",
+      "correct_order": [
+        "Crear Libro",
+        "Crear Ejemplar con referencia a Libro",
+        "Crear Prestamo con referencia a Ejemplar"
+      ],
+      "config": {},
+      "explanation": "Una clave foránea requiere que la tabla referenciada exista primero.",
+      "id": "BD-1-X02",
+      "topic": "1.1",
+      "title": "Ordenar en la biblioteca 1-2",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Ordena la creación de tablas cuando Prestamo depende de Ejemplar y Ejemplar depende de Libro.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: Crear Libro → Crear Ejemplar con referencia a Libro → Crear Prestamo con referencia a Ejemplar",
+          "why": "Una clave foránea requiere que la tabla referenciada exista primero."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "order",
+      "prompt": "Ordena la eliminación de registros para respetar las referencias de este ejemplo.",
+      "instructions": "Coloca los elementos en el orden indicado por la consigna.",
+      "correct_order": [
+        "Eliminar el préstamo del ejemplar",
+        "Eliminar el ejemplar del libro",
+        "Eliminar el libro"
+      ],
+      "config": {},
+      "explanation": "Los registros dependientes se retiran antes que sus referencias cuando no hay borrado en cascada.",
+      "id": "BD-1-X03",
+      "topic": "1.1",
+      "title": "Ordenar en la biblioteca 1-3",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Ordena la eliminación de registros para respetar las referencias de este ejemplo.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: Eliminar el préstamo del ejemplar → Eliminar el ejemplar del libro → Eliminar el libro",
+          "why": "Los registros dependientes se retiran antes que sus referencias cuando no hay borrado en cascada."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "fill",
+      "prompt": "Completa las oraciones con los conceptos correctos.",
+      "instructions": "Marca en el editor como respuestas las palabras indicadas entre llaves dobles.",
+      "correct_order": [],
+      "config": {
+        "sentences": [
+          "Una {{fila}} representa un registro.",
+          "Una {{columna}} representa un atributo."
+        ],
+        "bank": [
+          "pantalla",
+          "carpeta"
+        ]
+      },
+      "explanation": "Fila es un registro y columna es un dato del mismo tipo.",
+      "id": "BD-1-X04",
+      "topic": "1.1",
+      "title": "Completar en la biblioteca 1-4",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Completa las oraciones con los conceptos correctos.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: fila; columna",
+          "why": "Fila es un registro y columna es un dato del mismo tipo."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "fill",
+      "prompt": "Completa las oraciones con los conceptos correctos.",
+      "instructions": "Marca en el editor como respuestas las palabras indicadas entre llaves dobles.",
+      "correct_order": [],
+      "config": {
+        "sentences": [
+          "La clave {{primaria}} identifica de forma única un registro.",
+          "La clave {{foranea}} referencia una clave de otra tabla."
+        ],
+        "bank": [
+          "visual",
+          "temporal"
+        ]
+      },
+      "explanation": "Las claves permiten identificar y relacionar registros; se utiliza foranea sin acento como palabra de la actividad.",
+      "id": "BD-1-X05",
+      "topic": "1.1",
+      "title": "Completar en la biblioteca 1-5",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Completa las oraciones con los conceptos correctos.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: primaria; foranea",
+          "why": "Las claves permiten identificar y relacionar registros; se utiliza foranea sin acento como palabra de la actividad."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "fill",
+      "prompt": "Completa las oraciones con los conceptos correctos.",
+      "instructions": "Marca en el editor como respuestas las palabras indicadas entre llaves dobles.",
+      "correct_order": [],
+      "config": {
+        "sentences": [
+          "Separar datos repetidos ayuda a la {{normalizacion}}.",
+          "La integridad {{referencial}} evita referencias inexistentes."
+        ],
+        "bank": [
+          "animacion",
+          "decorativa"
+        ]
+      },
+      "explanation": "La normalización reduce redundancia; la integridad referencial mantiene relaciones válidas.",
+      "id": "BD-1-X06",
+      "topic": "1.1",
+      "title": "Completar en la biblioteca 1-6",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Completa las oraciones con los conceptos correctos.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: normalizacion; referencial",
+          "why": "La normalización reduce redundancia; la integridad referencial mantiene relaciones válidas."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "match",
+      "prompt": "Relaciona cada concepto con su definición.",
+      "instructions": "Une cada elemento con una sola correspondencia correcta.",
+      "correct_order": [],
+      "config": {
+        "pairs": [
+          {
+            "left": "Libro",
+            "right": "Obra descrita por título e ISBN"
+          },
+          {
+            "left": "Ejemplar",
+            "right": "Copia física de un libro"
+          },
+          {
+            "left": "Prestamo",
+            "right": "Registro de entrega y devolución"
+          }
+        ]
+      },
+      "explanation": "Una obra puede tener varias copias y cada préstamo corresponde a una copia.",
+      "id": "BD-1-X07",
+      "topic": "1.1",
+      "title": "Relacionar en la biblioteca 1-7",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Relaciona cada concepto con su definición.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: Libro = Obra descrita por título e ISBN; Ejemplar = Copia física de un libro; Prestamo = Registro de entrega y devolución",
+          "why": "Una obra puede tener varias copias y cada préstamo corresponde a una copia."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "match",
+      "prompt": "Relaciona cada concepto con su definición.",
+      "instructions": "Une cada elemento con una sola correspondencia correcta.",
+      "correct_order": [],
+      "config": {
+        "pairs": [
+          {
+            "left": "Clave primaria",
+            "right": "Identificador único del registro"
+          },
+          {
+            "left": "Clave foránea",
+            "right": "Referencia a otra tabla"
+          },
+          {
+            "left": "Restricción NOT NULL",
+            "right": "Obliga a proporcionar un valor"
+          }
+        ]
+      },
+      "explanation": "Cada restricción cumple una función diferente de integridad.",
+      "id": "BD-1-X08",
+      "topic": "1.1",
+      "title": "Relacionar en la biblioteca 1-8",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Relaciona cada concepto con su definición.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: Clave primaria = Identificador único del registro; Clave foránea = Referencia a otra tabla; Restricción NOT NULL = Obliga a proporcionar un valor",
+          "why": "Cada restricción cumple una función diferente de integridad."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "crossword",
+      "prompt": "Resuelve el crucigrama de conceptos.",
+      "instructions": "Escribe las palabras en mayúsculas, sin espacios ni acentos.",
+      "correct_order": [],
+      "config": {
+        "crossword": {
+          "rows": 5,
+          "cols": 5,
+          "entries": [
+            {
+              "word": "TABLA",
+              "clue": "Estructura que agrupa registros",
+              "row": 3,
+              "col": 0,
+              "direction": "across"
+            },
+            {
+              "word": "FILA",
+              "clue": "Registro horizontal de una tabla",
+              "row": 0,
+              "col": 1,
+              "direction": "down"
+            }
+          ]
+        }
+      },
+      "explanation": "TABLA y FILA comparten una letra en la cuadrícula.",
+      "id": "BD-1-X09",
+      "topic": "1.1",
+      "title": "Crucigrama en la biblioteca 1-9",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Resuelve el crucigrama de conceptos.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: TABLA; FILA",
+          "why": "TABLA y FILA comparten una letra en la cuadrícula."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "crossword",
+      "prompt": "Resuelve el crucigrama de conceptos.",
+      "instructions": "Escribe las palabras en mayúsculas, sin espacios ni acentos.",
+      "correct_order": [],
+      "config": {
+        "crossword": {
+          "rows": 5,
+          "cols": 5,
+          "entries": [
+            {
+              "word": "CLAVE",
+              "clue": "Atributo identificador o de referencia",
+              "row": 2,
+              "col": 0,
+              "direction": "across"
+            },
+            {
+              "word": "VALOR",
+              "clue": "Dato guardado en una celda",
+              "row": 0,
+              "col": 1,
+              "direction": "down"
+            }
+          ]
+        }
+      },
+      "explanation": "Una clave usa valores para identificar o relacionar registros.",
+      "id": "BD-1-X10",
+      "topic": "1.1",
+      "title": "Crucigrama en la biblioteca 1-10",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Resuelve el crucigrama de conceptos.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: CLAVE; VALOR",
+          "why": "Una clave usa valores para identificar o relacionar registros."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "order",
+      "prompt": "Ordena estas cláusulas según su posición en una consulta SELECT.",
+      "instructions": "Coloca los elementos en el orden indicado por la consigna.",
+      "correct_order": [
+        "SELECT",
+        "FROM",
+        "WHERE",
+        "ORDER BY"
+      ],
+      "config": {},
+      "explanation": "Esta es la sintaxis escrita de la consulta, no el orden lógico de procesamiento.",
+      "id": "BD-2-X01",
+      "topic": "2.1",
+      "title": "Ordenar en la biblioteca 2-1",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Ordena estas cláusulas según su posición en una consulta SELECT.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: SELECT → FROM → WHERE → ORDER BY",
+          "why": "Esta es la sintaxis escrita de la consulta, no el orden lógico de procesamiento."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "order",
+      "prompt": "Ordena la consulta que obtiene títulos con préstamos pendientes.",
+      "instructions": "Coloca los elementos en el orden indicado por la consigna.",
+      "correct_order": [
+        "SELECT l.titulo",
+        "FROM Libro l",
+        "JOIN Ejemplar e ON e.libro_id = l.id",
+        "JOIN Prestamo p ON p.ejemplar_id = e.id",
+        "WHERE p.fecha_devolucion IS NULL"
+      ],
+      "config": {},
+      "explanation": "Los JOIN conectan las claves y WHERE filtra los préstamos pendientes.",
+      "id": "BD-2-X02",
+      "topic": "2.1",
+      "title": "Ordenar en la biblioteca 2-2",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Ordena la consulta que obtiene títulos con préstamos pendientes.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: SELECT l.titulo → FROM Libro l → JOIN Ejemplar e ON e.libro_id = l.id → JOIN Prestamo p ON p.ejemplar_id = e.id → WHERE p.fecha_devolucion IS NULL",
+          "why": "Los JOIN conectan las claves y WHERE filtra los préstamos pendientes."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "order",
+      "prompt": "Ordena una operación de préstamo confirmada correctamente.",
+      "instructions": "Coloca los elementos en el orden indicado por la consigna.",
+      "correct_order": [
+        "BEGIN",
+        "INSERT INTO Prestamo",
+        "UPDATE Ejemplar SET disponible = 0",
+        "COMMIT"
+      ],
+      "config": {},
+      "explanation": "La transacción agrupa los cambios y COMMIT los confirma juntos.",
+      "id": "BD-2-X03",
+      "topic": "2.1",
+      "title": "Ordenar en la biblioteca 2-3",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Ordena una operación de préstamo confirmada correctamente.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: BEGIN → INSERT INTO Prestamo → UPDATE Ejemplar SET disponible = 0 → COMMIT",
+          "why": "La transacción agrupa los cambios y COMMIT los confirma juntos."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "fill",
+      "prompt": "Completa las oraciones con los conceptos correctos.",
+      "instructions": "Marca en el editor como respuestas las palabras indicadas entre llaves dobles.",
+      "correct_order": [],
+      "config": {
+        "sentences": [
+          "{{SELECT}} indica las columnas que se recuperan.",
+          "{{FROM}} indica la tabla de origen."
+        ],
+        "bank": [
+          "COMMIT",
+          "ROLLBACK"
+        ]
+      },
+      "explanation": "SELECT define la proyección y FROM el origen de los registros.",
+      "id": "BD-2-X04",
+      "topic": "2.1",
+      "title": "Completar en la biblioteca 2-4",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Completa las oraciones con los conceptos correctos.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: SELECT; FROM",
+          "why": "SELECT define la proyección y FROM el origen de los registros."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "fill",
+      "prompt": "Completa las oraciones con los conceptos correctos.",
+      "instructions": "Marca en el editor como respuestas las palabras indicadas entre llaves dobles.",
+      "correct_order": [],
+      "config": {
+        "sentences": [
+          "{{WHERE}} filtra los registros.",
+          "{{JOIN}} combina tablas relacionadas."
+        ],
+        "bank": [
+          "BEGIN",
+          "DELETE"
+        ]
+      },
+      "explanation": "WHERE aplica condiciones y JOIN combina filas según una relación.",
+      "id": "BD-2-X05",
+      "topic": "2.1",
+      "title": "Completar en la biblioteca 2-5",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Completa las oraciones con los conceptos correctos.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: WHERE; JOIN",
+          "why": "WHERE aplica condiciones y JOIN combina filas según una relación."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "fill",
+      "prompt": "Completa las oraciones con los conceptos correctos.",
+      "instructions": "Marca en el editor como respuestas las palabras indicadas entre llaves dobles.",
+      "correct_order": [],
+      "config": {
+        "sentences": [
+          "{{COMMIT}} confirma una transacción.",
+          "{{ROLLBACK}} revierte los cambios sin confirmar."
+        ],
+        "bank": [
+          "ORDER",
+          "GROUP"
+        ]
+      },
+      "explanation": "La confirmación y la reversión son salidas distintas de la transacción.",
+      "id": "BD-2-X06",
+      "topic": "2.1",
+      "title": "Completar en la biblioteca 2-6",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Completa las oraciones con los conceptos correctos.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: COMMIT; ROLLBACK",
+          "why": "La confirmación y la reversión son salidas distintas de la transacción."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "match",
+      "prompt": "Relaciona cada concepto con su definición.",
+      "instructions": "Une cada elemento con una sola correspondencia correcta.",
+      "correct_order": [],
+      "config": {
+        "pairs": [
+          {
+            "left": "SELECT",
+            "right": "Elegir columnas"
+          },
+          {
+            "left": "WHERE",
+            "right": "Aplicar una condición"
+          },
+          {
+            "left": "ORDER BY",
+            "right": "Ordenar el resultado"
+          }
+        ]
+      },
+      "explanation": "Elegir, filtrar y ordenar son operaciones diferentes.",
+      "id": "BD-2-X07",
+      "topic": "2.1",
+      "title": "Relacionar en la biblioteca 2-7",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Relaciona cada concepto con su definición.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: SELECT = Elegir columnas; WHERE = Aplicar una condición; ORDER BY = Ordenar el resultado",
+          "why": "Elegir, filtrar y ordenar son operaciones diferentes."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "match",
+      "prompt": "Relaciona cada concepto con su definición.",
+      "instructions": "Une cada elemento con una sola correspondencia correcta.",
+      "correct_order": [],
+      "config": {
+        "pairs": [
+          {
+            "left": "BEGIN",
+            "right": "Iniciar una transacción"
+          },
+          {
+            "left": "COMMIT",
+            "right": "Confirmar sus cambios"
+          },
+          {
+            "left": "ROLLBACK",
+            "right": "Deshacer sus cambios pendientes"
+          }
+        ]
+      },
+      "explanation": "Una operación completa termina confirmada o revertida.",
+      "id": "BD-2-X08",
+      "topic": "2.1",
+      "title": "Relacionar en la biblioteca 2-8",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Relaciona cada concepto con su definición.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: BEGIN = Iniciar una transacción; COMMIT = Confirmar sus cambios; ROLLBACK = Deshacer sus cambios pendientes",
+          "why": "Una operación completa termina confirmada o revertida."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "crossword",
+      "prompt": "Resuelve el crucigrama de conceptos.",
+      "instructions": "Escribe las palabras en mayúsculas, sin espacios ni acentos.",
+      "correct_order": [],
+      "config": {
+        "crossword": {
+          "rows": 5,
+          "cols": 5,
+          "entries": [
+            {
+              "word": "JOIN",
+              "clue": "Operación que combina tablas",
+              "row": 0,
+              "col": 0,
+              "direction": "across"
+            },
+            {
+              "word": "ORDEN",
+              "clue": "Secuencia aplicada al resultado",
+              "row": 0,
+              "col": 1,
+              "direction": "down"
+            }
+          ]
+        }
+      },
+      "explanation": "JOIN combina registros y ORDER BY permite darles un orden.",
+      "id": "BD-2-X09",
+      "topic": "2.1",
+      "title": "Crucigrama en la biblioteca 2-9",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Resuelve el crucigrama de conceptos.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: JOIN; ORDEN",
+          "why": "JOIN combina registros y ORDER BY permite darles un orden."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "crossword",
+      "prompt": "Resuelve el crucigrama de conceptos.",
+      "instructions": "Escribe las palabras en mayúsculas, sin espacios ni acentos.",
+      "correct_order": [],
+      "config": {
+        "crossword": {
+          "rows": 5,
+          "cols": 5,
+          "entries": [
+            {
+              "word": "DATO",
+              "clue": "Unidad de información almacenada",
+              "row": 1,
+              "col": 0,
+              "direction": "across"
+            },
+            {
+              "word": "TABLA",
+              "clue": "Conjunto organizado de registros",
+              "row": 0,
+              "col": 1,
+              "direction": "down"
+            }
+          ]
+        }
+      },
+      "explanation": "Los datos se organizan en tablas relacionadas.",
+      "id": "BD-2-X10",
+      "topic": "2.1",
+      "title": "Crucigrama en la biblioteca 2-10",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Resuelve el crucigrama de conceptos.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: DATO; TABLA",
+          "why": "Los datos se organizan en tablas relacionadas."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "¿Qué representa una fila?",
+      "options": [
+        "Un registro",
+        "Una aplicación",
+        "Un archivo de video",
+        "Un servidor"
+      ],
+      "answer": 0,
+      "config": {},
+      "explanation": "Cada fila contiene los valores de un registro.",
+      "id": "BD-1-P01",
+      "topic": "1.1",
+      "origin": "Solo agregar preguntas al banco"
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Qué representa una columna?",
+      "options": [
+        "Una base de datos",
+        "Un atributo",
+        "Una pantalla completa",
+        "Un préstamo completo"
+      ],
+      "answer": 1,
+      "config": {},
+      "explanation": "La columna almacena el mismo atributo en distintos registros.",
+      "id": "BD-1-P02",
+      "topic": "1.1",
+      "origin": "Solo agregar preguntas al banco"
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Para qué sirve una clave primaria?",
+      "options": [
+        "Ordenar ventanas",
+        "Reproducir videos",
+        "Identificar un registro de forma única",
+        "Cambiar el color"
+      ],
+      "answer": 2,
+      "config": {},
+      "explanation": "La clave primaria distingue cada registro.",
+      "id": "BD-1-P03",
+      "topic": "1.1",
+      "origin": "Solo agregar preguntas al banco"
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Qué representa una clave foránea?",
+      "options": [
+        "El nombre de una imagen",
+        "Un botón de salida",
+        "Un texto sin relación",
+        "Una referencia a una clave de otra tabla"
+      ],
+      "answer": 3,
+      "config": {},
+      "explanation": "La clave foránea conecta tablas.",
+      "id": "BD-1-P04",
+      "topic": "1.1",
+      "origin": "Solo agregar preguntas al banco"
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Cuál es la relación entre Libro y Ejemplar?",
+      "options": [
+        "Un libro puede tener varios ejemplares",
+        "Cada ejemplar contiene muchos libros",
+        "Son la misma entidad",
+        "No pueden relacionarse"
+      ],
+      "answer": 0,
+      "config": {},
+      "explanation": "Libro describe la obra y Ejemplar una copia física.",
+      "id": "BD-1-P05",
+      "topic": "1.1",
+      "origin": "Solo agregar preguntas al banco"
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Qué evita la integridad referencial?",
+      "options": [
+        "El uso de imágenes",
+        "Referencias a registros inexistentes",
+        "Textos largos",
+        "Títulos repetidos en pantalla"
+      ],
+      "answer": 1,
+      "config": {},
+      "explanation": "Las referencias deben apuntar a registros válidos.",
+      "id": "BD-1-P06",
+      "topic": "1.1",
+      "origin": "Solo agregar preguntas al banco"
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Qué mejora la normalización?",
+      "options": [
+        "El tamaño del APK",
+        "La velocidad del teclado",
+        "La organización de datos para reducir redundancia",
+        "El brillo de pantalla"
+      ],
+      "answer": 2,
+      "config": {},
+      "explanation": "Separar entidades reduce duplicaciones y anomalías.",
+      "id": "BD-1-P07",
+      "topic": "1.1",
+      "origin": "Solo agregar preguntas al banco"
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Qué restricción exige proporcionar un valor?",
+      "options": [
+        "ORDER BY",
+        "JOIN",
+        "COMMIT",
+        "NOT NULL"
+      ],
+      "answer": 3,
+      "config": {},
+      "explanation": "NOT NULL impide dejar el campo sin valor.",
+      "id": "BD-1-P08",
+      "topic": "1.1",
+      "origin": "Solo agregar preguntas al banco"
+    },
+    {
+      "type": "order",
+      "prompt": "Ordena el diseño de una tabla desde los requisitos hasta su registro de prueba.",
+      "instructions": "Coloca los elementos en el orden indicado por la consigna.",
+      "correct_order": [
+        "Identificar los datos del libro",
+        "Definir columnas y tipos",
+        "Elegir la clave primaria",
+        "Crear la tabla",
+        "Insertar un libro de prueba"
+      ],
+      "config": {},
+      "explanation": "Primero se identifica la información; después se estructura, se identifica y se prueba.",
+      "id": "BD-1-P09",
+      "topic": "1.1",
+      "origin": "Solo agregar preguntas al banco",
+      "options": [
+        "Identificar los datos del libro",
+        "Definir columnas y tipos",
+        "Elegir la clave primaria",
+        "Crear la tabla",
+        "Insertar un libro de prueba"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "Completa las oraciones con los conceptos correctos.",
+      "instructions": "Marca en el editor como respuestas las palabras indicadas entre llaves dobles.",
+      "correct_order": [],
+      "config": {
+        "sentences": [
+          "Una {{fila}} representa un registro.",
+          "Una {{columna}} representa un atributo."
+        ],
+        "bank": [
+          "pantalla",
+          "carpeta"
+        ]
+      },
+      "explanation": "Fila es un registro y columna es un dato del mismo tipo.",
+      "id": "BD-1-P10",
+      "topic": "1.1",
+      "origin": "Solo agregar preguntas al banco",
+      "options": [],
+      "answer": 0
+    },
+    {
+      "type": "match",
+      "prompt": "Relaciona cada concepto con su definición.",
+      "instructions": "Une cada elemento con una sola correspondencia correcta.",
+      "correct_order": [],
+      "config": {
+        "pairs": [
+          {
+            "left": "Libro",
+            "right": "Obra descrita por título e ISBN"
+          },
+          {
+            "left": "Ejemplar",
+            "right": "Copia física de un libro"
+          },
+          {
+            "left": "Prestamo",
+            "right": "Registro de entrega y devolución"
+          }
+        ]
+      },
+      "explanation": "Una obra puede tener varias copias y cada préstamo corresponde a una copia.",
+      "id": "BD-1-P11",
+      "topic": "1.1",
+      "origin": "Solo agregar preguntas al banco",
+      "options": [],
+      "answer": 0
+    },
+    {
+      "type": "crossword",
+      "prompt": "Resuelve el crucigrama de conceptos.",
+      "instructions": "Escribe las palabras en mayúsculas, sin espacios ni acentos.",
+      "correct_order": [],
+      "config": {
+        "crossword": {
+          "rows": 5,
+          "cols": 5,
+          "entries": [
+            {
+              "word": "TABLA",
+              "clue": "Estructura que agrupa registros",
+              "row": 3,
+              "col": 0,
+              "direction": "across"
+            },
+            {
+              "word": "FILA",
+              "clue": "Registro horizontal de una tabla",
+              "row": 0,
+              "col": 1,
+              "direction": "down"
+            }
+          ]
+        }
+      },
+      "explanation": "TABLA y FILA comparten una letra en la cuadrícula.",
+      "id": "BD-1-P12",
+      "topic": "1.1",
+      "origin": "Solo agregar preguntas al banco",
+      "options": [],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Dónde conviene guardar el título de una obra?",
+      "options": [
+        "En Libro",
+        "En cada préstamo",
+        "En la contraseña",
+        "En cada mensaje"
+      ],
+      "answer": 0,
+      "config": {},
+      "explanation": "El título pertenece a la obra.",
+      "id": "BD-1-P13",
+      "topic": "1.1",
+      "origin": "Crear desde evaluación y guardar también en banco"
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Qué identifica una copia física?",
+      "options": [
+        "El registro de Ejemplar",
+        "El color del botón",
+        "La posición de la tarjeta",
+        "El correo del maestro"
+      ],
+      "answer": 0,
+      "config": {},
+      "explanation": "Ejemplar representa cada copia.",
+      "id": "BD-1-P14",
+      "topic": "1.1",
+      "origin": "Crear desde evaluación y guardar también en banco"
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Qué cláusula indica las columnas del resultado?",
+      "options": [
+        "SELECT",
+        "WHERE",
+        "COMMIT",
+        "ROLLBACK"
+      ],
+      "answer": 0,
+      "config": {},
+      "explanation": "SELECT elige la proyección.",
+      "id": "BD-2-P01",
+      "topic": "2.1",
+      "origin": "Solo agregar preguntas al banco"
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Qué cláusula indica el origen de los datos?",
+      "options": [
+        "COMMIT",
+        "FROM",
+        "ORDER BY",
+        "BEGIN"
+      ],
+      "answer": 1,
+      "config": {},
+      "explanation": "FROM indica la tabla de origen.",
+      "id": "BD-2-P02",
+      "topic": "2.1",
+      "origin": "Solo agregar preguntas al banco"
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Qué cláusula filtra registros?",
+      "options": [
+        "SELECT",
+        "BEGIN",
+        "WHERE",
+        "COMMIT"
+      ],
+      "answer": 2,
+      "config": {},
+      "explanation": "WHERE aplica una condición.",
+      "id": "BD-2-P03",
+      "topic": "2.1",
+      "origin": "Solo agregar preguntas al banco"
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Qué operación combina tablas relacionadas?",
+      "options": [
+        "ROLLBACK",
+        "COMMIT",
+        "NOT NULL",
+        "JOIN"
+      ],
+      "answer": 3,
+      "config": {},
+      "explanation": "JOIN conecta filas mediante condiciones.",
+      "id": "BD-2-P04",
+      "topic": "2.1",
+      "origin": "Solo agregar preguntas al banco"
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Qué cláusula ordena el resultado?",
+      "options": [
+        "ORDER BY",
+        "FROM",
+        "BEGIN",
+        "ROLLBACK"
+      ],
+      "answer": 0,
+      "config": {},
+      "explanation": "ORDER BY especifica el orden de salida.",
+      "id": "BD-2-P05",
+      "topic": "2.1",
+      "origin": "Solo agregar preguntas al banco"
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Qué instrucción inicia una transacción?",
+      "options": [
+        "WHERE",
+        "BEGIN",
+        "COMMIT",
+        "SELECT"
+      ],
+      "answer": 1,
+      "config": {},
+      "explanation": "BEGIN delimita el inicio de la transacción.",
+      "id": "BD-2-P06",
+      "topic": "2.1",
+      "origin": "Solo agregar preguntas al banco"
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Qué instrucción confirma cambios?",
+      "options": [
+        "FROM",
+        "WHERE",
+        "COMMIT",
+        "ROLLBACK"
+      ],
+      "answer": 2,
+      "config": {},
+      "explanation": "COMMIT confirma la transacción.",
+      "id": "BD-2-P07",
+      "topic": "2.1",
+      "origin": "Solo agregar preguntas al banco"
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Qué instrucción revierte cambios pendientes?",
+      "options": [
+        "COMMIT",
+        "JOIN",
+        "ORDER BY",
+        "ROLLBACK"
+      ],
+      "answer": 3,
+      "config": {},
+      "explanation": "ROLLBACK deshace cambios no confirmados.",
+      "id": "BD-2-P08",
+      "topic": "2.1",
+      "origin": "Solo agregar preguntas al banco"
+    },
+    {
+      "type": "order",
+      "prompt": "Ordena estas cláusulas según su posición en una consulta SELECT.",
+      "instructions": "Coloca los elementos en el orden indicado por la consigna.",
+      "correct_order": [
+        "SELECT",
+        "FROM",
+        "WHERE",
+        "ORDER BY"
+      ],
+      "config": {},
+      "explanation": "Esta es la sintaxis escrita de la consulta, no el orden lógico de procesamiento.",
+      "id": "BD-2-P09",
+      "topic": "2.1",
+      "origin": "Solo agregar preguntas al banco",
+      "options": [
+        "SELECT",
+        "FROM",
+        "WHERE",
+        "ORDER BY"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "Completa las oraciones con los conceptos correctos.",
+      "instructions": "Marca en el editor como respuestas las palabras indicadas entre llaves dobles.",
+      "correct_order": [],
+      "config": {
+        "sentences": [
+          "{{SELECT}} indica las columnas que se recuperan.",
+          "{{FROM}} indica la tabla de origen."
+        ],
+        "bank": [
+          "COMMIT",
+          "ROLLBACK"
+        ]
+      },
+      "explanation": "SELECT define la proyección y FROM el origen de los registros.",
+      "id": "BD-2-P10",
+      "topic": "2.1",
+      "origin": "Solo agregar preguntas al banco",
+      "options": [],
+      "answer": 0
+    },
+    {
+      "type": "match",
+      "prompt": "Relaciona cada concepto con su definición.",
+      "instructions": "Une cada elemento con una sola correspondencia correcta.",
+      "correct_order": [],
+      "config": {
+        "pairs": [
+          {
+            "left": "SELECT",
+            "right": "Elegir columnas"
+          },
+          {
+            "left": "WHERE",
+            "right": "Aplicar una condición"
+          },
+          {
+            "left": "ORDER BY",
+            "right": "Ordenar el resultado"
+          }
+        ]
+      },
+      "explanation": "Elegir, filtrar y ordenar son operaciones diferentes.",
+      "id": "BD-2-P11",
+      "topic": "2.1",
+      "origin": "Solo agregar preguntas al banco",
+      "options": [],
+      "answer": 0
+    },
+    {
+      "type": "crossword",
+      "prompt": "Resuelve el crucigrama de conceptos.",
+      "instructions": "Escribe las palabras en mayúsculas, sin espacios ni acentos.",
+      "correct_order": [],
+      "config": {
+        "crossword": {
+          "rows": 5,
+          "cols": 5,
+          "entries": [
+            {
+              "word": "JOIN",
+              "clue": "Operación que combina tablas",
+              "row": 0,
+              "col": 0,
+              "direction": "across"
+            },
+            {
+              "word": "ORDEN",
+              "clue": "Secuencia aplicada al resultado",
+              "row": 0,
+              "col": 1,
+              "direction": "down"
+            }
+          ]
+        }
+      },
+      "explanation": "JOIN combina registros y ORDER BY permite darles un orden.",
+      "id": "BD-2-P12",
+      "topic": "2.1",
+      "origin": "Solo agregar preguntas al banco",
+      "options": [],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Qué condición selecciona préstamos pendientes?",
+      "options": [
+        "fecha_devolucion IS NULL",
+        "fecha_devolucion = 0 siempre",
+        "titulo IS NULL",
+        "COMMIT IS NULL"
+      ],
+      "answer": 0,
+      "config": {},
+      "explanation": "La ausencia de fecha de devolución indica un préstamo pendiente en este ejemplo.",
+      "id": "BD-2-P13",
+      "topic": "2.1",
+      "origin": "Crear desde evaluación y guardar también en banco"
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Qué hacer si falla la actualización del ejemplar?",
+      "options": [
+        "Revertir la transacción",
+        "Confirmar solo el préstamo",
+        "Eliminar todo el catálogo",
+        "Ignorar el error"
+      ],
+      "answer": 0,
+      "config": {},
+      "explanation": "La reversión conserva la coherencia del conjunto.",
+      "id": "BD-2-P14",
+      "topic": "2.1",
+      "origin": "Crear desde evaluación y guardar también en banco"
+    }
+  ],
+  "evaluations": [
+    {
+      "id": "BD-1-EV",
+      "topic": "1.1",
+      "title": "Evaluación de modelado e integridad de datos",
+      "description": "Resuelve preguntas y ejercicios sobre el caso de biblioteca. Revisa la retroalimentación al terminar.",
+      "bank_question_ids": [
+        "BD-1-P01",
+        "BD-1-P02",
+        "BD-1-P03",
+        "BD-1-P04",
+        "BD-1-P05",
+        "BD-1-P06",
+        "BD-1-P07",
+        "BD-1-P08",
+        "BD-1-P09",
+        "BD-1-P10",
+        "BD-1-P11",
+        "BD-1-P12"
+      ],
+      "new_question_ids": [
+        "BD-1-P13",
+        "BD-1-P14"
+      ],
+      "exercise_ids": [
+        "BD-1-E01",
+        "BD-1-E02",
+        "BD-1-E04",
+        "BD-1-E05",
+        "BD-1-E07",
+        "BD-1-E08",
+        "BD-1-E09",
+        "BD-1-E10"
+      ],
+      "save_new_questions_to_bank": true
+    },
+    {
+      "id": "BD-2-EV",
+      "topic": "2.1",
+      "title": "Evaluación de consultas y operaciones sql",
+      "description": "Resuelve preguntas y ejercicios sobre el caso de biblioteca. Revisa la retroalimentación al terminar.",
+      "bank_question_ids": [
+        "BD-2-P01",
+        "BD-2-P02",
+        "BD-2-P03",
+        "BD-2-P04",
+        "BD-2-P05",
+        "BD-2-P06",
+        "BD-2-P07",
+        "BD-2-P08",
+        "BD-2-P09",
+        "BD-2-P10",
+        "BD-2-P11",
+        "BD-2-P12"
+      ],
+      "new_question_ids": [
+        "BD-2-P13",
+        "BD-2-P14"
+      ],
+      "exercise_ids": [
+        "BD-2-E01",
+        "BD-2-E02",
+        "BD-2-E04",
+        "BD-2-E05",
+        "BD-2-E07",
+        "BD-2-E08",
+        "BD-2-E09",
+        "BD-2-E10"
+      ],
+      "save_new_questions_to_bank": true
+    }
+  ]
+}

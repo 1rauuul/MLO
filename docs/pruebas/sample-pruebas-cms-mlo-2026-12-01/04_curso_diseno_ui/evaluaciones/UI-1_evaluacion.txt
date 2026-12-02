@@ -1,0 +1,13 @@
+﻿Título: Evaluación de fundamentos visuales
+Descripción: Resuelve preguntas y ejercicios sobre el caso de biblioteca. Revisa la retroalimentación al terminar.
+Destino: grupo A, subtema 1.1
+Modo: Construir evaluación completa
+1. Seleccionar del banco: UI-1-P01, UI-1-P02, UI-1-P03, UI-1-P04, UI-1-P05, UI-1-P06, UI-1-P07, UI-1-P08, UI-1-P09, UI-1-P10, UI-1-P11, UI-1-P12
+2. Crear las dos preguntas nuevas: UI-1-P13, UI-1-P14
+3. Activar Guardar también las nuevas preguntas en el banco.
+4. Seleccionar estos ocho ejercicios: UI-1-E01, UI-1-E02, UI-1-E04, UI-1-E05, UI-1-E07, UI-1-E08, UI-1-E09, UI-1-E10
+5. Revisar y guardar.
+
+Conjunto preparado: 14 preguntas y 8 ejercicios (dos de cada formato). La política del intento puede seleccionar 10 preguntas y 5 ejercicios; no confundir ese mínimo con el total preparado.
+Resultado: evaluación completa creada y las dos preguntas nuevas aparecen también en el banco.
+Comprobar la calificación con el archivo 05_soluciones/solucionario.csv. Los conjuntos aleatorios deben comprobarse con los reactivos efectivamente mostrados.

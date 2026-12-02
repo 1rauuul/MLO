@@ -1,0 +1,155 @@
+﻿BD-2-P01 | Opción múltiple
+Modo: Solo agregar preguntas al banco
+Enunciado: ¿Qué cláusula indica las columnas del resultado?
+A. SELECT
+B. WHERE
+C. COMMIT
+D. ROLLBACK
+Marcar respuesta correcta: A
+Explicación: SELECT elige la proyección.
+
+BD-2-P02 | Opción múltiple
+Modo: Solo agregar preguntas al banco
+Enunciado: ¿Qué cláusula indica el origen de los datos?
+A. COMMIT
+B. FROM
+C. ORDER BY
+D. BEGIN
+Marcar respuesta correcta: B
+Explicación: FROM indica la tabla de origen.
+
+BD-2-P03 | Opción múltiple
+Modo: Solo agregar preguntas al banco
+Enunciado: ¿Qué cláusula filtra registros?
+A. SELECT
+B. BEGIN
+C. WHERE
+D. COMMIT
+Marcar respuesta correcta: C
+Explicación: WHERE aplica una condición.
+
+BD-2-P04 | Opción múltiple
+Modo: Solo agregar preguntas al banco
+Enunciado: ¿Qué operación combina tablas relacionadas?
+A. ROLLBACK
+B. COMMIT
+C. NOT NULL
+D. JOIN
+Marcar respuesta correcta: D
+Explicación: JOIN conecta filas mediante condiciones.
+
+BD-2-P05 | Opción múltiple
+Modo: Solo agregar preguntas al banco
+Enunciado: ¿Qué cláusula ordena el resultado?
+A. ORDER BY
+B. FROM
+C. BEGIN
+D. ROLLBACK
+Marcar respuesta correcta: A
+Explicación: ORDER BY especifica el orden de salida.
+
+BD-2-P06 | Opción múltiple
+Modo: Solo agregar preguntas al banco
+Enunciado: ¿Qué instrucción inicia una transacción?
+A. WHERE
+B. BEGIN
+C. COMMIT
+D. SELECT
+Marcar respuesta correcta: B
+Explicación: BEGIN delimita el inicio de la transacción.
+
+BD-2-P07 | Opción múltiple
+Modo: Solo agregar preguntas al banco
+Enunciado: ¿Qué instrucción confirma cambios?
+A. FROM
+B. WHERE
+C. COMMIT
+D. ROLLBACK
+Marcar respuesta correcta: C
+Explicación: COMMIT confirma la transacción.
+
+BD-2-P08 | Opción múltiple
+Modo: Solo agregar preguntas al banco
+Enunciado: ¿Qué instrucción revierte cambios pendientes?
+A. COMMIT
+B. JOIN
+C. ORDER BY
+D. ROLLBACK
+Marcar respuesta correcta: D
+Explicación: ROLLBACK deshace cambios no confirmados.
+
+BD-2-P09 | Ordenar
+Modo: Solo agregar preguntas al banco
+Enunciado: Ordena estas cláusulas según su posición en una consulta SELECT.
+BD-2-P09 | Ordenar
+Enunciado: Ordena estas cláusulas según su posición en una consulta SELECT.
+Instrucciones: Coloca los elementos en el orden indicado por la consigna.
+Elementos en orden correcto:
+1. SELECT
+2. FROM
+3. WHERE
+4. ORDER BY
+Solución: SELECT → FROM → WHERE → ORDER BY
+Explicación final: Esta es la sintaxis escrita de la consulta, no el orden lógico de procesamiento.
+Explicación: Esta es la sintaxis escrita de la consulta, no el orden lógico de procesamiento.
+
+BD-2-P10 | Completar
+Modo: Solo agregar preguntas al banco
+Enunciado: Completa las oraciones con los conceptos correctos.
+BD-2-P10 | Completar
+Enunciado: Completa las oraciones con los conceptos correctos.
+Instrucciones: Marca en el editor como respuestas las palabras indicadas entre llaves dobles.
+Oraciones (las llaves dobles indican las palabras que debes marcar; no se pegan como llaves en el editor):
+{{SELECT}} indica las columnas que se recuperan.
+{{FROM}} indica la tabla de origen.
+Palabras adicionales: COMMIT, ROLLBACK
+Solución: SELECT; FROM
+Explicación final: SELECT define la proyección y FROM el origen de los registros.
+Explicación: SELECT define la proyección y FROM el origen de los registros.
+
+BD-2-P11 | Relacionar
+Modo: Solo agregar preguntas al banco
+Enunciado: Relaciona cada concepto con su definición.
+BD-2-P11 | Relacionar
+Enunciado: Relaciona cada concepto con su definición.
+Instrucciones: Une cada elemento con una sola correspondencia correcta.
+Pares correctos:
+SELECT | Elegir columnas
+WHERE | Aplicar una condición
+ORDER BY | Ordenar el resultado
+Solución: SELECT = Elegir columnas; WHERE = Aplicar una condición; ORDER BY = Ordenar el resultado
+Explicación final: Elegir, filtrar y ordenar son operaciones diferentes.
+Explicación: Elegir, filtrar y ordenar son operaciones diferentes.
+
+BD-2-P12 | Crucigrama
+Modo: Solo agregar preguntas al banco
+Enunciado: Resuelve el crucigrama de conceptos.
+BD-2-P12 | Crucigrama
+Enunciado: Resuelve el crucigrama de conceptos.
+Instrucciones: Escribe las palabras en mayúsculas, sin espacios ni acentos.
+Cuadrícula: 5 filas x 5 columnas. Posiciones del CMS desde 1.
+JOIN | Pista: Operación que combina tablas | Fila 1 | Columna 1 | Horizontal
+ORDEN | Pista: Secuencia aplicada al resultado | Fila 1 | Columna 2 | Vertical
+Solución: JOIN; ORDEN
+Explicación final: JOIN combina registros y ORDER BY permite darles un orden.
+Explicación: JOIN combina registros y ORDER BY permite darles un orden.
+
+BD-2-P13 | Opción múltiple
+Modo: Crear desde evaluación y guardar también en banco
+Enunciado: ¿Qué condición selecciona préstamos pendientes?
+A. fecha_devolucion IS NULL
+B. fecha_devolucion = 0 siempre
+C. titulo IS NULL
+D. COMMIT IS NULL
+Marcar respuesta correcta: A
+Explicación: La ausencia de fecha de devolución indica un préstamo pendiente en este ejemplo.
+
+BD-2-P14 | Opción múltiple
+Modo: Crear desde evaluación y guardar también en banco
+Enunciado: ¿Qué hacer si falla la actualización del ejemplar?
+A. Revertir la transacción
+B. Confirmar solo el préstamo
+C. Eliminar todo el catálogo
+D. Ignorar el error
+Marcar respuesta correcta: A
+Explicación: La reversión conserva la coherencia del conjunto.

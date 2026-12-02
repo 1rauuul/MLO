@@ -1,0 +1,201 @@
+﻿Título: Ordenar en la biblioteca 2-1
+Este ejemplo de ordenar se crea VINCULADO al ejercicio UI-2-E01. No crear una segunda actividad independiente. Usa el archivo de ejercicios, activa Añadir también un ejemplo resuelto y captura los siguientes pasos.
+UI-2-X01 | Ordenar
+Enunciado: Ordena el registro de un préstamo desde la entrada hasta la confirmación.
+Instrucciones: Coloca los elementos en el orden indicado por la consigna.
+Elementos en orden correcto:
+1. Seleccionar usuario
+2. Seleccionar ejemplar disponible
+3. Revisar los datos
+4. Confirmar préstamo
+5. Mostrar resultado
+Solución: Seleccionar usuario → Seleccionar ejemplar disponible → Revisar los datos → Confirmar préstamo → Mostrar resultado
+Explicación final: La confirmación debe ocurrir después de revisar datos válidos.
+Pasos de solución:
+1. Qué debe hacer: Identifica los datos de la consigna: Ordena el registro de un préstamo desde la entrada hasta la confirmación.
+   Por qué: La solución debe responder a la tarea concreta.
+2. Qué debe hacer: Aplica la solución: Seleccionar usuario → Seleccionar ejemplar disponible → Revisar los datos → Confirmar préstamo → Mostrar resultado
+   Por qué: La confirmación debe ocurrir después de revisar datos válidos.
+3. Qué debe hacer: Comprueba el resultado y explica la relación con la lección.
+   Por qué: Revisar cada elemento permite detectar respuestas intercambiadas o incompletas.
+Ayudas: Revisa el concepto en la lección del mismo subtema. | Comprueba cada elemento antes de finalizar.
+
+Título: Ordenar en la biblioteca 2-2
+Este ejemplo de ordenar se crea VINCULADO al ejercicio UI-2-E02. No crear una segunda actividad independiente. Usa el archivo de ejercicios, activa Añadir también un ejemplo resuelto y captura los siguientes pasos.
+UI-2-X02 | Ordenar
+Enunciado: Ordena la corrección de un error de formulario.
+Instrucciones: Coloca los elementos en el orden indicado por la consigna.
+Elementos en orden correcto:
+1. Identificar el campo con error
+2. Leer cómo corregirlo
+3. Cambiar el dato
+4. Volver a enviar
+Solución: Identificar el campo con error → Leer cómo corregirlo → Cambiar el dato → Volver a enviar
+Explicación final: Un mensaje útil indica dónde y cómo corregir el problema.
+Pasos de solución:
+1. Qué debe hacer: Identifica los datos de la consigna: Ordena la corrección de un error de formulario.
+   Por qué: La solución debe responder a la tarea concreta.
+2. Qué debe hacer: Aplica la solución: Identificar el campo con error → Leer cómo corregirlo → Cambiar el dato → Volver a enviar
+   Por qué: Un mensaje útil indica dónde y cómo corregir el problema.
+3. Qué debe hacer: Comprueba el resultado y explica la relación con la lección.
+   Por qué: Revisar cada elemento permite detectar respuestas intercambiadas o incompletas.
+Ayudas: Revisa el concepto en la lección del mismo subtema. | Comprueba cada elemento antes de finalizar.
+
+Título: Ordenar en la biblioteca 2-3
+Este ejemplo de ordenar se crea VINCULADO al ejercicio UI-2-E03. No crear una segunda actividad independiente. Usa el archivo de ejercicios, activa Añadir también un ejemplo resuelto y captura los siguientes pasos.
+UI-2-X03 | Ordenar
+Enunciado: Ordena una revisión de uso con teclado.
+Instrucciones: Coloca los elementos en el orden indicado por la consigna.
+Elementos en orden correcto:
+1. Entrar al formulario
+2. Recorrer controles con Tab
+3. Activar la acción con teclado
+4. Comprobar el resultado
+Solución: Entrar al formulario → Recorrer controles con Tab → Activar la acción con teclado → Comprobar el resultado
+Explicación final: La revisión comprueba navegación, activación y respuesta.
+Pasos de solución:
+1. Qué debe hacer: Identifica los datos de la consigna: Ordena una revisión de uso con teclado.
+   Por qué: La solución debe responder a la tarea concreta.
+2. Qué debe hacer: Aplica la solución: Entrar al formulario → Recorrer controles con Tab → Activar la acción con teclado → Comprobar el resultado
+   Por qué: La revisión comprueba navegación, activación y respuesta.
+3. Qué debe hacer: Comprueba el resultado y explica la relación con la lección.
+   Por qué: Revisar cada elemento permite detectar respuestas intercambiadas o incompletas.
+Ayudas: Revisa el concepto en la lección del mismo subtema. | Comprueba cada elemento antes de finalizar.
+
+Título: Completar en la biblioteca 2-4
+Publicación: SOLO COMO EJEMPLO
+UI-2-X04 | Completar
+Enunciado: Completa las oraciones con los conceptos correctos.
+Instrucciones: Marca en el editor como respuestas las palabras indicadas entre llaves dobles.
+Oraciones (las llaves dobles indican las palabras que debes marcar; no se pegan como llaves en el editor):
+El {{foco}} indica el control que recibe el teclado.
+La tecla {{Tab}} recorre los controles.
+Palabras adicionales: raton, brillo
+Solución: foco; Tab
+Explicación final: El foco visible permite saber dónde se ejecutará una acción.
+Pasos de solución:
+1. Qué debe hacer: Identifica los datos de la consigna: Completa las oraciones con los conceptos correctos.
+   Por qué: La solución debe responder a la tarea concreta.
+2. Qué debe hacer: Aplica la solución: foco; Tab
+   Por qué: El foco visible permite saber dónde se ejecutará una acción.
+3. Qué debe hacer: Comprueba el resultado y explica la relación con la lección.
+   Por qué: Revisar cada elemento permite detectar respuestas intercambiadas o incompletas.
+Ayudas: Revisa el concepto en la lección del mismo subtema. | Comprueba cada elemento antes de finalizar.
+
+Título: Completar en la biblioteca 2-5
+Publicación: SOLO COMO EJEMPLO
+UI-2-X05 | Completar
+Enunciado: Completa las oraciones con los conceptos correctos.
+Instrucciones: Marca en el editor como respuestas las palabras indicadas entre llaves dobles.
+Oraciones (las llaves dobles indican las palabras que debes marcar; no se pegan como llaves en el editor):
+Una {{etiqueta}} identifica el dato solicitado.
+Un mensaje de {{error}} explica un problema.
+Palabras adicionales: imagen, adorno
+Solución: etiqueta; error
+Explicación final: Las etiquetas permanecen visibles y los errores ayudan a corregir.
+Pasos de solución:
+1. Qué debe hacer: Identifica los datos de la consigna: Completa las oraciones con los conceptos correctos.
+   Por qué: La solución debe responder a la tarea concreta.
+2. Qué debe hacer: Aplica la solución: etiqueta; error
+   Por qué: Las etiquetas permanecen visibles y los errores ayudan a corregir.
+3. Qué debe hacer: Comprueba el resultado y explica la relación con la lección.
+   Por qué: Revisar cada elemento permite detectar respuestas intercambiadas o incompletas.
+Ayudas: Revisa el concepto en la lección del mismo subtema. | Comprueba cada elemento antes de finalizar.
+
+Título: Completar en la biblioteca 2-6
+Publicación: SOLO COMO EJEMPLO
+UI-2-X06 | Completar
+Enunciado: Completa las oraciones con los conceptos correctos.
+Instrucciones: Marca en el editor como respuestas las palabras indicadas entre llaves dobles.
+Oraciones (las llaves dobles indican las palabras que debes marcar; no se pegan como llaves en el editor):
+El estado de {{carga}} indica una operación pendiente.
+El estado de {{exito}} confirma que la tarea terminó.
+Palabras adicionales: decoracion, silencio
+Solución: carga; exito
+Explicación final: La interfaz debe informar tanto la espera como el resultado.
+Pasos de solución:
+1. Qué debe hacer: Identifica los datos de la consigna: Completa las oraciones con los conceptos correctos.
+   Por qué: La solución debe responder a la tarea concreta.
+2. Qué debe hacer: Aplica la solución: carga; exito
+   Por qué: La interfaz debe informar tanto la espera como el resultado.
+3. Qué debe hacer: Comprueba el resultado y explica la relación con la lección.
+   Por qué: Revisar cada elemento permite detectar respuestas intercambiadas o incompletas.
+Ayudas: Revisa el concepto en la lección del mismo subtema. | Comprueba cada elemento antes de finalizar.
+
+Título: Relacionar en la biblioteca 2-7
+Publicación: SOLO COMO EJEMPLO
+UI-2-X07 | Relacionar
+Enunciado: Relaciona cada concepto con su definición.
+Instrucciones: Une cada elemento con una sola correspondencia correcta.
+Pares correctos:
+Campo vacío obligatorio | Solicitar el dato que falta
+Ejemplar no disponible | Pedir seleccionar otro ejemplar
+Envío correcto | Mostrar confirmación de préstamo
+Solución: Campo vacío obligatorio = Solicitar el dato que falta; Ejemplar no disponible = Pedir seleccionar otro ejemplar; Envío correcto = Mostrar confirmación de préstamo
+Explicación final: El mensaje debe corresponder al problema o resultado concreto.
+Pasos de solución:
+1. Qué debe hacer: Identifica los datos de la consigna: Relaciona cada concepto con su definición.
+   Por qué: La solución debe responder a la tarea concreta.
+2. Qué debe hacer: Aplica la solución: Campo vacío obligatorio = Solicitar el dato que falta; Ejemplar no disponible = Pedir seleccionar otro ejemplar; Envío correcto = Mostrar confirmación de préstamo
+   Por qué: El mensaje debe corresponder al problema o resultado concreto.
+3. Qué debe hacer: Comprueba el resultado y explica la relación con la lección.
+   Por qué: Revisar cada elemento permite detectar respuestas intercambiadas o incompletas.
+Ayudas: Revisa el concepto en la lección del mismo subtema. | Comprueba cada elemento antes de finalizar.
+
+Título: Relacionar en la biblioteca 2-8
+Publicación: SOLO COMO EJEMPLO
+UI-2-X08 | Relacionar
+Enunciado: Relaciona cada concepto con su definición.
+Instrucciones: Une cada elemento con una sola correspondencia correcta.
+Pares correctos:
+Foco visible | Saber qué control está activo
+Etiqueta persistente | Reconocer qué dato se solicita
+Mensaje junto al campo | Ubicar y corregir el error
+Solución: Foco visible = Saber qué control está activo; Etiqueta persistente = Reconocer qué dato se solicita; Mensaje junto al campo = Ubicar y corregir el error
+Explicación final: Cada recurso reduce una dificultad distinta durante la captura.
+Pasos de solución:
+1. Qué debe hacer: Identifica los datos de la consigna: Relaciona cada concepto con su definición.
+   Por qué: La solución debe responder a la tarea concreta.
+2. Qué debe hacer: Aplica la solución: Foco visible = Saber qué control está activo; Etiqueta persistente = Reconocer qué dato se solicita; Mensaje junto al campo = Ubicar y corregir el error
+   Por qué: Cada recurso reduce una dificultad distinta durante la captura.
+3. Qué debe hacer: Comprueba el resultado y explica la relación con la lección.
+   Por qué: Revisar cada elemento permite detectar respuestas intercambiadas o incompletas.
+Ayudas: Revisa el concepto en la lección del mismo subtema. | Comprueba cada elemento antes de finalizar.
+
+Título: Crucigrama en la biblioteca 2-9
+Publicación: SOLO COMO EJEMPLO
+UI-2-X09 | Crucigrama
+Enunciado: Resuelve el crucigrama de conceptos.
+Instrucciones: Escribe las palabras en mayúsculas, sin espacios ni acentos.
+Cuadrícula: 5 filas x 5 columnas. Posiciones del CMS desde 1.
+FOCO | Pista: Indicador del control activo | Fila 4 | Columna 1 | Horizontal
+ERROR | Pista: Estado de un dato inválido | Fila 1 | Columna 2 | Vertical
+Solución: FOCO; ERROR
+Explicación final: El foco debe seguir visible cuando se corrige un error.
+Pasos de solución:
+1. Qué debe hacer: Identifica los datos de la consigna: Resuelve el crucigrama de conceptos.
+   Por qué: La solución debe responder a la tarea concreta.
+2. Qué debe hacer: Aplica la solución: FOCO; ERROR
+   Por qué: El foco debe seguir visible cuando se corrige un error.
+3. Qué debe hacer: Comprueba el resultado y explica la relación con la lección.
+   Por qué: Revisar cada elemento permite detectar respuestas intercambiadas o incompletas.
+Ayudas: Revisa el concepto en la lección del mismo subtema. | Comprueba cada elemento antes de finalizar.
+
+Título: Crucigrama en la biblioteca 2-10
+Publicación: SOLO COMO EJEMPLO
+UI-2-X10 | Crucigrama
+Enunciado: Resuelve el crucigrama de conceptos.
+Instrucciones: Escribe las palabras en mayúsculas, sin espacios ni acentos.
+Cuadrícula: 5 filas x 5 columnas. Posiciones del CMS desde 1.
+CAMPO | Pista: Control donde se introduce un dato | Fila 1 | Columna 1 | Horizontal
+CARGA | Pista: Estado mientras se procesa una operación | Fila 1 | Columna 1 | Vertical
+Solución: CAMPO; CARGA
+Explicación final: Campo y carga describen partes diferentes del formulario.
+Pasos de solución:
+1. Qué debe hacer: Identifica los datos de la consigna: Resuelve el crucigrama de conceptos.
+   Por qué: La solución debe responder a la tarea concreta.
+2. Qué debe hacer: Aplica la solución: CAMPO; CARGA
+   Por qué: Campo y carga describen partes diferentes del formulario.
+3. Qué debe hacer: Comprueba el resultado y explica la relación con la lección.
+   Por qué: Revisar cada elemento permite detectar respuestas intercambiadas o incompletas.
+Ayudas: Revisa el concepto en la lección del mismo subtema. | Comprueba cada elemento antes de finalizar.

@@ -1,0 +1,156 @@
+﻿BD-1-P01 | Opción múltiple
+Modo: Solo agregar preguntas al banco
+Enunciado: ¿Qué representa una fila?
+A. Un registro
+B. Una aplicación
+C. Un archivo de video
+D. Un servidor
+Marcar respuesta correcta: A
+Explicación: Cada fila contiene los valores de un registro.
+
+BD-1-P02 | Opción múltiple
+Modo: Solo agregar preguntas al banco
+Enunciado: ¿Qué representa una columna?
+A. Una base de datos
+B. Un atributo
+C. Una pantalla completa
+D. Un préstamo completo
+Marcar respuesta correcta: B
+Explicación: La columna almacena el mismo atributo en distintos registros.
+
+BD-1-P03 | Opción múltiple
+Modo: Solo agregar preguntas al banco
+Enunciado: ¿Para qué sirve una clave primaria?
+A. Ordenar ventanas
+B. Reproducir videos
+C. Identificar un registro de forma única
+D. Cambiar el color
+Marcar respuesta correcta: C
+Explicación: La clave primaria distingue cada registro.
+
+BD-1-P04 | Opción múltiple
+Modo: Solo agregar preguntas al banco
+Enunciado: ¿Qué representa una clave foránea?
+A. El nombre de una imagen
+B. Un botón de salida
+C. Un texto sin relación
+D. Una referencia a una clave de otra tabla
+Marcar respuesta correcta: D
+Explicación: La clave foránea conecta tablas.
+
+BD-1-P05 | Opción múltiple
+Modo: Solo agregar preguntas al banco
+Enunciado: ¿Cuál es la relación entre Libro y Ejemplar?
+A. Un libro puede tener varios ejemplares
+B. Cada ejemplar contiene muchos libros
+C. Son la misma entidad
+D. No pueden relacionarse
+Marcar respuesta correcta: A
+Explicación: Libro describe la obra y Ejemplar una copia física.
+
+BD-1-P06 | Opción múltiple
+Modo: Solo agregar preguntas al banco
+Enunciado: ¿Qué evita la integridad referencial?
+A. El uso de imágenes
+B. Referencias a registros inexistentes
+C. Textos largos
+D. Títulos repetidos en pantalla
+Marcar respuesta correcta: B
+Explicación: Las referencias deben apuntar a registros válidos.
+
+BD-1-P07 | Opción múltiple
+Modo: Solo agregar preguntas al banco
+Enunciado: ¿Qué mejora la normalización?
+A. El tamaño del APK
+B. La velocidad del teclado
+C. La organización de datos para reducir redundancia
+D. El brillo de pantalla
+Marcar respuesta correcta: C
+Explicación: Separar entidades reduce duplicaciones y anomalías.
+
+BD-1-P08 | Opción múltiple
+Modo: Solo agregar preguntas al banco
+Enunciado: ¿Qué restricción exige proporcionar un valor?
+A. ORDER BY
+B. JOIN
+C. COMMIT
+D. NOT NULL
+Marcar respuesta correcta: D
+Explicación: NOT NULL impide dejar el campo sin valor.
+
+BD-1-P09 | Ordenar
+Modo: Solo agregar preguntas al banco
+Enunciado: Ordena el diseño de una tabla desde los requisitos hasta su registro de prueba.
+BD-1-P09 | Ordenar
+Enunciado: Ordena el diseño de una tabla desde los requisitos hasta su registro de prueba.
+Instrucciones: Coloca los elementos en el orden indicado por la consigna.
+Elementos en orden correcto:
+1. Identificar los datos del libro
+2. Definir columnas y tipos
+3. Elegir la clave primaria
+4. Crear la tabla
+5. Insertar un libro de prueba
+Solución: Identificar los datos del libro → Definir columnas y tipos → Elegir la clave primaria → Crear la tabla → Insertar un libro de prueba
+Explicación final: Primero se identifica la información; después se estructura, se identifica y se prueba.
+Explicación: Primero se identifica la información; después se estructura, se identifica y se prueba.
+
+BD-1-P10 | Completar
+Modo: Solo agregar preguntas al banco
+Enunciado: Completa las oraciones con los conceptos correctos.
+BD-1-P10 | Completar
+Enunciado: Completa las oraciones con los conceptos correctos.
+Instrucciones: Marca en el editor como respuestas las palabras indicadas entre llaves dobles.
+Oraciones (las llaves dobles indican las palabras que debes marcar; no se pegan como llaves en el editor):
+Una {{fila}} representa un registro.
+Una {{columna}} representa un atributo.
+Palabras adicionales: pantalla, carpeta
+Solución: fila; columna
+Explicación final: Fila es un registro y columna es un dato del mismo tipo.
+Explicación: Fila es un registro y columna es un dato del mismo tipo.
+
+BD-1-P11 | Relacionar
+Modo: Solo agregar preguntas al banco
+Enunciado: Relaciona cada concepto con su definición.
+BD-1-P11 | Relacionar
+Enunciado: Relaciona cada concepto con su definición.
+Instrucciones: Une cada elemento con una sola correspondencia correcta.
+Pares correctos:
+Libro | Obra descrita por título e ISBN
+Ejemplar | Copia física de un libro
+Prestamo | Registro de entrega y devolución
+Solución: Libro = Obra descrita por título e ISBN; Ejemplar = Copia física de un libro; Prestamo = Registro de entrega y devolución
+Explicación final: Una obra puede tener varias copias y cada préstamo corresponde a una copia.
+Explicación: Una obra puede tener varias copias y cada préstamo corresponde a una copia.
+
+BD-1-P12 | Crucigrama
+Modo: Solo agregar preguntas al banco
+Enunciado: Resuelve el crucigrama de conceptos.
+BD-1-P12 | Crucigrama
+Enunciado: Resuelve el crucigrama de conceptos.
+Instrucciones: Escribe las palabras en mayúsculas, sin espacios ni acentos.
+Cuadrícula: 5 filas x 5 columnas. Posiciones del CMS desde 1.
+TABLA | Pista: Estructura que agrupa registros | Fila 4 | Columna 1 | Horizontal
+FILA | Pista: Registro horizontal de una tabla | Fila 1 | Columna 2 | Vertical
+Solución: TABLA; FILA
+Explicación final: TABLA y FILA comparten una letra en la cuadrícula.
+Explicación: TABLA y FILA comparten una letra en la cuadrícula.
+
+BD-1-P13 | Opción múltiple
+Modo: Crear desde evaluación y guardar también en banco
+Enunciado: ¿Dónde conviene guardar el título de una obra?
+A. En Libro
+B. En cada préstamo
+C. En la contraseña
+D. En cada mensaje
+Marcar respuesta correcta: A
+Explicación: El título pertenece a la obra.
+
+BD-1-P14 | Opción múltiple
+Modo: Crear desde evaluación y guardar también en banco
+Enunciado: ¿Qué identifica una copia física?
+A. El registro de Ejemplar
+B. El color del botón
+C. La posición de la tarjeta
+D. El correo del maestro
+Marcar respuesta correcta: A
+Explicación: Ejemplar representa cada copia.

@@ -1,0 +1,133 @@
+﻿
+
+UI-1-E01 | Ordenar
+Enunciado: Ordena una jerarquía de lectura de lo general a lo particular.
+Instrucciones: Coloca los elementos en el orden indicado por la consigna.
+Elementos en orden correcto:
+1. Título del catálogo
+2. Instrucción principal
+3. Filtros de búsqueda
+4. Lista de libros
+5. Detalle de un libro
+Solución: Título del catálogo → Instrucción principal → Filtros de búsqueda → Lista de libros → Detalle de un libro
+Explicación final: La tarea comienza por el contexto y termina en información específica.
+Añadir también un ejemplo resuelto: ACTIVADO
+Título del ejemplo: Ordenar en la biblioteca 1-1
+Pasos de solución:
+1. Qué debe hacer: Identifica los datos de la consigna: Ordena una jerarquía de lectura de lo general a lo particular.
+   Por qué: La solución debe responder a la tarea concreta.
+2. Qué debe hacer: Aplica la solución: Título del catálogo → Instrucción principal → Filtros de búsqueda → Lista de libros → Detalle de un libro
+   Por qué: La tarea comienza por el contexto y termina en información específica.
+3. Qué debe hacer: Comprueba el resultado y explica la relación con la lección.
+   Por qué: Revisar cada elemento permite detectar respuestas intercambiadas o incompletas.
+Ayudas: Revisa el concepto en la lección del mismo subtema. | Comprueba cada elemento antes de finalizar.
+
+UI-1-E02 | Ordenar
+Enunciado: Ordena la construcción de una pantalla desde los requisitos hasta su revisión.
+Instrucciones: Coloca los elementos en el orden indicado por la consigna.
+Elementos en orden correcto:
+1. Identificar la tarea del usuario
+2. Esbozar la distribución
+3. Aplicar tipografía y espaciado
+4. Revisar la pantalla con una tarea
+Solución: Identificar la tarea del usuario → Esbozar la distribución → Aplicar tipografía y espaciado → Revisar la pantalla con una tarea
+Explicación final: El diseño parte de una tarea y se comprueba al terminar.
+Añadir también un ejemplo resuelto: ACTIVADO
+Título del ejemplo: Ordenar en la biblioteca 1-2
+Pasos de solución:
+1. Qué debe hacer: Identifica los datos de la consigna: Ordena la construcción de una pantalla desde los requisitos hasta su revisión.
+   Por qué: La solución debe responder a la tarea concreta.
+2. Qué debe hacer: Aplica la solución: Identificar la tarea del usuario → Esbozar la distribución → Aplicar tipografía y espaciado → Revisar la pantalla con una tarea
+   Por qué: El diseño parte de una tarea y se comprueba al terminar.
+3. Qué debe hacer: Comprueba el resultado y explica la relación con la lección.
+   Por qué: Revisar cada elemento permite detectar respuestas intercambiadas o incompletas.
+Ayudas: Revisa el concepto en la lección del mismo subtema. | Comprueba cada elemento antes de finalizar.
+
+UI-1-E03 | Ordenar
+Enunciado: Ordena la escala de encabezados de mayor a menor jerarquía.
+Instrucciones: Coloca los elementos en el orden indicado por la consigna.
+Elementos en orden correcto:
+1. Título de página
+2. Título de sección
+3. Título de tarjeta
+4. Texto de apoyo
+Solución: Título de página → Título de sección → Título de tarjeta → Texto de apoyo
+Explicación final: La jerarquía visual debe reflejar la relación entre los contenidos.
+Añadir también un ejemplo resuelto: ACTIVADO
+Título del ejemplo: Ordenar en la biblioteca 1-3
+Pasos de solución:
+1. Qué debe hacer: Identifica los datos de la consigna: Ordena la escala de encabezados de mayor a menor jerarquía.
+   Por qué: La solución debe responder a la tarea concreta.
+2. Qué debe hacer: Aplica la solución: Título de página → Título de sección → Título de tarjeta → Texto de apoyo
+   Por qué: La jerarquía visual debe reflejar la relación entre los contenidos.
+3. Qué debe hacer: Comprueba el resultado y explica la relación con la lección.
+   Por qué: Revisar cada elemento permite detectar respuestas intercambiadas o incompletas.
+Ayudas: Revisa el concepto en la lección del mismo subtema. | Comprueba cada elemento antes de finalizar.
+
+UI-1-E04 | Completar
+Enunciado: Completa las oraciones con los conceptos correctos.
+Instrucciones: Marca en el editor como respuestas las palabras indicadas entre llaves dobles.
+Oraciones (las llaves dobles indican las palabras que debes marcar; no se pegan como llaves en el editor):
+La {{jerarquia}} muestra qué información tiene prioridad.
+El {{contraste}} ayuda a distinguir elementos.
+Palabras adicionales: redundancia, azar
+Solución: jerarquia; contraste
+Explicación final: Jerarquía y contraste ayudan a recorrer la pantalla.
+
+UI-1-E05 | Completar
+Enunciado: Completa las oraciones con los conceptos correctos.
+Instrucciones: Marca en el editor como respuestas las palabras indicadas entre llaves dobles.
+Oraciones (las llaves dobles indican las palabras que debes marcar; no se pegan como llaves en el editor):
+La {{alineacion}} conecta visualmente elementos relacionados.
+El {{espaciado}} separa o agrupa contenido.
+Palabras adicionales: duplicacion, ruido
+Solución: alineacion; espaciado
+Explicación final: Alineación y distancia comunican relaciones sin añadir explicaciones.
+
+UI-1-E06 | Completar
+Enunciado: Completa las oraciones con los conceptos correctos.
+Instrucciones: Marca en el editor como respuestas las palabras indicadas entre llaves dobles.
+Oraciones (las llaves dobles indican las palabras que debes marcar; no se pegan como llaves en el editor):
+Un {{componente}} se puede reutilizar con reglas comunes.
+Un {{estado}} muestra una situación del componente.
+Palabras adicionales: archivo, servidor
+Solución: componente; estado
+Explicación final: Un botón es un componente y puede tener estados normal, deshabilitado o de carga.
+
+UI-1-E07 | Relacionar
+Enunciado: Relaciona cada concepto con su definición.
+Instrucciones: Une cada elemento con una sola correspondencia correcta.
+Pares correctos:
+Título de página | Identifica el propósito de la pantalla
+Texto de ayuda | Aclara una acción o campo
+Botón principal | Permite realizar la tarea prioritaria
+Solución: Título de página = Identifica el propósito de la pantalla; Texto de ayuda = Aclara una acción o campo; Botón principal = Permite realizar la tarea prioritaria
+Explicación final: El tamaño visual y la función deben apoyar la misma tarea.
+
+UI-1-E08 | Relacionar
+Enunciado: Relaciona cada concepto con su definición.
+Instrucciones: Une cada elemento con una sola correspondencia correcta.
+Pares correctos:
+Consistencia | Mismas reglas para elementos equivalentes
+Proximidad | Agrupar elementos relacionados
+Contraste | Distinguir información importante
+Solución: Consistencia = Mismas reglas para elementos equivalentes; Proximidad = Agrupar elementos relacionados; Contraste = Distinguir información importante
+Explicación final: Las reglas visuales permiten reconocer relaciones y acciones.
+
+UI-1-E09 | Crucigrama
+Enunciado: Resuelve el crucigrama de conceptos.
+Instrucciones: Escribe las palabras en mayúsculas, sin espacios ni acentos.
+Cuadrícula: 5 filas x 5 columnas. Posiciones del CMS desde 1.
+COLOR | Pista: Recurso visual que distingue estados | Fila 2 | Columna 1 | Horizontal
+ICONO | Pista: Símbolo que representa una acción | Fila 1 | Columna 1 | Vertical
+Solución: COLOR; ICONO
+Explicación final: Un icono y un color deben tener significado comprensible.
+
+UI-1-E10 | Crucigrama
+Enunciado: Resuelve el crucigrama de conceptos.
+Instrucciones: Escribe las palabras en mayúsculas, sin espacios ni acentos.
+Cuadrícula: 6 filas x 5 columnas. Posiciones del CMS desde 1.
+TEXTO | Pista: Contenido escrito que comunica instrucciones | Fila 1 | Columna 1 | Horizontal
+TITULO | Pista: Encabezado que identifica una sección | Fila 1 | Columna 1 | Vertical
+Solución: TEXTO; TITULO
+Explicación final: El título introduce y el texto desarrolla la información.

@@ -1,0 +1,30 @@
+﻿PAQUETE DE CONTENIDO PARA PRUEBAS CMS Y MLO
+Ronda prevista: 1 de diciembre de 2026
+
+INICIO
+1. Completar 01_accesos/CREDENCIALES_PARA_COMPLETAR.txt, especialmente el administrador y el APK autorizado.
+2. Abrir 02_enlaces_y_recursos/ENLACES.txt y comprobar el entorno y el APK.
+3. Crear el maestro desde el administrador; el maestro crea su propia contraseña.
+4. Cargar manualmente ambos cursos desde sus carpetas, sin incluir contenido base.
+5. Ejecutar 06_pruebas/casos.csv y registrar resultados en 08_resultados.
+
+CONTENIDO POR CURSO
+- Dos unidades y cuatro subtemas.
+- Cuatro lecciones principales para A y una bienvenida compartida para A y B.
+- Dos imágenes y dos videos.
+- Diez ejemplos y diez ejercicios en 1.1, y otros diez de cada clase en 2.1.
+- Los ejemplos de ordenar se vinculan a su ejercicio mediante Añadir también un ejemplo resuelto. No se crean como ejemplos independientes. Por curso son 14 ejemplos independientes y 6 vinculados: 20 ejemplos en total.
+- Cada banco de diez actividades tiene 3 ordenar, 3 completar, 2 relacionar y 2 crucigramas.
+- Doce preguntas iniciales por subtema activo, con los cinco formatos de pregunta del editor.
+- Dos evaluaciones, cada una con doce preguntas del banco y dos nuevas, más ocho ejercicios.
+- Tras guardar las dos evaluaciones con sus preguntas nuevas, hay 28 preguntas de banco por curso.
+
+Los archivos TXT se utilizan para copiar los campos en el CMS. Carga las actividades desde el archivo de ejercicios y después crea los ejemplos independientes del archivo de ejemplos; los seis ejemplos de ordenar ya quedaron vinculados a sus ejercicios. contenido_referencia.json es una referencia de datos para revisar el paquete; no es un formato de importación del CMS. No ejecutar consultas ni insertar filas directamente para completar el recorrido.
+
+Los IDs BD-1-E01, por ejemplo, son etiquetas de este paquete. Anotar el título o enunciado correspondiente y los identificadores reales si se necesitan como evidencia.
+
+En completar, las llaves dobles indican las palabras que deben marcarse como respuestas en el editor; no se pegan como llaves literales. En los crucigramas, los TXT muestran filas y columnas desde 1; el JSON utiliza índices desde 0.
+
+Los videos son enlaces de YouTube; no se adjuntan archivos MP4. Sus metadatos respondieron correctamente en oEmbed el 30 de noviembre; debe comprobarse su reproducción durante la ronda. El login del CMS respondió HTTP 200. El enlace de APK histórico devuelve HTTP 404: sustituir por la compilación autorizada para la prueba.
+
+Las guías explican operación del CMS y acceso inicial de MLO. Para ejercicios, evaluaciones, sincronización y aislamiento, seguir los casos y el solucionario.

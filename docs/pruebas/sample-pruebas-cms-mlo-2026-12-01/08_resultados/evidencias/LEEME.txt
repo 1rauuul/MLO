@@ -1,0 +1,1 @@
+﻿Guardar capturas o videos con el nombre CASO_CURSO_PASO_FECHA. Ejemplo: PUB-01_BD_confirmacion_2026-12-01.png. Registrar el nombre en resultados.csv. No capturar contraseñas ni códigos de recuperación.

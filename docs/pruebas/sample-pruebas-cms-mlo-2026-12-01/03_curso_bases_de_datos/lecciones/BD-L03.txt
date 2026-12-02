@@ -1,0 +1,24 @@
+﻿BD-L03 | Consultar préstamos con SELECT y JOIN
+Destino: grupo A, subtema 2.1
+
+CONTENIDO PARA COPIAR
+
+SELECT indica qué columnas queremos recuperar y FROM define la tabla de origen. WHERE filtra los registros; ORDER BY organiza la salida. El orden escrito de estas cláusulas no debe confundirse con el orden lógico con que el motor procesa la consulta.
+
+Para mostrar el título de un préstamo se conectan Prestamo, Ejemplar y Libro. El primer JOIN relaciona el ejemplar con el préstamo; el segundo recupera los datos de la obra.
+
+Consulta para insertar como código:
+SELECT l.titulo, p.fecha_prestamo
+FROM Prestamo p
+JOIN Ejemplar e ON e.id = p.ejemplar_id
+JOIN Libro l ON l.id = e.libro_id
+WHERE p.fecha_devolucion IS NULL
+ORDER BY p.fecha_prestamo;
+
+Con los datos del archivo biblioteca.csv, la consulta debe mostrar Introducción a las bases de datos para el préstamo pendiente. Un préstamo con fecha de devolución queda fuera del filtro.
+
+Síntesis: selecciona columnas, conecta claves y aplica una condición que corresponda a la pregunta.
+
+Video: https://www.youtube.com/watch?v=0BstRqp6Svg
+Título del bloque: Consultar préstamos con SELECT y JOIN
+Después del video: escribe qué concepto del recurso se aplica al caso de la biblioteca.

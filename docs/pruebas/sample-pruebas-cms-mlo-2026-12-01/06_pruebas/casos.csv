@@ -1,0 +1,23 @@
+﻿ID,Sistema,Rol,Accion,Precondicion,Resultado esperado
+ACC-01,CMS,Administrador,Crear maestro y abrir invitación,Completar administrador y correo del maestro,La cuenta se registra; el maestro crea su contraseña e inicia sesión.
+ACC-02,CMS,Maestro,Recuperar contraseña y cerrar sesión,Acceso al correo,La recuperación permite entrar con la nueva contraseña y salir.
+CUR-01,CMS,Maestro,Crear ambos cursos y sus dos unidades,Archivos 01_estructura.txt,"Cursos sin contenido base, dos unidades y cuatro subtemas por curso."
+GRP-01,CMS,Maestro,Crear grupos A y B por curso,Cursos creados,Cada grupo corresponde a su curso; registrar los códigos generados.
+LES-01,CMS,Maestro,Cargar las lecciones y bienvenida compartida,Archivos de lecciones,Cuatro lecciones principales en A y una bienvenida en A y B por curso.
+MED-01,CMS y MLO,Maestro y alumno,Insertar y abrir imágenes y videos,imagenes.csv y videos.csv,Imágenes con texto alternativo y pie; videos con título y reproducción comprobada.
+ACT-01,CMS,Maestro,Crear ejemplos y ejercicios de todos los formatos,Archivos de actividades,"En 1.1 y 2.1 hay diez ejemplos y diez ejercicios, con al menos dos por formato."
+BAN-01,CMS,Maestro,Guardar preguntas sin evaluación,P01 a P12 de cada subtema activo,Doce preguntas en el banco sin crear una evaluación por esa operación.
+EVA-01,CMS,Maestro,Crear evaluación completa y guardar nuevas preguntas,Archivo de evaluación,Catorce preguntas y ocho ejercicios preparados; dos preguntas nuevas añadidas al banco.
+PUB-01,CMS,Maestro,Publicar grupos y registrar versión,Contenido guardado,Versión publicada disponible para el grupo; registrar errores si bloquea.
+ALU-01,MLO,Alumno A y B,Registrar cuentas y recuperar acceso,Correos disponibles y APK autorizado,"Registro, acceso, recuperación y cierre de sesión funcionan."
+UNI-01,CMS y MLO,Alumno A,Unirse por invitación al grupo A de BD y por código al A de UI,Grupos publicados,Alumno y curso correctos en MLO; pertenencia visible en CMS.
+UNI-02,CMS y MLO,Alumno B,Unirse a los grupos B,Códigos de B,Solo recibe el contenido destinado a B. No mezclar cuentas.
+MLO-01,MLO,Alumno A,"Abrir unidades, subtemas y lecciones",Incorporación y descarga,Contenido de la lección coincide con lo publicado.
+MLO-02,MLO,Alumno A,Recorrer diez ejemplos y diez ejercicios en cada subtema activo,Banco completo,"Resolver con aciertos y errores; comprobar todos los formatos, reintento y explicación."
+MLO-03,MLO,Alumno A,Completar evaluaciones,Evaluaciones publicadas y solucionario,Resultados corresponden a los reactivos mostrados. Registrar calificación y avance.
+AIS-01,CMS y MLO,Maestro y alumnos,Editar una lección exclusiva de A y volver a publicar,Dos grupos por curso,A recibe el cambio; B conserva solo su bienvenida. Registrar versión y aviso de actualización.
+SYN-01,MLO,Alumno A,Cerrar y abrir; desconectar y volver a conectar,Contenido previamente descargado,Revisar persistencia y sincronización del avance; video de YouTube requiere internet.
+SYN-02,MLO,Alumno A,Entrar con la misma cuenta en otro equipo,Segundo dispositivo con versión autorizada,Verificar recuperación del avance sincronizado y pertenencias.
+NEG-01,CMS y MLO,Todos,Ejecutar los datos inválidos del archivo de negativos,Recursos negativos,Mensajes claros; no guardar contenido inválido ni perder datos válidos.
+UX-01,CMS y MLO,Todos,Usar teclado y zoom en PC; desplazamiento y teclado móvil,Dispositivos de la ronda,Acciones y mensajes accesibles; registrar cualquier bloqueo.
+ARC-01,CMS,Maestro,Archivar y restaurar recursos de la ronda,Contenido de prueba al finalizar,Comprobar estado y publicación necesarios sin afectar otros cursos.

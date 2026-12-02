@@ -1,0 +1,20 @@
+[
+  {
+    "course": "BD",
+    "validatedInputs": 68,
+    "lessons": 5,
+    "examples": 20,
+    "exercises": 20,
+    "questions": 28,
+    "evaluations": 2
+  },
+  {
+    "course": "UI",
+    "validatedInputs": 68,
+    "lessons": 5,
+    "examples": 20,
+    "exercises": 20,
+    "questions": 28,
+    "evaluations": 2
+  }
+]

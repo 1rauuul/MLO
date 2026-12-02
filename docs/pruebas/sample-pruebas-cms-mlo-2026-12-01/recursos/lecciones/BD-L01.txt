@@ -1,0 +1,18 @@
+﻿BD-L01 | De la biblioteca a las tablas
+Destino: grupo A, subtema 1.1
+
+CONTENIDO PARA COPIAR
+
+Una biblioteca necesita distinguir las obras de sus copias físicas. Libro describe una obra mediante título e ISBN; Ejemplar identifica cada copia con un código de inventario. Dos ejemplares del mismo libro comparten la obra, pero pueden tener disponibilidades diferentes.
+
+Una tabla organiza registros en filas y atributos en columnas. En Libro, cada fila describe una obra y cada columna guarda un dato del mismo tipo. La clave primaria identifica cada registro sin depender de su posición.
+
+Caso de trabajo: Libro 1 tiene el título Introducción a las bases de datos. Los ejemplares E001 y E002 apuntan al mismo libro. Registrar el título en cada préstamo repetiría información: conviene guardar la referencia al ejemplar y recuperar la obra a través de sus relaciones.
+
+Tabla para insertar: Entidad | Identificador | Referencia. Libro | id | ninguna. Ejemplar | id | libro_id. Prestamo | id | ejemplar_id.
+
+Síntesis: una fila es un registro, una columna es un atributo y una referencia conecta entidades distintas.
+
+Imagen: recursos/BD-IMG01-modelo.png
+Texto alternativo: Diagrama de relaciones entre Libro, Ejemplar y Prestamo.
+Pie de imagen: Diagrama de relaciones entre Libro, Ejemplar y Prestamo.

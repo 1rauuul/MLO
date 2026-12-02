@@ -1,0 +1,156 @@
+﻿UI-2-P01 | Opción múltiple
+Modo: Solo agregar preguntas al banco
+Enunciado: ¿Qué indica el foco visible?
+A. El control que recibe el teclado
+B. El nivel de batería
+C. El curso publicado
+D. La velocidad de red
+Marcar respuesta correcta: A
+Explicación: El foco localiza la interacción activa.
+
+UI-2-P02 | Opción múltiple
+Modo: Solo agregar preguntas al banco
+Enunciado: ¿Para qué sirve la etiqueta de un campo?
+A. Cambiar el idioma
+B. Identificar el dato solicitado
+C. Sustituir toda validación
+D. Ocultar los errores
+Marcar respuesta correcta: B
+Explicación: Una etiqueta clara permanece asociada al campo.
+
+UI-2-P03 | Opción múltiple
+Modo: Solo agregar preguntas al banco
+Enunciado: ¿Qué mensaje ayuda a corregir un error?
+A. Algo pasó
+B. No funciona
+C. Selecciona un ejemplar disponible
+D. Error
+Marcar respuesta correcta: C
+Explicación: El mensaje indica una acción concreta.
+
+UI-2-P04 | Opción múltiple
+Modo: Solo agregar preguntas al banco
+Enunciado: ¿Qué informa el estado de carga?
+A. Que terminó correctamente
+B. Que el usuario salió
+C. Que el curso no existe
+D. Una operación pendiente
+Marcar respuesta correcta: D
+Explicación: La carga comunica espera.
+
+UI-2-P05 | Opción múltiple
+Modo: Solo agregar preguntas al banco
+Enunciado: ¿Qué debe ocurrir tras un envío correcto?
+A. Mostrar una confirmación comprensible
+B. Borrar la pantalla sin explicación
+C. Repetir el error anterior
+D. Desactivar la cuenta
+Marcar respuesta correcta: A
+Explicación: El usuario debe reconocer el resultado.
+
+UI-2-P06 | Opción múltiple
+Modo: Solo agregar preguntas al banco
+Enunciado: ¿Qué tecla suele recorrer controles?
+A. Esc siempre
+B. Tab
+C. Bloq Mayús
+D. Impr Pant
+Marcar respuesta correcta: B
+Explicación: Tab recorre el orden de foco.
+
+UI-2-P07 | Opción múltiple
+Modo: Solo agregar preguntas al banco
+Enunciado: ¿Qué conviene conservar tras una validación fallida?
+A. Nada
+B. El código interno del servidor
+C. Los datos válidos ya capturados
+D. Solo el título
+Marcar respuesta correcta: C
+Explicación: Conservar datos reduce trabajo repetido.
+
+UI-2-P08 | Opción múltiple
+Modo: Solo agregar preguntas al banco
+Enunciado: ¿Qué se revisa al probar un formulario con teclado?
+A. Solo la fotografía de fondo
+B. Solo la batería
+C. El tamaño del escritorio
+D. Navegación y activación de controles
+Marcar respuesta correcta: D
+Explicación: La tarea debe completarse con los controles disponibles.
+
+UI-2-P09 | Ordenar
+Modo: Solo agregar preguntas al banco
+Enunciado: Ordena el registro de un préstamo desde la entrada hasta la confirmación.
+UI-2-P09 | Ordenar
+Enunciado: Ordena el registro de un préstamo desde la entrada hasta la confirmación.
+Instrucciones: Coloca los elementos en el orden indicado por la consigna.
+Elementos en orden correcto:
+1. Seleccionar usuario
+2. Seleccionar ejemplar disponible
+3. Revisar los datos
+4. Confirmar préstamo
+5. Mostrar resultado
+Solución: Seleccionar usuario → Seleccionar ejemplar disponible → Revisar los datos → Confirmar préstamo → Mostrar resultado
+Explicación final: La confirmación debe ocurrir después de revisar datos válidos.
+Explicación: La confirmación debe ocurrir después de revisar datos válidos.
+
+UI-2-P10 | Completar
+Modo: Solo agregar preguntas al banco
+Enunciado: Completa las oraciones con los conceptos correctos.
+UI-2-P10 | Completar
+Enunciado: Completa las oraciones con los conceptos correctos.
+Instrucciones: Marca en el editor como respuestas las palabras indicadas entre llaves dobles.
+Oraciones (las llaves dobles indican las palabras que debes marcar; no se pegan como llaves en el editor):
+El {{foco}} indica el control que recibe el teclado.
+La tecla {{Tab}} recorre los controles.
+Palabras adicionales: raton, brillo
+Solución: foco; Tab
+Explicación final: El foco visible permite saber dónde se ejecutará una acción.
+Explicación: El foco visible permite saber dónde se ejecutará una acción.
+
+UI-2-P11 | Relacionar
+Modo: Solo agregar preguntas al banco
+Enunciado: Relaciona cada concepto con su definición.
+UI-2-P11 | Relacionar
+Enunciado: Relaciona cada concepto con su definición.
+Instrucciones: Une cada elemento con una sola correspondencia correcta.
+Pares correctos:
+Campo vacío obligatorio | Solicitar el dato que falta
+Ejemplar no disponible | Pedir seleccionar otro ejemplar
+Envío correcto | Mostrar confirmación de préstamo
+Solución: Campo vacío obligatorio = Solicitar el dato que falta; Ejemplar no disponible = Pedir seleccionar otro ejemplar; Envío correcto = Mostrar confirmación de préstamo
+Explicación final: El mensaje debe corresponder al problema o resultado concreto.
+Explicación: El mensaje debe corresponder al problema o resultado concreto.
+
+UI-2-P12 | Crucigrama
+Modo: Solo agregar preguntas al banco
+Enunciado: Resuelve el crucigrama de conceptos.
+UI-2-P12 | Crucigrama
+Enunciado: Resuelve el crucigrama de conceptos.
+Instrucciones: Escribe las palabras en mayúsculas, sin espacios ni acentos.
+Cuadrícula: 5 filas x 5 columnas. Posiciones del CMS desde 1.
+FOCO | Pista: Indicador del control activo | Fila 4 | Columna 1 | Horizontal
+ERROR | Pista: Estado de un dato inválido | Fila 1 | Columna 2 | Vertical
+Solución: FOCO; ERROR
+Explicación final: El foco debe seguir visible cuando se corrige un error.
+Explicación: El foco debe seguir visible cuando se corrige un error.
+
+UI-2-P13 | Opción múltiple
+Modo: Crear desde evaluación y guardar también en banco
+Enunciado: ¿Qué debe conservar el usuario al corregir un campo?
+A. Los otros datos válidos
+B. Solo el fondo de pantalla
+C. Una sesión nueva
+D. Un formulario vacío
+Marcar respuesta correcta: A
+Explicación: La corrección no debe obligar a repetir trabajo válido.
+
+UI-2-P14 | Opción múltiple
+Modo: Crear desde evaluación y guardar también en banco
+Enunciado: ¿Qué evidencia sirve para un problema de foco?
+A. Una secuencia que muestre el recorrido con teclado
+B. Solo el APK
+C. Una lista de contraseñas
+D. La imagen de un libro
+Marcar respuesta correcta: A
+Explicación: La evidencia debe mostrar el comportamiento que falla.

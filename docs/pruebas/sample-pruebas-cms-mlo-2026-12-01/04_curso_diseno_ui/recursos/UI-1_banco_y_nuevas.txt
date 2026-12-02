@@ -1,0 +1,156 @@
+﻿UI-1-P01 | Opción múltiple
+Modo: Solo agregar preguntas al banco
+Enunciado: ¿Qué debe comunicar el título de la pantalla?
+A. El propósito principal
+B. La contraseña
+C. El ID interno del servidor
+D. Un mensaje aleatorio
+Marcar respuesta correcta: A
+Explicación: El título orienta la tarea.
+
+UI-1-P02 | Opción múltiple
+Modo: Solo agregar preguntas al banco
+Enunciado: ¿Qué permite la jerarquía visual?
+A. Descargar el APK
+B. Reconocer prioridades
+C. Crear tablas SQL
+D. Guardar contraseñas
+Marcar respuesta correcta: B
+Explicación: La jerarquía guía la lectura.
+
+UI-1-P03 | Opción múltiple
+Modo: Solo agregar preguntas al banco
+Enunciado: ¿Qué logra la proximidad?
+A. Cambiar de cuenta
+B. Reproducir un video
+C. Agrupar elementos relacionados
+D. Eliminar todos los espacios
+Marcar respuesta correcta: C
+Explicación: La distancia comunica relaciones.
+
+UI-1-P04 | Opción múltiple
+Modo: Solo agregar preguntas al banco
+Enunciado: ¿Qué recurso distingue información importante?
+A. Duplicación arbitraria
+B. Texto invisible
+C. Desorden
+D. Contraste
+Marcar respuesta correcta: D
+Explicación: El contraste establece diferencias perceptibles.
+
+UI-1-P05 | Opción múltiple
+Modo: Solo agregar preguntas al banco
+Enunciado: ¿Qué significa consistencia?
+A. Aplicar las mismas reglas a elementos equivalentes
+B. Dar un color diferente a cada botón
+C. Ocultar etiquetas
+D. Cambiar la ubicación en cada pantalla
+Marcar respuesta correcta: A
+Explicación: Los patrones comunes ayudan a reconocer funciones.
+
+UI-1-P06 | Opción múltiple
+Modo: Solo agregar preguntas al banco
+Enunciado: ¿Qué es un componente?
+A. Un archivo del servidor
+B. Un elemento reutilizable con reglas comunes
+C. Una contraseña
+D. Una tabla de préstamos
+Marcar respuesta correcta: B
+Explicación: Un botón o campo puede reutilizarse.
+
+UI-1-P07 | Opción múltiple
+Modo: Solo agregar preguntas al banco
+Enunciado: ¿Qué debe destacar el botón principal?
+A. El número de versión interno
+B. Una decoración
+C. La acción prioritaria de la tarea
+D. Una acción secundaria aleatoria
+Marcar respuesta correcta: C
+Explicación: La jerarquía apoya el objetivo del usuario.
+
+UI-1-P08 | Opción múltiple
+Modo: Solo agregar preguntas al banco
+Enunciado: ¿Qué ayuda a relacionar visualmente controles?
+A. Etiquetas ocultas
+B. Orden aleatorio
+C. Contraste nulo
+D. Alineación y espaciado coherentes
+Marcar respuesta correcta: D
+Explicación: Las posiciones y distancias comunican agrupación.
+
+UI-1-P09 | Ordenar
+Modo: Solo agregar preguntas al banco
+Enunciado: Ordena una jerarquía de lectura de lo general a lo particular.
+UI-1-P09 | Ordenar
+Enunciado: Ordena una jerarquía de lectura de lo general a lo particular.
+Instrucciones: Coloca los elementos en el orden indicado por la consigna.
+Elementos en orden correcto:
+1. Título del catálogo
+2. Instrucción principal
+3. Filtros de búsqueda
+4. Lista de libros
+5. Detalle de un libro
+Solución: Título del catálogo → Instrucción principal → Filtros de búsqueda → Lista de libros → Detalle de un libro
+Explicación final: La tarea comienza por el contexto y termina en información específica.
+Explicación: La tarea comienza por el contexto y termina en información específica.
+
+UI-1-P10 | Completar
+Modo: Solo agregar preguntas al banco
+Enunciado: Completa las oraciones con los conceptos correctos.
+UI-1-P10 | Completar
+Enunciado: Completa las oraciones con los conceptos correctos.
+Instrucciones: Marca en el editor como respuestas las palabras indicadas entre llaves dobles.
+Oraciones (las llaves dobles indican las palabras que debes marcar; no se pegan como llaves en el editor):
+La {{jerarquia}} muestra qué información tiene prioridad.
+El {{contraste}} ayuda a distinguir elementos.
+Palabras adicionales: redundancia, azar
+Solución: jerarquia; contraste
+Explicación final: Jerarquía y contraste ayudan a recorrer la pantalla.
+Explicación: Jerarquía y contraste ayudan a recorrer la pantalla.
+
+UI-1-P11 | Relacionar
+Modo: Solo agregar preguntas al banco
+Enunciado: Relaciona cada concepto con su definición.
+UI-1-P11 | Relacionar
+Enunciado: Relaciona cada concepto con su definición.
+Instrucciones: Une cada elemento con una sola correspondencia correcta.
+Pares correctos:
+Título de página | Identifica el propósito de la pantalla
+Texto de ayuda | Aclara una acción o campo
+Botón principal | Permite realizar la tarea prioritaria
+Solución: Título de página = Identifica el propósito de la pantalla; Texto de ayuda = Aclara una acción o campo; Botón principal = Permite realizar la tarea prioritaria
+Explicación final: El tamaño visual y la función deben apoyar la misma tarea.
+Explicación: El tamaño visual y la función deben apoyar la misma tarea.
+
+UI-1-P12 | Crucigrama
+Modo: Solo agregar preguntas al banco
+Enunciado: Resuelve el crucigrama de conceptos.
+UI-1-P12 | Crucigrama
+Enunciado: Resuelve el crucigrama de conceptos.
+Instrucciones: Escribe las palabras en mayúsculas, sin espacios ni acentos.
+Cuadrícula: 5 filas x 5 columnas. Posiciones del CMS desde 1.
+COLOR | Pista: Recurso visual que distingue estados | Fila 2 | Columna 1 | Horizontal
+ICONO | Pista: Símbolo que representa una acción | Fila 1 | Columna 1 | Vertical
+Solución: COLOR; ICONO
+Explicación final: Un icono y un color deben tener significado comprensible.
+Explicación: Un icono y un color deben tener significado comprensible.
+
+UI-1-P13 | Opción múltiple
+Modo: Crear desde evaluación y guardar también en banco
+Enunciado: ¿Qué debe conservar una tarjeta equivalente a otra?
+A. La misma estructura visual
+B. Una ubicación aleatoria para cada dato
+C. Todos los colores distintos
+D. La ausencia de título
+Marcar respuesta correcta: A
+Explicación: La estructura común permite comparar resultados.
+
+UI-1-P14 | Opción múltiple
+Modo: Crear desde evaluación y guardar también en banco
+Enunciado: ¿Qué ofrecer cuando no hay resultados?
+A. Explicación y opción de limpiar filtros
+B. Una pantalla vacía
+C. Un botón sin nombre
+D. Un error de contraseña
+Marcar respuesta correcta: A
+Explicación: El estado vacío debe ayudar a continuar.

@@ -1,0 +1,137 @@
+﻿Curso,Subtema,ID,Clase,Formato,Respuesta correcta
+BD,1.1,BD-1-E01,Ejercicio,Ordenar,Identificar los datos del libro → Definir columnas y tipos → Elegir la clave primaria → Crear la tabla → Insertar un libro de prueba
+BD,1.1,BD-1-X01,Ejemplo,Ordenar,Identificar los datos del libro → Definir columnas y tipos → Elegir la clave primaria → Crear la tabla → Insertar un libro de prueba
+BD,1.1,BD-1-E02,Ejercicio,Ordenar,Crear Libro → Crear Ejemplar con referencia a Libro → Crear Prestamo con referencia a Ejemplar
+BD,1.1,BD-1-X02,Ejemplo,Ordenar,Crear Libro → Crear Ejemplar con referencia a Libro → Crear Prestamo con referencia a Ejemplar
+BD,1.1,BD-1-E03,Ejercicio,Ordenar,Eliminar el préstamo del ejemplar → Eliminar el ejemplar del libro → Eliminar el libro
+BD,1.1,BD-1-X03,Ejemplo,Ordenar,Eliminar el préstamo del ejemplar → Eliminar el ejemplar del libro → Eliminar el libro
+BD,1.1,BD-1-E04,Ejercicio,Completar,fila; columna
+BD,1.1,BD-1-X04,Ejemplo,Completar,fila; columna
+BD,1.1,BD-1-E05,Ejercicio,Completar,primaria; foranea
+BD,1.1,BD-1-X05,Ejemplo,Completar,primaria; foranea
+BD,1.1,BD-1-E06,Ejercicio,Completar,normalizacion; referencial
+BD,1.1,BD-1-X06,Ejemplo,Completar,normalizacion; referencial
+BD,1.1,BD-1-E07,Ejercicio,Relacionar,Libro = Obra descrita por título e ISBN; Ejemplar = Copia física de un libro; Prestamo = Registro de entrega y devolución
+BD,1.1,BD-1-X07,Ejemplo,Relacionar,Libro = Obra descrita por título e ISBN; Ejemplar = Copia física de un libro; Prestamo = Registro de entrega y devolución
+BD,1.1,BD-1-E08,Ejercicio,Relacionar,Clave primaria = Identificador único del registro; Clave foránea = Referencia a otra tabla; Restricción NOT NULL = Obliga a proporcionar un valor
+BD,1.1,BD-1-X08,Ejemplo,Relacionar,Clave primaria = Identificador único del registro; Clave foránea = Referencia a otra tabla; Restricción NOT NULL = Obliga a proporcionar un valor
+BD,1.1,BD-1-E09,Ejercicio,Crucigrama,TABLA; FILA
+BD,1.1,BD-1-X09,Ejemplo,Crucigrama,TABLA; FILA
+BD,1.1,BD-1-E10,Ejercicio,Crucigrama,CLAVE; VALOR
+BD,1.1,BD-1-X10,Ejemplo,Crucigrama,CLAVE; VALOR
+BD,1.1,BD-1-P01,Pregunta,Opción múltiple,Un registro
+BD,1.1,BD-1-P02,Pregunta,Opción múltiple,Un atributo
+BD,1.1,BD-1-P03,Pregunta,Opción múltiple,Identificar un registro de forma única
+BD,1.1,BD-1-P04,Pregunta,Opción múltiple,Una referencia a una clave de otra tabla
+BD,1.1,BD-1-P05,Pregunta,Opción múltiple,Un libro puede tener varios ejemplares
+BD,1.1,BD-1-P06,Pregunta,Opción múltiple,Referencias a registros inexistentes
+BD,1.1,BD-1-P07,Pregunta,Opción múltiple,La organización de datos para reducir redundancia
+BD,1.1,BD-1-P08,Pregunta,Opción múltiple,NOT NULL
+BD,1.1,BD-1-P09,Pregunta,Ordenar,Identificar los datos del libro → Definir columnas y tipos → Elegir la clave primaria → Crear la tabla → Insertar un libro de prueba
+BD,1.1,BD-1-P10,Pregunta,Completar,fila; columna
+BD,1.1,BD-1-P11,Pregunta,Relacionar,Libro = Obra descrita por título e ISBN; Ejemplar = Copia física de un libro; Prestamo = Registro de entrega y devolución
+BD,1.1,BD-1-P12,Pregunta,Crucigrama,TABLA; FILA
+BD,1.1,BD-1-P13,Pregunta,Opción múltiple,En Libro
+BD,1.1,BD-1-P14,Pregunta,Opción múltiple,El registro de Ejemplar
+BD,2.1,BD-2-E01,Ejercicio,Ordenar,SELECT → FROM → WHERE → ORDER BY
+BD,2.1,BD-2-X01,Ejemplo,Ordenar,SELECT → FROM → WHERE → ORDER BY
+BD,2.1,BD-2-E02,Ejercicio,Ordenar,SELECT l.titulo → FROM Libro l → JOIN Ejemplar e ON e.libro_id = l.id → JOIN Prestamo p ON p.ejemplar_id = e.id → WHERE p.fecha_devolucion IS NULL
+BD,2.1,BD-2-X02,Ejemplo,Ordenar,SELECT l.titulo → FROM Libro l → JOIN Ejemplar e ON e.libro_id = l.id → JOIN Prestamo p ON p.ejemplar_id = e.id → WHERE p.fecha_devolucion IS NULL
+BD,2.1,BD-2-E03,Ejercicio,Ordenar,BEGIN → INSERT INTO Prestamo → UPDATE Ejemplar SET disponible = 0 → COMMIT
+BD,2.1,BD-2-X03,Ejemplo,Ordenar,BEGIN → INSERT INTO Prestamo → UPDATE Ejemplar SET disponible = 0 → COMMIT
+BD,2.1,BD-2-E04,Ejercicio,Completar,SELECT; FROM
+BD,2.1,BD-2-X04,Ejemplo,Completar,SELECT; FROM
+BD,2.1,BD-2-E05,Ejercicio,Completar,WHERE; JOIN
+BD,2.1,BD-2-X05,Ejemplo,Completar,WHERE; JOIN
+BD,2.1,BD-2-E06,Ejercicio,Completar,COMMIT; ROLLBACK
+BD,2.1,BD-2-X06,Ejemplo,Completar,COMMIT; ROLLBACK
+BD,2.1,BD-2-E07,Ejercicio,Relacionar,SELECT = Elegir columnas; WHERE = Aplicar una condición; ORDER BY = Ordenar el resultado
+BD,2.1,BD-2-X07,Ejemplo,Relacionar,SELECT = Elegir columnas; WHERE = Aplicar una condición; ORDER BY = Ordenar el resultado
+BD,2.1,BD-2-E08,Ejercicio,Relacionar,BEGIN = Iniciar una transacción; COMMIT = Confirmar sus cambios; ROLLBACK = Deshacer sus cambios pendientes
+BD,2.1,BD-2-X08,Ejemplo,Relacionar,BEGIN = Iniciar una transacción; COMMIT = Confirmar sus cambios; ROLLBACK = Deshacer sus cambios pendientes
+BD,2.1,BD-2-E09,Ejercicio,Crucigrama,JOIN; ORDEN
+BD,2.1,BD-2-X09,Ejemplo,Crucigrama,JOIN; ORDEN
+BD,2.1,BD-2-E10,Ejercicio,Crucigrama,DATO; TABLA
+BD,2.1,BD-2-X10,Ejemplo,Crucigrama,DATO; TABLA
+BD,2.1,BD-2-P01,Pregunta,Opción múltiple,SELECT
+BD,2.1,BD-2-P02,Pregunta,Opción múltiple,FROM
+BD,2.1,BD-2-P03,Pregunta,Opción múltiple,WHERE
+BD,2.1,BD-2-P04,Pregunta,Opción múltiple,JOIN
+BD,2.1,BD-2-P05,Pregunta,Opción múltiple,ORDER BY
+BD,2.1,BD-2-P06,Pregunta,Opción múltiple,BEGIN
+BD,2.1,BD-2-P07,Pregunta,Opción múltiple,COMMIT
+BD,2.1,BD-2-P08,Pregunta,Opción múltiple,ROLLBACK
+BD,2.1,BD-2-P09,Pregunta,Ordenar,SELECT → FROM → WHERE → ORDER BY
+BD,2.1,BD-2-P10,Pregunta,Completar,SELECT; FROM
+BD,2.1,BD-2-P11,Pregunta,Relacionar,SELECT = Elegir columnas; WHERE = Aplicar una condición; ORDER BY = Ordenar el resultado
+BD,2.1,BD-2-P12,Pregunta,Crucigrama,JOIN; ORDEN
+BD,2.1,BD-2-P13,Pregunta,Opción múltiple,fecha_devolucion IS NULL
+BD,2.1,BD-2-P14,Pregunta,Opción múltiple,Revertir la transacción
+UI,1.1,UI-1-E01,Ejercicio,Ordenar,Título del catálogo → Instrucción principal → Filtros de búsqueda → Lista de libros → Detalle de un libro
+UI,1.1,UI-1-X01,Ejemplo,Ordenar,Título del catálogo → Instrucción principal → Filtros de búsqueda → Lista de libros → Detalle de un libro
+UI,1.1,UI-1-E02,Ejercicio,Ordenar,Identificar la tarea del usuario → Esbozar la distribución → Aplicar tipografía y espaciado → Revisar la pantalla con una tarea
+UI,1.1,UI-1-X02,Ejemplo,Ordenar,Identificar la tarea del usuario → Esbozar la distribución → Aplicar tipografía y espaciado → Revisar la pantalla con una tarea
+UI,1.1,UI-1-E03,Ejercicio,Ordenar,Título de página → Título de sección → Título de tarjeta → Texto de apoyo
+UI,1.1,UI-1-X03,Ejemplo,Ordenar,Título de página → Título de sección → Título de tarjeta → Texto de apoyo
+UI,1.1,UI-1-E04,Ejercicio,Completar,jerarquia; contraste
+UI,1.1,UI-1-X04,Ejemplo,Completar,jerarquia; contraste
+UI,1.1,UI-1-E05,Ejercicio,Completar,alineacion; espaciado
+UI,1.1,UI-1-X05,Ejemplo,Completar,alineacion; espaciado
+UI,1.1,UI-1-E06,Ejercicio,Completar,componente; estado
+UI,1.1,UI-1-X06,Ejemplo,Completar,componente; estado
+UI,1.1,UI-1-E07,Ejercicio,Relacionar,Título de página = Identifica el propósito de la pantalla; Texto de ayuda = Aclara una acción o campo; Botón principal = Permite realizar la tarea prioritaria
+UI,1.1,UI-1-X07,Ejemplo,Relacionar,Título de página = Identifica el propósito de la pantalla; Texto de ayuda = Aclara una acción o campo; Botón principal = Permite realizar la tarea prioritaria
+UI,1.1,UI-1-E08,Ejercicio,Relacionar,Consistencia = Mismas reglas para elementos equivalentes; Proximidad = Agrupar elementos relacionados; Contraste = Distinguir información importante
+UI,1.1,UI-1-X08,Ejemplo,Relacionar,Consistencia = Mismas reglas para elementos equivalentes; Proximidad = Agrupar elementos relacionados; Contraste = Distinguir información importante
+UI,1.1,UI-1-E09,Ejercicio,Crucigrama,COLOR; ICONO
+UI,1.1,UI-1-X09,Ejemplo,Crucigrama,COLOR; ICONO
+UI,1.1,UI-1-E10,Ejercicio,Crucigrama,TEXTO; TITULO
+UI,1.1,UI-1-X10,Ejemplo,Crucigrama,TEXTO; TITULO
+UI,1.1,UI-1-P01,Pregunta,Opción múltiple,El propósito principal
+UI,1.1,UI-1-P02,Pregunta,Opción múltiple,Reconocer prioridades
+UI,1.1,UI-1-P03,Pregunta,Opción múltiple,Agrupar elementos relacionados
+UI,1.1,UI-1-P04,Pregunta,Opción múltiple,Contraste
+UI,1.1,UI-1-P05,Pregunta,Opción múltiple,Aplicar las mismas reglas a elementos equivalentes
+UI,1.1,UI-1-P06,Pregunta,Opción múltiple,Un elemento reutilizable con reglas comunes
+UI,1.1,UI-1-P07,Pregunta,Opción múltiple,La acción prioritaria de la tarea
+UI,1.1,UI-1-P08,Pregunta,Opción múltiple,Alineación y espaciado coherentes
+UI,1.1,UI-1-P09,Pregunta,Ordenar,Título del catálogo → Instrucción principal → Filtros de búsqueda → Lista de libros → Detalle de un libro
+UI,1.1,UI-1-P10,Pregunta,Completar,jerarquia; contraste
+UI,1.1,UI-1-P11,Pregunta,Relacionar,Título de página = Identifica el propósito de la pantalla; Texto de ayuda = Aclara una acción o campo; Botón principal = Permite realizar la tarea prioritaria
+UI,1.1,UI-1-P12,Pregunta,Crucigrama,COLOR; ICONO
+UI,1.1,UI-1-P13,Pregunta,Opción múltiple,La misma estructura visual
+UI,1.1,UI-1-P14,Pregunta,Opción múltiple,Explicación y opción de limpiar filtros
+UI,2.1,UI-2-E01,Ejercicio,Ordenar,Seleccionar usuario → Seleccionar ejemplar disponible → Revisar los datos → Confirmar préstamo → Mostrar resultado
+UI,2.1,UI-2-X01,Ejemplo,Ordenar,Seleccionar usuario → Seleccionar ejemplar disponible → Revisar los datos → Confirmar préstamo → Mostrar resultado
+UI,2.1,UI-2-E02,Ejercicio,Ordenar,Identificar el campo con error → Leer cómo corregirlo → Cambiar el dato → Volver a enviar
+UI,2.1,UI-2-X02,Ejemplo,Ordenar,Identificar el campo con error → Leer cómo corregirlo → Cambiar el dato → Volver a enviar
+UI,2.1,UI-2-E03,Ejercicio,Ordenar,Entrar al formulario → Recorrer controles con Tab → Activar la acción con teclado → Comprobar el resultado
+UI,2.1,UI-2-X03,Ejemplo,Ordenar,Entrar al formulario → Recorrer controles con Tab → Activar la acción con teclado → Comprobar el resultado
+UI,2.1,UI-2-E04,Ejercicio,Completar,foco; Tab
+UI,2.1,UI-2-X04,Ejemplo,Completar,foco; Tab
+UI,2.1,UI-2-E05,Ejercicio,Completar,etiqueta; error
+UI,2.1,UI-2-X05,Ejemplo,Completar,etiqueta; error
+UI,2.1,UI-2-E06,Ejercicio,Completar,carga; exito
+UI,2.1,UI-2-X06,Ejemplo,Completar,carga; exito
+UI,2.1,UI-2-E07,Ejercicio,Relacionar,Campo vacío obligatorio = Solicitar el dato que falta; Ejemplar no disponible = Pedir seleccionar otro ejemplar; Envío correcto = Mostrar confirmación de préstamo
+UI,2.1,UI-2-X07,Ejemplo,Relacionar,Campo vacío obligatorio = Solicitar el dato que falta; Ejemplar no disponible = Pedir seleccionar otro ejemplar; Envío correcto = Mostrar confirmación de préstamo
+UI,2.1,UI-2-E08,Ejercicio,Relacionar,Foco visible = Saber qué control está activo; Etiqueta persistente = Reconocer qué dato se solicita; Mensaje junto al campo = Ubicar y corregir el error
+UI,2.1,UI-2-X08,Ejemplo,Relacionar,Foco visible = Saber qué control está activo; Etiqueta persistente = Reconocer qué dato se solicita; Mensaje junto al campo = Ubicar y corregir el error
+UI,2.1,UI-2-E09,Ejercicio,Crucigrama,FOCO; ERROR
+UI,2.1,UI-2-X09,Ejemplo,Crucigrama,FOCO; ERROR
+UI,2.1,UI-2-E10,Ejercicio,Crucigrama,CAMPO; CARGA
+UI,2.1,UI-2-X10,Ejemplo,Crucigrama,CAMPO; CARGA
+UI,2.1,UI-2-P01,Pregunta,Opción múltiple,El control que recibe el teclado
+UI,2.1,UI-2-P02,Pregunta,Opción múltiple,Identificar el dato solicitado
+UI,2.1,UI-2-P03,Pregunta,Opción múltiple,Selecciona un ejemplar disponible
+UI,2.1,UI-2-P04,Pregunta,Opción múltiple,Una operación pendiente
+UI,2.1,UI-2-P05,Pregunta,Opción múltiple,Mostrar una confirmación comprensible
+UI,2.1,UI-2-P06,Pregunta,Opción múltiple,Tab
+UI,2.1,UI-2-P07,Pregunta,Opción múltiple,Los datos válidos ya capturados
+UI,2.1,UI-2-P08,Pregunta,Opción múltiple,Navegación y activación de controles
+UI,2.1,UI-2-P09,Pregunta,Ordenar,Seleccionar usuario → Seleccionar ejemplar disponible → Revisar los datos → Confirmar préstamo → Mostrar resultado
+UI,2.1,UI-2-P10,Pregunta,Completar,foco; Tab
+UI,2.1,UI-2-P11,Pregunta,Relacionar,Campo vacío obligatorio = Solicitar el dato que falta; Ejemplar no disponible = Pedir seleccionar otro ejemplar; Envío correcto = Mostrar confirmación de préstamo
+UI,2.1,UI-2-P12,Pregunta,Crucigrama,FOCO; ERROR
+UI,2.1,UI-2-P13,Pregunta,Opción múltiple,Los otros datos válidos
+UI,2.1,UI-2-P14,Pregunta,Opción múltiple,Una secuencia que muestre el recorrido con teclado

@@ -1,0 +1,6 @@
+﻿Título: Bienvenida al laboratorio de interfaces
+Destino: grupos A y B, subtema 1.1
+
+En este laboratorio trabajarás con el caso de una biblioteca. Primero revisa las lecciones; después recorre los ejemplos y practica. Si encuentras una dificultad, anota el paso y consulta con tu docente. Antes de comenzar comprueba que estás en el curso y grupo correctos.
+
+Control de aislamiento: edita después una frase de una lección exclusiva de A. Esa frase no debe aparecer en B.

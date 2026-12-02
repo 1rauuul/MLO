@@ -1,0 +1,201 @@
+﻿Título: Ordenar en la biblioteca 2-1
+Este ejemplo de ordenar se crea VINCULADO al ejercicio BD-2-E01. No crear una segunda actividad independiente. Usa el archivo de ejercicios, activa Añadir también un ejemplo resuelto y captura los siguientes pasos.
+BD-2-X01 | Ordenar
+Enunciado: Ordena estas cláusulas según su posición en una consulta SELECT.
+Instrucciones: Coloca los elementos en el orden indicado por la consigna.
+Elementos en orden correcto:
+1. SELECT
+2. FROM
+3. WHERE
+4. ORDER BY
+Solución: SELECT → FROM → WHERE → ORDER BY
+Explicación final: Esta es la sintaxis escrita de la consulta, no el orden lógico de procesamiento.
+Pasos de solución:
+1. Qué debe hacer: Identifica los datos de la consigna: Ordena estas cláusulas según su posición en una consulta SELECT.
+   Por qué: La solución debe responder a la tarea concreta.
+2. Qué debe hacer: Aplica la solución: SELECT → FROM → WHERE → ORDER BY
+   Por qué: Esta es la sintaxis escrita de la consulta, no el orden lógico de procesamiento.
+3. Qué debe hacer: Comprueba el resultado y explica la relación con la lección.
+   Por qué: Revisar cada elemento permite detectar respuestas intercambiadas o incompletas.
+Ayudas: Revisa el concepto en la lección del mismo subtema. | Comprueba cada elemento antes de finalizar.
+
+Título: Ordenar en la biblioteca 2-2
+Este ejemplo de ordenar se crea VINCULADO al ejercicio BD-2-E02. No crear una segunda actividad independiente. Usa el archivo de ejercicios, activa Añadir también un ejemplo resuelto y captura los siguientes pasos.
+BD-2-X02 | Ordenar
+Enunciado: Ordena la consulta que obtiene títulos con préstamos pendientes.
+Instrucciones: Coloca los elementos en el orden indicado por la consigna.
+Elementos en orden correcto:
+1. SELECT l.titulo
+2. FROM Libro l
+3. JOIN Ejemplar e ON e.libro_id = l.id
+4. JOIN Prestamo p ON p.ejemplar_id = e.id
+5. WHERE p.fecha_devolucion IS NULL
+Solución: SELECT l.titulo → FROM Libro l → JOIN Ejemplar e ON e.libro_id = l.id → JOIN Prestamo p ON p.ejemplar_id = e.id → WHERE p.fecha_devolucion IS NULL
+Explicación final: Los JOIN conectan las claves y WHERE filtra los préstamos pendientes.
+Pasos de solución:
+1. Qué debe hacer: Identifica los datos de la consigna: Ordena la consulta que obtiene títulos con préstamos pendientes.
+   Por qué: La solución debe responder a la tarea concreta.
+2. Qué debe hacer: Aplica la solución: SELECT l.titulo → FROM Libro l → JOIN Ejemplar e ON e.libro_id = l.id → JOIN Prestamo p ON p.ejemplar_id = e.id → WHERE p.fecha_devolucion IS NULL
+   Por qué: Los JOIN conectan las claves y WHERE filtra los préstamos pendientes.
+3. Qué debe hacer: Comprueba el resultado y explica la relación con la lección.
+   Por qué: Revisar cada elemento permite detectar respuestas intercambiadas o incompletas.
+Ayudas: Revisa el concepto en la lección del mismo subtema. | Comprueba cada elemento antes de finalizar.
+
+Título: Ordenar en la biblioteca 2-3
+Este ejemplo de ordenar se crea VINCULADO al ejercicio BD-2-E03. No crear una segunda actividad independiente. Usa el archivo de ejercicios, activa Añadir también un ejemplo resuelto y captura los siguientes pasos.
+BD-2-X03 | Ordenar
+Enunciado: Ordena una operación de préstamo confirmada correctamente.
+Instrucciones: Coloca los elementos en el orden indicado por la consigna.
+Elementos en orden correcto:
+1. BEGIN
+2. INSERT INTO Prestamo
+3. UPDATE Ejemplar SET disponible = 0
+4. COMMIT
+Solución: BEGIN → INSERT INTO Prestamo → UPDATE Ejemplar SET disponible = 0 → COMMIT
+Explicación final: La transacción agrupa los cambios y COMMIT los confirma juntos.
+Pasos de solución:
+1. Qué debe hacer: Identifica los datos de la consigna: Ordena una operación de préstamo confirmada correctamente.
+   Por qué: La solución debe responder a la tarea concreta.
+2. Qué debe hacer: Aplica la solución: BEGIN → INSERT INTO Prestamo → UPDATE Ejemplar SET disponible = 0 → COMMIT
+   Por qué: La transacción agrupa los cambios y COMMIT los confirma juntos.
+3. Qué debe hacer: Comprueba el resultado y explica la relación con la lección.
+   Por qué: Revisar cada elemento permite detectar respuestas intercambiadas o incompletas.
+Ayudas: Revisa el concepto en la lección del mismo subtema. | Comprueba cada elemento antes de finalizar.
+
+Título: Completar en la biblioteca 2-4
+Publicación: SOLO COMO EJEMPLO
+BD-2-X04 | Completar
+Enunciado: Completa las oraciones con los conceptos correctos.
+Instrucciones: Marca en el editor como respuestas las palabras indicadas entre llaves dobles.
+Oraciones (las llaves dobles indican las palabras que debes marcar; no se pegan como llaves en el editor):
+{{SELECT}} indica las columnas que se recuperan.
+{{FROM}} indica la tabla de origen.
+Palabras adicionales: COMMIT, ROLLBACK
+Solución: SELECT; FROM
+Explicación final: SELECT define la proyección y FROM el origen de los registros.
+Pasos de solución:
+1. Qué debe hacer: Identifica los datos de la consigna: Completa las oraciones con los conceptos correctos.
+   Por qué: La solución debe responder a la tarea concreta.
+2. Qué debe hacer: Aplica la solución: SELECT; FROM
+   Por qué: SELECT define la proyección y FROM el origen de los registros.
+3. Qué debe hacer: Comprueba el resultado y explica la relación con la lección.
+   Por qué: Revisar cada elemento permite detectar respuestas intercambiadas o incompletas.
+Ayudas: Revisa el concepto en la lección del mismo subtema. | Comprueba cada elemento antes de finalizar.
+
+Título: Completar en la biblioteca 2-5
+Publicación: SOLO COMO EJEMPLO
+BD-2-X05 | Completar
+Enunciado: Completa las oraciones con los conceptos correctos.
+Instrucciones: Marca en el editor como respuestas las palabras indicadas entre llaves dobles.
+Oraciones (las llaves dobles indican las palabras que debes marcar; no se pegan como llaves en el editor):
+{{WHERE}} filtra los registros.
+{{JOIN}} combina tablas relacionadas.
+Palabras adicionales: BEGIN, DELETE
+Solución: WHERE; JOIN
+Explicación final: WHERE aplica condiciones y JOIN combina filas según una relación.
+Pasos de solución:
+1. Qué debe hacer: Identifica los datos de la consigna: Completa las oraciones con los conceptos correctos.
+   Por qué: La solución debe responder a la tarea concreta.
+2. Qué debe hacer: Aplica la solución: WHERE; JOIN
+   Por qué: WHERE aplica condiciones y JOIN combina filas según una relación.
+3. Qué debe hacer: Comprueba el resultado y explica la relación con la lección.
+   Por qué: Revisar cada elemento permite detectar respuestas intercambiadas o incompletas.
+Ayudas: Revisa el concepto en la lección del mismo subtema. | Comprueba cada elemento antes de finalizar.
+
+Título: Completar en la biblioteca 2-6
+Publicación: SOLO COMO EJEMPLO
+BD-2-X06 | Completar
+Enunciado: Completa las oraciones con los conceptos correctos.
+Instrucciones: Marca en el editor como respuestas las palabras indicadas entre llaves dobles.
+Oraciones (las llaves dobles indican las palabras que debes marcar; no se pegan como llaves en el editor):
+{{COMMIT}} confirma una transacción.
+{{ROLLBACK}} revierte los cambios sin confirmar.
+Palabras adicionales: ORDER, GROUP
+Solución: COMMIT; ROLLBACK
+Explicación final: La confirmación y la reversión son salidas distintas de la transacción.
+Pasos de solución:
+1. Qué debe hacer: Identifica los datos de la consigna: Completa las oraciones con los conceptos correctos.
+   Por qué: La solución debe responder a la tarea concreta.
+2. Qué debe hacer: Aplica la solución: COMMIT; ROLLBACK
+   Por qué: La confirmación y la reversión son salidas distintas de la transacción.
+3. Qué debe hacer: Comprueba el resultado y explica la relación con la lección.
+   Por qué: Revisar cada elemento permite detectar respuestas intercambiadas o incompletas.
+Ayudas: Revisa el concepto en la lección del mismo subtema. | Comprueba cada elemento antes de finalizar.
+
+Título: Relacionar en la biblioteca 2-7
+Publicación: SOLO COMO EJEMPLO
+BD-2-X07 | Relacionar
+Enunciado: Relaciona cada concepto con su definición.
+Instrucciones: Une cada elemento con una sola correspondencia correcta.
+Pares correctos:
+SELECT | Elegir columnas
+WHERE | Aplicar una condición
+ORDER BY | Ordenar el resultado
+Solución: SELECT = Elegir columnas; WHERE = Aplicar una condición; ORDER BY = Ordenar el resultado
+Explicación final: Elegir, filtrar y ordenar son operaciones diferentes.
+Pasos de solución:
+1. Qué debe hacer: Identifica los datos de la consigna: Relaciona cada concepto con su definición.
+   Por qué: La solución debe responder a la tarea concreta.
+2. Qué debe hacer: Aplica la solución: SELECT = Elegir columnas; WHERE = Aplicar una condición; ORDER BY = Ordenar el resultado
+   Por qué: Elegir, filtrar y ordenar son operaciones diferentes.
+3. Qué debe hacer: Comprueba el resultado y explica la relación con la lección.
+   Por qué: Revisar cada elemento permite detectar respuestas intercambiadas o incompletas.
+Ayudas: Revisa el concepto en la lección del mismo subtema. | Comprueba cada elemento antes de finalizar.
+
+Título: Relacionar en la biblioteca 2-8
+Publicación: SOLO COMO EJEMPLO
+BD-2-X08 | Relacionar
+Enunciado: Relaciona cada concepto con su definición.
+Instrucciones: Une cada elemento con una sola correspondencia correcta.
+Pares correctos:
+BEGIN | Iniciar una transacción
+COMMIT | Confirmar sus cambios
+ROLLBACK | Deshacer sus cambios pendientes
+Solución: BEGIN = Iniciar una transacción; COMMIT = Confirmar sus cambios; ROLLBACK = Deshacer sus cambios pendientes
+Explicación final: Una operación completa termina confirmada o revertida.
+Pasos de solución:
+1. Qué debe hacer: Identifica los datos de la consigna: Relaciona cada concepto con su definición.
+   Por qué: La solución debe responder a la tarea concreta.
+2. Qué debe hacer: Aplica la solución: BEGIN = Iniciar una transacción; COMMIT = Confirmar sus cambios; ROLLBACK = Deshacer sus cambios pendientes
+   Por qué: Una operación completa termina confirmada o revertida.
+3. Qué debe hacer: Comprueba el resultado y explica la relación con la lección.
+   Por qué: Revisar cada elemento permite detectar respuestas intercambiadas o incompletas.
+Ayudas: Revisa el concepto en la lección del mismo subtema. | Comprueba cada elemento antes de finalizar.
+
+Título: Crucigrama en la biblioteca 2-9
+Publicación: SOLO COMO EJEMPLO
+BD-2-X09 | Crucigrama
+Enunciado: Resuelve el crucigrama de conceptos.
+Instrucciones: Escribe las palabras en mayúsculas, sin espacios ni acentos.
+Cuadrícula: 5 filas x 5 columnas. Posiciones del CMS desde 1.
+JOIN | Pista: Operación que combina tablas | Fila 1 | Columna 1 | Horizontal
+ORDEN | Pista: Secuencia aplicada al resultado | Fila 1 | Columna 2 | Vertical
+Solución: JOIN; ORDEN
+Explicación final: JOIN combina registros y ORDER BY permite darles un orden.
+Pasos de solución:
+1. Qué debe hacer: Identifica los datos de la consigna: Resuelve el crucigrama de conceptos.
+   Por qué: La solución debe responder a la tarea concreta.
+2. Qué debe hacer: Aplica la solución: JOIN; ORDEN
+   Por qué: JOIN combina registros y ORDER BY permite darles un orden.
+3. Qué debe hacer: Comprueba el resultado y explica la relación con la lección.
+   Por qué: Revisar cada elemento permite detectar respuestas intercambiadas o incompletas.
+Ayudas: Revisa el concepto en la lección del mismo subtema. | Comprueba cada elemento antes de finalizar.
+
+Título: Crucigrama en la biblioteca 2-10
+Publicación: SOLO COMO EJEMPLO
+BD-2-X10 | Crucigrama
+Enunciado: Resuelve el crucigrama de conceptos.
+Instrucciones: Escribe las palabras en mayúsculas, sin espacios ni acentos.
+Cuadrícula: 5 filas x 5 columnas. Posiciones del CMS desde 1.
+DATO | Pista: Unidad de información almacenada | Fila 2 | Columna 1 | Horizontal
+TABLA | Pista: Conjunto organizado de registros | Fila 1 | Columna 2 | Vertical
+Solución: DATO; TABLA
+Explicación final: Los datos se organizan en tablas relacionadas.
+Pasos de solución:
+1. Qué debe hacer: Identifica los datos de la consigna: Resuelve el crucigrama de conceptos.
+   Por qué: La solución debe responder a la tarea concreta.
+2. Qué debe hacer: Aplica la solución: DATO; TABLA
+   Por qué: Los datos se organizan en tablas relacionadas.
+3. Qué debe hacer: Comprueba el resultado y explica la relación con la lección.
+   Por qué: Revisar cada elemento permite detectar respuestas intercambiadas o incompletas.
+Ayudas: Revisa el concepto en la lección del mismo subtema. | Comprueba cada elemento antes de finalizar.

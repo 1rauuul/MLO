@@ -1,0 +1,18 @@
+﻿UI-L01 | Organizar una pantalla de catálogo
+Destino: grupo A, subtema 1.1
+
+CONTENIDO PARA COPIAR
+
+La tarea principal del catálogo de biblioteca es encontrar un libro y consultar si existen ejemplares disponibles. La pantalla debe mostrar primero su propósito, después las herramientas de búsqueda y finalmente los resultados.
+
+El título Catálogo de libros orienta al usuario. Los filtros deben estar próximos entre sí y separados de las tarjetas de resultado. Cada tarjeta debe conservar un orden común: título, autor, disponibilidad y acción para ver el detalle.
+
+Una acción principal debe distinguirse de las opciones secundarias. Si todas tienen el mismo peso, resulta difícil reconocer por dónde empezar. El espaciado, la alineación y el contraste permiten organizar la lectura sin añadir instrucciones extensas.
+
+Caso de trabajo: un alumno busca bases de datos. Escribe la búsqueda, revisa los resultados y abre un libro disponible. Si no hay coincidencias, el estado vacío explica la situación y ofrece limpiar filtros.
+
+Síntesis: prioriza la tarea, agrupa controles relacionados y mantén una estructura reconocible en los resultados.
+
+Imagen: recursos/UI-IMG01-catalogo.png
+Texto alternativo: Catálogo de biblioteca con búsqueda y tarjetas de libros.
+Pie de imagen: Catálogo de biblioteca con búsqueda y tarjetas de libros.

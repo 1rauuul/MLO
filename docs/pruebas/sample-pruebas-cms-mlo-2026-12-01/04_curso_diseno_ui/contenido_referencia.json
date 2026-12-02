@@ -1,0 +1,2054 @@
+﻿{
+  "key": "UI",
+  "folder": "04_curso_diseno_ui",
+  "title": "SAMPLE Diseño de interfaces de usuario para escritorio",
+  "description": "Diseña el catálogo y el formulario de una biblioteca con jerarquía visual, componentes y criterios de accesibilidad.",
+  "units": [
+    {
+      "number": 1,
+      "title": "Fundamentos visuales",
+      "color": "Violeta",
+      "topics": [
+        {
+          "number": "1.1",
+          "title": "Jerarquía y composición"
+        },
+        {
+          "number": "1.2",
+          "title": "Componentes y consistencia"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Interacción y accesibilidad",
+      "color": "Ámbar",
+      "topics": [
+        {
+          "number": "2.1",
+          "title": "Formularios y estados"
+        },
+        {
+          "number": "2.2",
+          "title": "Evaluación de interfaces"
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "UI-L01",
+      "topic": "1.1",
+      "title": "Organizar una pantalla de catálogo",
+      "text": "La tarea principal del catálogo de biblioteca es encontrar un libro y consultar si existen ejemplares disponibles. La pantalla debe mostrar primero su propósito, después las herramientas de búsqueda y finalmente los resultados.\n\nEl título Catálogo de libros orienta al usuario. Los filtros deben estar próximos entre sí y separados de las tarjetas de resultado. Cada tarjeta debe conservar un orden común: título, autor, disponibilidad y acción para ver el detalle.\n\nUna acción principal debe distinguirse de las opciones secundarias. Si todas tienen el mismo peso, resulta difícil reconocer por dónde empezar. El espaciado, la alineación y el contraste permiten organizar la lectura sin añadir instrucciones extensas.\n\nCaso de trabajo: un alumno busca bases de datos. Escribe la búsqueda, revisa los resultados y abre un libro disponible. Si no hay coincidencias, el estado vacío explica la situación y ofrece limpiar filtros.\n\nSíntesis: prioriza la tarea, agrupa controles relacionados y mantén una estructura reconocible en los resultados.",
+      "image": "UI-IMG01-catalogo.png",
+      "video": null
+    },
+    {
+      "id": "UI-L02",
+      "topic": "1.2",
+      "title": "Tipografía color y componentes consistentes",
+      "text": "La jerarquía tipográfica expresa la relación entre página, sección y detalle. El título de página debe ser reconocible; los títulos de tarjeta deben compartir tamaño y peso; el texto de apoyo no debe competir con la información principal.\n\nEl color puede comunicar disponibilidad o estado, pero debe acompañarse de palabras o símbolos comprensibles. Una etiqueta Disponible evita depender únicamente de un punto verde. Los mensajes de error deben explicar qué ocurrió y cómo continuar.\n\nUn componente reúne reglas reutilizables: un campo mantiene etiqueta, control y mensaje; una tarjeta conserva estructura y espaciado; un botón muestra sus estados normal, de carga o deshabilitado.\n\nComprobación: compara dos tarjetas del catálogo. Ambas deben colocar el título, la disponibilidad y la acción en posiciones coherentes. Los controles equivalentes deben responder de la misma manera.\n\nSíntesis: reutilizar patrones ayuda a predecir cómo funciona cada pantalla.",
+      "image": null,
+      "video": "https://www.youtube.com/watch?v=_F4MTXXydWA"
+    },
+    {
+      "id": "UI-L03",
+      "topic": "2.1",
+      "title": "Diseñar el formulario de préstamo",
+      "text": "El formulario debe solicitar los datos que permiten registrar un préstamo: usuario y ejemplar disponible. Cada campo necesita una etiqueta clara. El marcador de posición puede ayudar con un ejemplo, pero no sustituye la etiqueta.\n\nLa validación debe conservar los datos válidos y señalar el campo que requiere corrección. Selecciona un ejemplar disponible comunica una acción concreta; Error no explica qué debe cambiar el usuario.\n\nAl enviar, el estado de carga indica que la operación sigue pendiente. La interfaz debe evitar envíos duplicados y mostrar una confirmación cuando termine. Si ocurre un error de conexión, el usuario necesita saber que la operación no se completó o que debe comprobar su estado.\n\nRecorrido: seleccionar usuario, seleccionar ejemplar, revisar la información y confirmar. El resultado esperado es una confirmación con los datos del préstamo.\n\nSíntesis: etiquetas visibles, validación concreta y confirmación forman parte de la tarea.",
+      "image": "UI-IMG02-formulario.png",
+      "video": "https://www.youtube.com/watch?v=9KkbQIkJOu0"
+    },
+    {
+      "id": "UI-L04",
+      "topic": "2.2",
+      "title": "Revisar interacción y accesibilidad",
+      "text": "Una pantalla debe permitir localizar controles, entender sus nombres y completar la tarea con los medios disponibles. Al revisar con teclado, comprueba que el foco sea visible y siga un recorrido comprensible.\n\nEn el formulario de préstamo, Tab debe recorrer usuario, ejemplar y acción de confirmación. Los controles deben poder activarse con teclado cuando corresponda. Si falta un dato obligatorio, el mensaje debe identificar el campo y la corrección necesaria.\n\nPrueba también el estado vacío del catálogo: busca un título inexistente y comprueba que la interfaz explique que no hay resultados. Después limpia los filtros y verifica que vuelva la lista.\n\nEn PC, revisa que el aumento de zoom no oculte acciones ni mensajes. En el teléfono, comprueba que el contenido pueda desplazarse y que el teclado no impida completar los campos.\n\nSíntesis: evalúa tareas observables y registra el paso exacto donde aparece una dificultad.",
+      "image": null,
+      "video": null
+    }
+  ],
+  "exercises": [
+    {
+      "type": "order",
+      "prompt": "Ordena una jerarquía de lectura de lo general a lo particular.",
+      "instructions": "Coloca los elementos en el orden indicado por la consigna.",
+      "correct_order": [
+        "Título del catálogo",
+        "Instrucción principal",
+        "Filtros de búsqueda",
+        "Lista de libros",
+        "Detalle de un libro"
+      ],
+      "config": {},
+      "explanation": "La tarea comienza por el contexto y termina en información específica.",
+      "id": "UI-1-E01",
+      "topic": "1.1",
+      "example": {
+        "title": "Ordenar en la biblioteca 1-1",
+        "steps": [
+          {
+            "text": "Identifica los datos de la consigna: Ordena una jerarquía de lectura de lo general a lo particular.",
+            "why": "La solución debe responder a la tarea concreta."
+          },
+          {
+            "text": "Aplica la solución: Título del catálogo → Instrucción principal → Filtros de búsqueda → Lista de libros → Detalle de un libro",
+            "why": "La tarea comienza por el contexto y termina en información específica."
+          },
+          {
+            "text": "Comprueba el resultado y explica la relación con la lección.",
+            "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+          }
+        ],
+        "hints": [
+          "Revisa el concepto en la lección del mismo subtema.",
+          "Comprueba cada elemento antes de finalizar."
+        ]
+      }
+    },
+    {
+      "type": "order",
+      "prompt": "Ordena la construcción de una pantalla desde los requisitos hasta su revisión.",
+      "instructions": "Coloca los elementos en el orden indicado por la consigna.",
+      "correct_order": [
+        "Identificar la tarea del usuario",
+        "Esbozar la distribución",
+        "Aplicar tipografía y espaciado",
+        "Revisar la pantalla con una tarea"
+      ],
+      "config": {},
+      "explanation": "El diseño parte de una tarea y se comprueba al terminar.",
+      "id": "UI-1-E02",
+      "topic": "1.1",
+      "example": {
+        "title": "Ordenar en la biblioteca 1-2",
+        "steps": [
+          {
+            "text": "Identifica los datos de la consigna: Ordena la construcción de una pantalla desde los requisitos hasta su revisión.",
+            "why": "La solución debe responder a la tarea concreta."
+          },
+          {
+            "text": "Aplica la solución: Identificar la tarea del usuario → Esbozar la distribución → Aplicar tipografía y espaciado → Revisar la pantalla con una tarea",
+            "why": "El diseño parte de una tarea y se comprueba al terminar."
+          },
+          {
+            "text": "Comprueba el resultado y explica la relación con la lección.",
+            "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+          }
+        ],
+        "hints": [
+          "Revisa el concepto en la lección del mismo subtema.",
+          "Comprueba cada elemento antes de finalizar."
+        ]
+      }
+    },
+    {
+      "type": "order",
+      "prompt": "Ordena la escala de encabezados de mayor a menor jerarquía.",
+      "instructions": "Coloca los elementos en el orden indicado por la consigna.",
+      "correct_order": [
+        "Título de página",
+        "Título de sección",
+        "Título de tarjeta",
+        "Texto de apoyo"
+      ],
+      "config": {},
+      "explanation": "La jerarquía visual debe reflejar la relación entre los contenidos.",
+      "id": "UI-1-E03",
+      "topic": "1.1",
+      "example": {
+        "title": "Ordenar en la biblioteca 1-3",
+        "steps": [
+          {
+            "text": "Identifica los datos de la consigna: Ordena la escala de encabezados de mayor a menor jerarquía.",
+            "why": "La solución debe responder a la tarea concreta."
+          },
+          {
+            "text": "Aplica la solución: Título de página → Título de sección → Título de tarjeta → Texto de apoyo",
+            "why": "La jerarquía visual debe reflejar la relación entre los contenidos."
+          },
+          {
+            "text": "Comprueba el resultado y explica la relación con la lección.",
+            "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+          }
+        ],
+        "hints": [
+          "Revisa el concepto en la lección del mismo subtema.",
+          "Comprueba cada elemento antes de finalizar."
+        ]
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "Completa las oraciones con los conceptos correctos.",
+      "instructions": "Marca en el editor como respuestas las palabras indicadas entre llaves dobles.",
+      "correct_order": [],
+      "config": {
+        "sentences": [
+          "La {{jerarquia}} muestra qué información tiene prioridad.",
+          "El {{contraste}} ayuda a distinguir elementos."
+        ],
+        "bank": [
+          "redundancia",
+          "azar"
+        ]
+      },
+      "explanation": "Jerarquía y contraste ayudan a recorrer la pantalla.",
+      "id": "UI-1-E04",
+      "topic": "1.1"
+    },
+    {
+      "type": "fill",
+      "prompt": "Completa las oraciones con los conceptos correctos.",
+      "instructions": "Marca en el editor como respuestas las palabras indicadas entre llaves dobles.",
+      "correct_order": [],
+      "config": {
+        "sentences": [
+          "La {{alineacion}} conecta visualmente elementos relacionados.",
+          "El {{espaciado}} separa o agrupa contenido."
+        ],
+        "bank": [
+          "duplicacion",
+          "ruido"
+        ]
+      },
+      "explanation": "Alineación y distancia comunican relaciones sin añadir explicaciones.",
+      "id": "UI-1-E05",
+      "topic": "1.1"
+    },
+    {
+      "type": "fill",
+      "prompt": "Completa las oraciones con los conceptos correctos.",
+      "instructions": "Marca en el editor como respuestas las palabras indicadas entre llaves dobles.",
+      "correct_order": [],
+      "config": {
+        "sentences": [
+          "Un {{componente}} se puede reutilizar con reglas comunes.",
+          "Un {{estado}} muestra una situación del componente."
+        ],
+        "bank": [
+          "archivo",
+          "servidor"
+        ]
+      },
+      "explanation": "Un botón es un componente y puede tener estados normal, deshabilitado o de carga.",
+      "id": "UI-1-E06",
+      "topic": "1.1"
+    },
+    {
+      "type": "match",
+      "prompt": "Relaciona cada concepto con su definición.",
+      "instructions": "Une cada elemento con una sola correspondencia correcta.",
+      "correct_order": [],
+      "config": {
+        "pairs": [
+          {
+            "left": "Título de página",
+            "right": "Identifica el propósito de la pantalla"
+          },
+          {
+            "left": "Texto de ayuda",
+            "right": "Aclara una acción o campo"
+          },
+          {
+            "left": "Botón principal",
+            "right": "Permite realizar la tarea prioritaria"
+          }
+        ]
+      },
+      "explanation": "El tamaño visual y la función deben apoyar la misma tarea.",
+      "id": "UI-1-E07",
+      "topic": "1.1"
+    },
+    {
+      "type": "match",
+      "prompt": "Relaciona cada concepto con su definición.",
+      "instructions": "Une cada elemento con una sola correspondencia correcta.",
+      "correct_order": [],
+      "config": {
+        "pairs": [
+          {
+            "left": "Consistencia",
+            "right": "Mismas reglas para elementos equivalentes"
+          },
+          {
+            "left": "Proximidad",
+            "right": "Agrupar elementos relacionados"
+          },
+          {
+            "left": "Contraste",
+            "right": "Distinguir información importante"
+          }
+        ]
+      },
+      "explanation": "Las reglas visuales permiten reconocer relaciones y acciones.",
+      "id": "UI-1-E08",
+      "topic": "1.1"
+    },
+    {
+      "type": "crossword",
+      "prompt": "Resuelve el crucigrama de conceptos.",
+      "instructions": "Escribe las palabras en mayúsculas, sin espacios ni acentos.",
+      "correct_order": [],
+      "config": {
+        "crossword": {
+          "rows": 5,
+          "cols": 5,
+          "entries": [
+            {
+              "word": "COLOR",
+              "clue": "Recurso visual que distingue estados",
+              "row": 1,
+              "col": 0,
+              "direction": "across"
+            },
+            {
+              "word": "ICONO",
+              "clue": "Símbolo que representa una acción",
+              "row": 0,
+              "col": 0,
+              "direction": "down"
+            }
+          ]
+        }
+      },
+      "explanation": "Un icono y un color deben tener significado comprensible.",
+      "id": "UI-1-E09",
+      "topic": "1.1"
+    },
+    {
+      "type": "crossword",
+      "prompt": "Resuelve el crucigrama de conceptos.",
+      "instructions": "Escribe las palabras en mayúsculas, sin espacios ni acentos.",
+      "correct_order": [],
+      "config": {
+        "crossword": {
+          "rows": 6,
+          "cols": 5,
+          "entries": [
+            {
+              "word": "TEXTO",
+              "clue": "Contenido escrito que comunica instrucciones",
+              "row": 0,
+              "col": 0,
+              "direction": "across"
+            },
+            {
+              "word": "TITULO",
+              "clue": "Encabezado que identifica una sección",
+              "row": 0,
+              "col": 0,
+              "direction": "down"
+            }
+          ]
+        }
+      },
+      "explanation": "El título introduce y el texto desarrolla la información.",
+      "id": "UI-1-E10",
+      "topic": "1.1"
+    },
+    {
+      "type": "order",
+      "prompt": "Ordena el registro de un préstamo desde la entrada hasta la confirmación.",
+      "instructions": "Coloca los elementos en el orden indicado por la consigna.",
+      "correct_order": [
+        "Seleccionar usuario",
+        "Seleccionar ejemplar disponible",
+        "Revisar los datos",
+        "Confirmar préstamo",
+        "Mostrar resultado"
+      ],
+      "config": {},
+      "explanation": "La confirmación debe ocurrir después de revisar datos válidos.",
+      "id": "UI-2-E01",
+      "topic": "2.1",
+      "example": {
+        "title": "Ordenar en la biblioteca 2-1",
+        "steps": [
+          {
+            "text": "Identifica los datos de la consigna: Ordena el registro de un préstamo desde la entrada hasta la confirmación.",
+            "why": "La solución debe responder a la tarea concreta."
+          },
+          {
+            "text": "Aplica la solución: Seleccionar usuario → Seleccionar ejemplar disponible → Revisar los datos → Confirmar préstamo → Mostrar resultado",
+            "why": "La confirmación debe ocurrir después de revisar datos válidos."
+          },
+          {
+            "text": "Comprueba el resultado y explica la relación con la lección.",
+            "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+          }
+        ],
+        "hints": [
+          "Revisa el concepto en la lección del mismo subtema.",
+          "Comprueba cada elemento antes de finalizar."
+        ]
+      }
+    },
+    {
+      "type": "order",
+      "prompt": "Ordena la corrección de un error de formulario.",
+      "instructions": "Coloca los elementos en el orden indicado por la consigna.",
+      "correct_order": [
+        "Identificar el campo con error",
+        "Leer cómo corregirlo",
+        "Cambiar el dato",
+        "Volver a enviar"
+      ],
+      "config": {},
+      "explanation": "Un mensaje útil indica dónde y cómo corregir el problema.",
+      "id": "UI-2-E02",
+      "topic": "2.1",
+      "example": {
+        "title": "Ordenar en la biblioteca 2-2",
+        "steps": [
+          {
+            "text": "Identifica los datos de la consigna: Ordena la corrección de un error de formulario.",
+            "why": "La solución debe responder a la tarea concreta."
+          },
+          {
+            "text": "Aplica la solución: Identificar el campo con error → Leer cómo corregirlo → Cambiar el dato → Volver a enviar",
+            "why": "Un mensaje útil indica dónde y cómo corregir el problema."
+          },
+          {
+            "text": "Comprueba el resultado y explica la relación con la lección.",
+            "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+          }
+        ],
+        "hints": [
+          "Revisa el concepto en la lección del mismo subtema.",
+          "Comprueba cada elemento antes de finalizar."
+        ]
+      }
+    },
+    {
+      "type": "order",
+      "prompt": "Ordena una revisión de uso con teclado.",
+      "instructions": "Coloca los elementos en el orden indicado por la consigna.",
+      "correct_order": [
+        "Entrar al formulario",
+        "Recorrer controles con Tab",
+        "Activar la acción con teclado",
+        "Comprobar el resultado"
+      ],
+      "config": {},
+      "explanation": "La revisión comprueba navegación, activación y respuesta.",
+      "id": "UI-2-E03",
+      "topic": "2.1",
+      "example": {
+        "title": "Ordenar en la biblioteca 2-3",
+        "steps": [
+          {
+            "text": "Identifica los datos de la consigna: Ordena una revisión de uso con teclado.",
+            "why": "La solución debe responder a la tarea concreta."
+          },
+          {
+            "text": "Aplica la solución: Entrar al formulario → Recorrer controles con Tab → Activar la acción con teclado → Comprobar el resultado",
+            "why": "La revisión comprueba navegación, activación y respuesta."
+          },
+          {
+            "text": "Comprueba el resultado y explica la relación con la lección.",
+            "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+          }
+        ],
+        "hints": [
+          "Revisa el concepto en la lección del mismo subtema.",
+          "Comprueba cada elemento antes de finalizar."
+        ]
+      }
+    },
+    {
+      "type": "fill",
+      "prompt": "Completa las oraciones con los conceptos correctos.",
+      "instructions": "Marca en el editor como respuestas las palabras indicadas entre llaves dobles.",
+      "correct_order": [],
+      "config": {
+        "sentences": [
+          "El {{foco}} indica el control que recibe el teclado.",
+          "La tecla {{Tab}} recorre los controles."
+        ],
+        "bank": [
+          "raton",
+          "brillo"
+        ]
+      },
+      "explanation": "El foco visible permite saber dónde se ejecutará una acción.",
+      "id": "UI-2-E04",
+      "topic": "2.1"
+    },
+    {
+      "type": "fill",
+      "prompt": "Completa las oraciones con los conceptos correctos.",
+      "instructions": "Marca en el editor como respuestas las palabras indicadas entre llaves dobles.",
+      "correct_order": [],
+      "config": {
+        "sentences": [
+          "Una {{etiqueta}} identifica el dato solicitado.",
+          "Un mensaje de {{error}} explica un problema."
+        ],
+        "bank": [
+          "imagen",
+          "adorno"
+        ]
+      },
+      "explanation": "Las etiquetas permanecen visibles y los errores ayudan a corregir.",
+      "id": "UI-2-E05",
+      "topic": "2.1"
+    },
+    {
+      "type": "fill",
+      "prompt": "Completa las oraciones con los conceptos correctos.",
+      "instructions": "Marca en el editor como respuestas las palabras indicadas entre llaves dobles.",
+      "correct_order": [],
+      "config": {
+        "sentences": [
+          "El estado de {{carga}} indica una operación pendiente.",
+          "El estado de {{exito}} confirma que la tarea terminó."
+        ],
+        "bank": [
+          "decoracion",
+          "silencio"
+        ]
+      },
+      "explanation": "La interfaz debe informar tanto la espera como el resultado.",
+      "id": "UI-2-E06",
+      "topic": "2.1"
+    },
+    {
+      "type": "match",
+      "prompt": "Relaciona cada concepto con su definición.",
+      "instructions": "Une cada elemento con una sola correspondencia correcta.",
+      "correct_order": [],
+      "config": {
+        "pairs": [
+          {
+            "left": "Campo vacío obligatorio",
+            "right": "Solicitar el dato que falta"
+          },
+          {
+            "left": "Ejemplar no disponible",
+            "right": "Pedir seleccionar otro ejemplar"
+          },
+          {
+            "left": "Envío correcto",
+            "right": "Mostrar confirmación de préstamo"
+          }
+        ]
+      },
+      "explanation": "El mensaje debe corresponder al problema o resultado concreto.",
+      "id": "UI-2-E07",
+      "topic": "2.1"
+    },
+    {
+      "type": "match",
+      "prompt": "Relaciona cada concepto con su definición.",
+      "instructions": "Une cada elemento con una sola correspondencia correcta.",
+      "correct_order": [],
+      "config": {
+        "pairs": [
+          {
+            "left": "Foco visible",
+            "right": "Saber qué control está activo"
+          },
+          {
+            "left": "Etiqueta persistente",
+            "right": "Reconocer qué dato se solicita"
+          },
+          {
+            "left": "Mensaje junto al campo",
+            "right": "Ubicar y corregir el error"
+          }
+        ]
+      },
+      "explanation": "Cada recurso reduce una dificultad distinta durante la captura.",
+      "id": "UI-2-E08",
+      "topic": "2.1"
+    },
+    {
+      "type": "crossword",
+      "prompt": "Resuelve el crucigrama de conceptos.",
+      "instructions": "Escribe las palabras en mayúsculas, sin espacios ni acentos.",
+      "correct_order": [],
+      "config": {
+        "crossword": {
+          "rows": 5,
+          "cols": 5,
+          "entries": [
+            {
+              "word": "FOCO",
+              "clue": "Indicador del control activo",
+              "row": 3,
+              "col": 0,
+              "direction": "across"
+            },
+            {
+              "word": "ERROR",
+              "clue": "Estado de un dato inválido",
+              "row": 0,
+              "col": 1,
+              "direction": "down"
+            }
+          ]
+        }
+      },
+      "explanation": "El foco debe seguir visible cuando se corrige un error.",
+      "id": "UI-2-E09",
+      "topic": "2.1"
+    },
+    {
+      "type": "crossword",
+      "prompt": "Resuelve el crucigrama de conceptos.",
+      "instructions": "Escribe las palabras en mayúsculas, sin espacios ni acentos.",
+      "correct_order": [],
+      "config": {
+        "crossword": {
+          "rows": 5,
+          "cols": 5,
+          "entries": [
+            {
+              "word": "CAMPO",
+              "clue": "Control donde se introduce un dato",
+              "row": 0,
+              "col": 0,
+              "direction": "across"
+            },
+            {
+              "word": "CARGA",
+              "clue": "Estado mientras se procesa una operación",
+              "row": 0,
+              "col": 0,
+              "direction": "down"
+            }
+          ]
+        }
+      },
+      "explanation": "Campo y carga describen partes diferentes del formulario.",
+      "id": "UI-2-E10",
+      "topic": "2.1"
+    }
+  ],
+  "examples": [
+    {
+      "type": "order",
+      "prompt": "Ordena una jerarquía de lectura de lo general a lo particular.",
+      "instructions": "Coloca los elementos en el orden indicado por la consigna.",
+      "correct_order": [
+        "Título del catálogo",
+        "Instrucción principal",
+        "Filtros de búsqueda",
+        "Lista de libros",
+        "Detalle de un libro"
+      ],
+      "config": {},
+      "explanation": "La tarea comienza por el contexto y termina en información específica.",
+      "id": "UI-1-X01",
+      "topic": "1.1",
+      "title": "Ordenar en la biblioteca 1-1",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Ordena una jerarquía de lectura de lo general a lo particular.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: Título del catálogo → Instrucción principal → Filtros de búsqueda → Lista de libros → Detalle de un libro",
+          "why": "La tarea comienza por el contexto y termina en información específica."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "order",
+      "prompt": "Ordena la construcción de una pantalla desde los requisitos hasta su revisión.",
+      "instructions": "Coloca los elementos en el orden indicado por la consigna.",
+      "correct_order": [
+        "Identificar la tarea del usuario",
+        "Esbozar la distribución",
+        "Aplicar tipografía y espaciado",
+        "Revisar la pantalla con una tarea"
+      ],
+      "config": {},
+      "explanation": "El diseño parte de una tarea y se comprueba al terminar.",
+      "id": "UI-1-X02",
+      "topic": "1.1",
+      "title": "Ordenar en la biblioteca 1-2",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Ordena la construcción de una pantalla desde los requisitos hasta su revisión.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: Identificar la tarea del usuario → Esbozar la distribución → Aplicar tipografía y espaciado → Revisar la pantalla con una tarea",
+          "why": "El diseño parte de una tarea y se comprueba al terminar."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "order",
+      "prompt": "Ordena la escala de encabezados de mayor a menor jerarquía.",
+      "instructions": "Coloca los elementos en el orden indicado por la consigna.",
+      "correct_order": [
+        "Título de página",
+        "Título de sección",
+        "Título de tarjeta",
+        "Texto de apoyo"
+      ],
+      "config": {},
+      "explanation": "La jerarquía visual debe reflejar la relación entre los contenidos.",
+      "id": "UI-1-X03",
+      "topic": "1.1",
+      "title": "Ordenar en la biblioteca 1-3",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Ordena la escala de encabezados de mayor a menor jerarquía.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: Título de página → Título de sección → Título de tarjeta → Texto de apoyo",
+          "why": "La jerarquía visual debe reflejar la relación entre los contenidos."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "fill",
+      "prompt": "Completa las oraciones con los conceptos correctos.",
+      "instructions": "Marca en el editor como respuestas las palabras indicadas entre llaves dobles.",
+      "correct_order": [],
+      "config": {
+        "sentences": [
+          "La {{jerarquia}} muestra qué información tiene prioridad.",
+          "El {{contraste}} ayuda a distinguir elementos."
+        ],
+        "bank": [
+          "redundancia",
+          "azar"
+        ]
+      },
+      "explanation": "Jerarquía y contraste ayudan a recorrer la pantalla.",
+      "id": "UI-1-X04",
+      "topic": "1.1",
+      "title": "Completar en la biblioteca 1-4",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Completa las oraciones con los conceptos correctos.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: jerarquia; contraste",
+          "why": "Jerarquía y contraste ayudan a recorrer la pantalla."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "fill",
+      "prompt": "Completa las oraciones con los conceptos correctos.",
+      "instructions": "Marca en el editor como respuestas las palabras indicadas entre llaves dobles.",
+      "correct_order": [],
+      "config": {
+        "sentences": [
+          "La {{alineacion}} conecta visualmente elementos relacionados.",
+          "El {{espaciado}} separa o agrupa contenido."
+        ],
+        "bank": [
+          "duplicacion",
+          "ruido"
+        ]
+      },
+      "explanation": "Alineación y distancia comunican relaciones sin añadir explicaciones.",
+      "id": "UI-1-X05",
+      "topic": "1.1",
+      "title": "Completar en la biblioteca 1-5",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Completa las oraciones con los conceptos correctos.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: alineacion; espaciado",
+          "why": "Alineación y distancia comunican relaciones sin añadir explicaciones."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "fill",
+      "prompt": "Completa las oraciones con los conceptos correctos.",
+      "instructions": "Marca en el editor como respuestas las palabras indicadas entre llaves dobles.",
+      "correct_order": [],
+      "config": {
+        "sentences": [
+          "Un {{componente}} se puede reutilizar con reglas comunes.",
+          "Un {{estado}} muestra una situación del componente."
+        ],
+        "bank": [
+          "archivo",
+          "servidor"
+        ]
+      },
+      "explanation": "Un botón es un componente y puede tener estados normal, deshabilitado o de carga.",
+      "id": "UI-1-X06",
+      "topic": "1.1",
+      "title": "Completar en la biblioteca 1-6",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Completa las oraciones con los conceptos correctos.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: componente; estado",
+          "why": "Un botón es un componente y puede tener estados normal, deshabilitado o de carga."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "match",
+      "prompt": "Relaciona cada concepto con su definición.",
+      "instructions": "Une cada elemento con una sola correspondencia correcta.",
+      "correct_order": [],
+      "config": {
+        "pairs": [
+          {
+            "left": "Título de página",
+            "right": "Identifica el propósito de la pantalla"
+          },
+          {
+            "left": "Texto de ayuda",
+            "right": "Aclara una acción o campo"
+          },
+          {
+            "left": "Botón principal",
+            "right": "Permite realizar la tarea prioritaria"
+          }
+        ]
+      },
+      "explanation": "El tamaño visual y la función deben apoyar la misma tarea.",
+      "id": "UI-1-X07",
+      "topic": "1.1",
+      "title": "Relacionar en la biblioteca 1-7",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Relaciona cada concepto con su definición.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: Título de página = Identifica el propósito de la pantalla; Texto de ayuda = Aclara una acción o campo; Botón principal = Permite realizar la tarea prioritaria",
+          "why": "El tamaño visual y la función deben apoyar la misma tarea."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "match",
+      "prompt": "Relaciona cada concepto con su definición.",
+      "instructions": "Une cada elemento con una sola correspondencia correcta.",
+      "correct_order": [],
+      "config": {
+        "pairs": [
+          {
+            "left": "Consistencia",
+            "right": "Mismas reglas para elementos equivalentes"
+          },
+          {
+            "left": "Proximidad",
+            "right": "Agrupar elementos relacionados"
+          },
+          {
+            "left": "Contraste",
+            "right": "Distinguir información importante"
+          }
+        ]
+      },
+      "explanation": "Las reglas visuales permiten reconocer relaciones y acciones.",
+      "id": "UI-1-X08",
+      "topic": "1.1",
+      "title": "Relacionar en la biblioteca 1-8",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Relaciona cada concepto con su definición.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: Consistencia = Mismas reglas para elementos equivalentes; Proximidad = Agrupar elementos relacionados; Contraste = Distinguir información importante",
+          "why": "Las reglas visuales permiten reconocer relaciones y acciones."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "crossword",
+      "prompt": "Resuelve el crucigrama de conceptos.",
+      "instructions": "Escribe las palabras en mayúsculas, sin espacios ni acentos.",
+      "correct_order": [],
+      "config": {
+        "crossword": {
+          "rows": 5,
+          "cols": 5,
+          "entries": [
+            {
+              "word": "COLOR",
+              "clue": "Recurso visual que distingue estados",
+              "row": 1,
+              "col": 0,
+              "direction": "across"
+            },
+            {
+              "word": "ICONO",
+              "clue": "Símbolo que representa una acción",
+              "row": 0,
+              "col": 0,
+              "direction": "down"
+            }
+          ]
+        }
+      },
+      "explanation": "Un icono y un color deben tener significado comprensible.",
+      "id": "UI-1-X09",
+      "topic": "1.1",
+      "title": "Crucigrama en la biblioteca 1-9",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Resuelve el crucigrama de conceptos.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: COLOR; ICONO",
+          "why": "Un icono y un color deben tener significado comprensible."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "crossword",
+      "prompt": "Resuelve el crucigrama de conceptos.",
+      "instructions": "Escribe las palabras en mayúsculas, sin espacios ni acentos.",
+      "correct_order": [],
+      "config": {
+        "crossword": {
+          "rows": 6,
+          "cols": 5,
+          "entries": [
+            {
+              "word": "TEXTO",
+              "clue": "Contenido escrito que comunica instrucciones",
+              "row": 0,
+              "col": 0,
+              "direction": "across"
+            },
+            {
+              "word": "TITULO",
+              "clue": "Encabezado que identifica una sección",
+              "row": 0,
+              "col": 0,
+              "direction": "down"
+            }
+          ]
+        }
+      },
+      "explanation": "El título introduce y el texto desarrolla la información.",
+      "id": "UI-1-X10",
+      "topic": "1.1",
+      "title": "Crucigrama en la biblioteca 1-10",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Resuelve el crucigrama de conceptos.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: TEXTO; TITULO",
+          "why": "El título introduce y el texto desarrolla la información."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "order",
+      "prompt": "Ordena el registro de un préstamo desde la entrada hasta la confirmación.",
+      "instructions": "Coloca los elementos en el orden indicado por la consigna.",
+      "correct_order": [
+        "Seleccionar usuario",
+        "Seleccionar ejemplar disponible",
+        "Revisar los datos",
+        "Confirmar préstamo",
+        "Mostrar resultado"
+      ],
+      "config": {},
+      "explanation": "La confirmación debe ocurrir después de revisar datos válidos.",
+      "id": "UI-2-X01",
+      "topic": "2.1",
+      "title": "Ordenar en la biblioteca 2-1",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Ordena el registro de un préstamo desde la entrada hasta la confirmación.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: Seleccionar usuario → Seleccionar ejemplar disponible → Revisar los datos → Confirmar préstamo → Mostrar resultado",
+          "why": "La confirmación debe ocurrir después de revisar datos válidos."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "order",
+      "prompt": "Ordena la corrección de un error de formulario.",
+      "instructions": "Coloca los elementos en el orden indicado por la consigna.",
+      "correct_order": [
+        "Identificar el campo con error",
+        "Leer cómo corregirlo",
+        "Cambiar el dato",
+        "Volver a enviar"
+      ],
+      "config": {},
+      "explanation": "Un mensaje útil indica dónde y cómo corregir el problema.",
+      "id": "UI-2-X02",
+      "topic": "2.1",
+      "title": "Ordenar en la biblioteca 2-2",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Ordena la corrección de un error de formulario.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: Identificar el campo con error → Leer cómo corregirlo → Cambiar el dato → Volver a enviar",
+          "why": "Un mensaje útil indica dónde y cómo corregir el problema."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "order",
+      "prompt": "Ordena una revisión de uso con teclado.",
+      "instructions": "Coloca los elementos en el orden indicado por la consigna.",
+      "correct_order": [
+        "Entrar al formulario",
+        "Recorrer controles con Tab",
+        "Activar la acción con teclado",
+        "Comprobar el resultado"
+      ],
+      "config": {},
+      "explanation": "La revisión comprueba navegación, activación y respuesta.",
+      "id": "UI-2-X03",
+      "topic": "2.1",
+      "title": "Ordenar en la biblioteca 2-3",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Ordena una revisión de uso con teclado.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: Entrar al formulario → Recorrer controles con Tab → Activar la acción con teclado → Comprobar el resultado",
+          "why": "La revisión comprueba navegación, activación y respuesta."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "fill",
+      "prompt": "Completa las oraciones con los conceptos correctos.",
+      "instructions": "Marca en el editor como respuestas las palabras indicadas entre llaves dobles.",
+      "correct_order": [],
+      "config": {
+        "sentences": [
+          "El {{foco}} indica el control que recibe el teclado.",
+          "La tecla {{Tab}} recorre los controles."
+        ],
+        "bank": [
+          "raton",
+          "brillo"
+        ]
+      },
+      "explanation": "El foco visible permite saber dónde se ejecutará una acción.",
+      "id": "UI-2-X04",
+      "topic": "2.1",
+      "title": "Completar en la biblioteca 2-4",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Completa las oraciones con los conceptos correctos.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: foco; Tab",
+          "why": "El foco visible permite saber dónde se ejecutará una acción."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "fill",
+      "prompt": "Completa las oraciones con los conceptos correctos.",
+      "instructions": "Marca en el editor como respuestas las palabras indicadas entre llaves dobles.",
+      "correct_order": [],
+      "config": {
+        "sentences": [
+          "Una {{etiqueta}} identifica el dato solicitado.",
+          "Un mensaje de {{error}} explica un problema."
+        ],
+        "bank": [
+          "imagen",
+          "adorno"
+        ]
+      },
+      "explanation": "Las etiquetas permanecen visibles y los errores ayudan a corregir.",
+      "id": "UI-2-X05",
+      "topic": "2.1",
+      "title": "Completar en la biblioteca 2-5",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Completa las oraciones con los conceptos correctos.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: etiqueta; error",
+          "why": "Las etiquetas permanecen visibles y los errores ayudan a corregir."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "fill",
+      "prompt": "Completa las oraciones con los conceptos correctos.",
+      "instructions": "Marca en el editor como respuestas las palabras indicadas entre llaves dobles.",
+      "correct_order": [],
+      "config": {
+        "sentences": [
+          "El estado de {{carga}} indica una operación pendiente.",
+          "El estado de {{exito}} confirma que la tarea terminó."
+        ],
+        "bank": [
+          "decoracion",
+          "silencio"
+        ]
+      },
+      "explanation": "La interfaz debe informar tanto la espera como el resultado.",
+      "id": "UI-2-X06",
+      "topic": "2.1",
+      "title": "Completar en la biblioteca 2-6",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Completa las oraciones con los conceptos correctos.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: carga; exito",
+          "why": "La interfaz debe informar tanto la espera como el resultado."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "match",
+      "prompt": "Relaciona cada concepto con su definición.",
+      "instructions": "Une cada elemento con una sola correspondencia correcta.",
+      "correct_order": [],
+      "config": {
+        "pairs": [
+          {
+            "left": "Campo vacío obligatorio",
+            "right": "Solicitar el dato que falta"
+          },
+          {
+            "left": "Ejemplar no disponible",
+            "right": "Pedir seleccionar otro ejemplar"
+          },
+          {
+            "left": "Envío correcto",
+            "right": "Mostrar confirmación de préstamo"
+          }
+        ]
+      },
+      "explanation": "El mensaje debe corresponder al problema o resultado concreto.",
+      "id": "UI-2-X07",
+      "topic": "2.1",
+      "title": "Relacionar en la biblioteca 2-7",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Relaciona cada concepto con su definición.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: Campo vacío obligatorio = Solicitar el dato que falta; Ejemplar no disponible = Pedir seleccionar otro ejemplar; Envío correcto = Mostrar confirmación de préstamo",
+          "why": "El mensaje debe corresponder al problema o resultado concreto."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "match",
+      "prompt": "Relaciona cada concepto con su definición.",
+      "instructions": "Une cada elemento con una sola correspondencia correcta.",
+      "correct_order": [],
+      "config": {
+        "pairs": [
+          {
+            "left": "Foco visible",
+            "right": "Saber qué control está activo"
+          },
+          {
+            "left": "Etiqueta persistente",
+            "right": "Reconocer qué dato se solicita"
+          },
+          {
+            "left": "Mensaje junto al campo",
+            "right": "Ubicar y corregir el error"
+          }
+        ]
+      },
+      "explanation": "Cada recurso reduce una dificultad distinta durante la captura.",
+      "id": "UI-2-X08",
+      "topic": "2.1",
+      "title": "Relacionar en la biblioteca 2-8",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Relaciona cada concepto con su definición.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: Foco visible = Saber qué control está activo; Etiqueta persistente = Reconocer qué dato se solicita; Mensaje junto al campo = Ubicar y corregir el error",
+          "why": "Cada recurso reduce una dificultad distinta durante la captura."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "crossword",
+      "prompt": "Resuelve el crucigrama de conceptos.",
+      "instructions": "Escribe las palabras en mayúsculas, sin espacios ni acentos.",
+      "correct_order": [],
+      "config": {
+        "crossword": {
+          "rows": 5,
+          "cols": 5,
+          "entries": [
+            {
+              "word": "FOCO",
+              "clue": "Indicador del control activo",
+              "row": 3,
+              "col": 0,
+              "direction": "across"
+            },
+            {
+              "word": "ERROR",
+              "clue": "Estado de un dato inválido",
+              "row": 0,
+              "col": 1,
+              "direction": "down"
+            }
+          ]
+        }
+      },
+      "explanation": "El foco debe seguir visible cuando se corrige un error.",
+      "id": "UI-2-X09",
+      "topic": "2.1",
+      "title": "Crucigrama en la biblioteca 2-9",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Resuelve el crucigrama de conceptos.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: FOCO; ERROR",
+          "why": "El foco debe seguir visible cuando se corrige un error."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    },
+    {
+      "type": "crossword",
+      "prompt": "Resuelve el crucigrama de conceptos.",
+      "instructions": "Escribe las palabras en mayúsculas, sin espacios ni acentos.",
+      "correct_order": [],
+      "config": {
+        "crossword": {
+          "rows": 5,
+          "cols": 5,
+          "entries": [
+            {
+              "word": "CAMPO",
+              "clue": "Control donde se introduce un dato",
+              "row": 0,
+              "col": 0,
+              "direction": "across"
+            },
+            {
+              "word": "CARGA",
+              "clue": "Estado mientras se procesa una operación",
+              "row": 0,
+              "col": 0,
+              "direction": "down"
+            }
+          ]
+        }
+      },
+      "explanation": "Campo y carga describen partes diferentes del formulario.",
+      "id": "UI-2-X10",
+      "topic": "2.1",
+      "title": "Crucigrama en la biblioteca 2-10",
+      "steps": [
+        {
+          "text": "Identifica los datos de la consigna: Resuelve el crucigrama de conceptos.",
+          "why": "La solución debe responder a la tarea concreta."
+        },
+        {
+          "text": "Aplica la solución: CAMPO; CARGA",
+          "why": "Campo y carga describen partes diferentes del formulario."
+        },
+        {
+          "text": "Comprueba el resultado y explica la relación con la lección.",
+          "why": "Revisar cada elemento permite detectar respuestas intercambiadas o incompletas."
+        }
+      ],
+      "hints": [
+        "Revisa el concepto en la lección del mismo subtema.",
+        "Comprueba cada elemento antes de finalizar."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "¿Qué debe comunicar el título de la pantalla?",
+      "options": [
+        "El propósito principal",
+        "La contraseña",
+        "El ID interno del servidor",
+        "Un mensaje aleatorio"
+      ],
+      "answer": 0,
+      "config": {},
+      "explanation": "El título orienta la tarea.",
+      "id": "UI-1-P01",
+      "topic": "1.1",
+      "origin": "Solo agregar preguntas al banco"
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Qué permite la jerarquía visual?",
+      "options": [
+        "Descargar el APK",
+        "Reconocer prioridades",
+        "Crear tablas SQL",
+        "Guardar contraseñas"
+      ],
+      "answer": 1,
+      "config": {},
+      "explanation": "La jerarquía guía la lectura.",
+      "id": "UI-1-P02",
+      "topic": "1.1",
+      "origin": "Solo agregar preguntas al banco"
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Qué logra la proximidad?",
+      "options": [
+        "Cambiar de cuenta",
+        "Reproducir un video",
+        "Agrupar elementos relacionados",
+        "Eliminar todos los espacios"
+      ],
+      "answer": 2,
+      "config": {},
+      "explanation": "La distancia comunica relaciones.",
+      "id": "UI-1-P03",
+      "topic": "1.1",
+      "origin": "Solo agregar preguntas al banco"
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Qué recurso distingue información importante?",
+      "options": [
+        "Duplicación arbitraria",
+        "Texto invisible",
+        "Desorden",
+        "Contraste"
+      ],
+      "answer": 3,
+      "config": {},
+      "explanation": "El contraste establece diferencias perceptibles.",
+      "id": "UI-1-P04",
+      "topic": "1.1",
+      "origin": "Solo agregar preguntas al banco"
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Qué significa consistencia?",
+      "options": [
+        "Aplicar las mismas reglas a elementos equivalentes",
+        "Dar un color diferente a cada botón",
+        "Ocultar etiquetas",
+        "Cambiar la ubicación en cada pantalla"
+      ],
+      "answer": 0,
+      "config": {},
+      "explanation": "Los patrones comunes ayudan a reconocer funciones.",
+      "id": "UI-1-P05",
+      "topic": "1.1",
+      "origin": "Solo agregar preguntas al banco"
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Qué es un componente?",
+      "options": [
+        "Un archivo del servidor",
+        "Un elemento reutilizable con reglas comunes",
+        "Una contraseña",
+        "Una tabla de préstamos"
+      ],
+      "answer": 1,
+      "config": {},
+      "explanation": "Un botón o campo puede reutilizarse.",
+      "id": "UI-1-P06",
+      "topic": "1.1",
+      "origin": "Solo agregar preguntas al banco"
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Qué debe destacar el botón principal?",
+      "options": [
+        "El número de versión interno",
+        "Una decoración",
+        "La acción prioritaria de la tarea",
+        "Una acción secundaria aleatoria"
+      ],
+      "answer": 2,
+      "config": {},
+      "explanation": "La jerarquía apoya el objetivo del usuario.",
+      "id": "UI-1-P07",
+      "topic": "1.1",
+      "origin": "Solo agregar preguntas al banco"
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Qué ayuda a relacionar visualmente controles?",
+      "options": [
+        "Etiquetas ocultas",
+        "Orden aleatorio",
+        "Contraste nulo",
+        "Alineación y espaciado coherentes"
+      ],
+      "answer": 3,
+      "config": {},
+      "explanation": "Las posiciones y distancias comunican agrupación.",
+      "id": "UI-1-P08",
+      "topic": "1.1",
+      "origin": "Solo agregar preguntas al banco"
+    },
+    {
+      "type": "order",
+      "prompt": "Ordena una jerarquía de lectura de lo general a lo particular.",
+      "instructions": "Coloca los elementos en el orden indicado por la consigna.",
+      "correct_order": [
+        "Título del catálogo",
+        "Instrucción principal",
+        "Filtros de búsqueda",
+        "Lista de libros",
+        "Detalle de un libro"
+      ],
+      "config": {},
+      "explanation": "La tarea comienza por el contexto y termina en información específica.",
+      "id": "UI-1-P09",
+      "topic": "1.1",
+      "origin": "Solo agregar preguntas al banco",
+      "options": [
+        "Título del catálogo",
+        "Instrucción principal",
+        "Filtros de búsqueda",
+        "Lista de libros",
+        "Detalle de un libro"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "Completa las oraciones con los conceptos correctos.",
+      "instructions": "Marca en el editor como respuestas las palabras indicadas entre llaves dobles.",
+      "correct_order": [],
+      "config": {
+        "sentences": [
+          "La {{jerarquia}} muestra qué información tiene prioridad.",
+          "El {{contraste}} ayuda a distinguir elementos."
+        ],
+        "bank": [
+          "redundancia",
+          "azar"
+        ]
+      },
+      "explanation": "Jerarquía y contraste ayudan a recorrer la pantalla.",
+      "id": "UI-1-P10",
+      "topic": "1.1",
+      "origin": "Solo agregar preguntas al banco",
+      "options": [],
+      "answer": 0
+    },
+    {
+      "type": "match",
+      "prompt": "Relaciona cada concepto con su definición.",
+      "instructions": "Une cada elemento con una sola correspondencia correcta.",
+      "correct_order": [],
+      "config": {
+        "pairs": [
+          {
+            "left": "Título de página",
+            "right": "Identifica el propósito de la pantalla"
+          },
+          {
+            "left": "Texto de ayuda",
+            "right": "Aclara una acción o campo"
+          },
+          {
+            "left": "Botón principal",
+            "right": "Permite realizar la tarea prioritaria"
+          }
+        ]
+      },
+      "explanation": "El tamaño visual y la función deben apoyar la misma tarea.",
+      "id": "UI-1-P11",
+      "topic": "1.1",
+      "origin": "Solo agregar preguntas al banco",
+      "options": [],
+      "answer": 0
+    },
+    {
+      "type": "crossword",
+      "prompt": "Resuelve el crucigrama de conceptos.",
+      "instructions": "Escribe las palabras en mayúsculas, sin espacios ni acentos.",
+      "correct_order": [],
+      "config": {
+        "crossword": {
+          "rows": 5,
+          "cols": 5,
+          "entries": [
+            {
+              "word": "COLOR",
+              "clue": "Recurso visual que distingue estados",
+              "row": 1,
+              "col": 0,
+              "direction": "across"
+            },
+            {
+              "word": "ICONO",
+              "clue": "Símbolo que representa una acción",
+              "row": 0,
+              "col": 0,
+              "direction": "down"
+            }
+          ]
+        }
+      },
+      "explanation": "Un icono y un color deben tener significado comprensible.",
+      "id": "UI-1-P12",
+      "topic": "1.1",
+      "origin": "Solo agregar preguntas al banco",
+      "options": [],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Qué debe conservar una tarjeta equivalente a otra?",
+      "options": [
+        "La misma estructura visual",
+        "Una ubicación aleatoria para cada dato",
+        "Todos los colores distintos",
+        "La ausencia de título"
+      ],
+      "answer": 0,
+      "config": {},
+      "explanation": "La estructura común permite comparar resultados.",
+      "id": "UI-1-P13",
+      "topic": "1.1",
+      "origin": "Crear desde evaluación y guardar también en banco"
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Qué ofrecer cuando no hay resultados?",
+      "options": [
+        "Explicación y opción de limpiar filtros",
+        "Una pantalla vacía",
+        "Un botón sin nombre",
+        "Un error de contraseña"
+      ],
+      "answer": 0,
+      "config": {},
+      "explanation": "El estado vacío debe ayudar a continuar.",
+      "id": "UI-1-P14",
+      "topic": "1.1",
+      "origin": "Crear desde evaluación y guardar también en banco"
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Qué indica el foco visible?",
+      "options": [
+        "El control que recibe el teclado",
+        "El nivel de batería",
+        "El curso publicado",
+        "La velocidad de red"
+      ],
+      "answer": 0,
+      "config": {},
+      "explanation": "El foco localiza la interacción activa.",
+      "id": "UI-2-P01",
+      "topic": "2.1",
+      "origin": "Solo agregar preguntas al banco"
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Para qué sirve la etiqueta de un campo?",
+      "options": [
+        "Cambiar el idioma",
+        "Identificar el dato solicitado",
+        "Sustituir toda validación",
+        "Ocultar los errores"
+      ],
+      "answer": 1,
+      "config": {},
+      "explanation": "Una etiqueta clara permanece asociada al campo.",
+      "id": "UI-2-P02",
+      "topic": "2.1",
+      "origin": "Solo agregar preguntas al banco"
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Qué mensaje ayuda a corregir un error?",
+      "options": [
+        "Algo pasó",
+        "No funciona",
+        "Selecciona un ejemplar disponible",
+        "Error"
+      ],
+      "answer": 2,
+      "config": {},
+      "explanation": "El mensaje indica una acción concreta.",
+      "id": "UI-2-P03",
+      "topic": "2.1",
+      "origin": "Solo agregar preguntas al banco"
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Qué informa el estado de carga?",
+      "options": [
+        "Que terminó correctamente",
+        "Que el usuario salió",
+        "Que el curso no existe",
+        "Una operación pendiente"
+      ],
+      "answer": 3,
+      "config": {},
+      "explanation": "La carga comunica espera.",
+      "id": "UI-2-P04",
+      "topic": "2.1",
+      "origin": "Solo agregar preguntas al banco"
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Qué debe ocurrir tras un envío correcto?",
+      "options": [
+        "Mostrar una confirmación comprensible",
+        "Borrar la pantalla sin explicación",
+        "Repetir el error anterior",
+        "Desactivar la cuenta"
+      ],
+      "answer": 0,
+      "config": {},
+      "explanation": "El usuario debe reconocer el resultado.",
+      "id": "UI-2-P05",
+      "topic": "2.1",
+      "origin": "Solo agregar preguntas al banco"
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Qué tecla suele recorrer controles?",
+      "options": [
+        "Esc siempre",
+        "Tab",
+        "Bloq Mayús",
+        "Impr Pant"
+      ],
+      "answer": 1,
+      "config": {},
+      "explanation": "Tab recorre el orden de foco.",
+      "id": "UI-2-P06",
+      "topic": "2.1",
+      "origin": "Solo agregar preguntas al banco"
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Qué conviene conservar tras una validación fallida?",
+      "options": [
+        "Nada",
+        "El código interno del servidor",
+        "Los datos válidos ya capturados",
+        "Solo el título"
+      ],
+      "answer": 2,
+      "config": {},
+      "explanation": "Conservar datos reduce trabajo repetido.",
+      "id": "UI-2-P07",
+      "topic": "2.1",
+      "origin": "Solo agregar preguntas al banco"
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Qué se revisa al probar un formulario con teclado?",
+      "options": [
+        "Solo la fotografía de fondo",
+        "Solo la batería",
+        "El tamaño del escritorio",
+        "Navegación y activación de controles"
+      ],
+      "answer": 3,
+      "config": {},
+      "explanation": "La tarea debe completarse con los controles disponibles.",
+      "id": "UI-2-P08",
+      "topic": "2.1",
+      "origin": "Solo agregar preguntas al banco"
+    },
+    {
+      "type": "order",
+      "prompt": "Ordena el registro de un préstamo desde la entrada hasta la confirmación.",
+      "instructions": "Coloca los elementos en el orden indicado por la consigna.",
+      "correct_order": [
+        "Seleccionar usuario",
+        "Seleccionar ejemplar disponible",
+        "Revisar los datos",
+        "Confirmar préstamo",
+        "Mostrar resultado"
+      ],
+      "config": {},
+      "explanation": "La confirmación debe ocurrir después de revisar datos válidos.",
+      "id": "UI-2-P09",
+      "topic": "2.1",
+      "origin": "Solo agregar preguntas al banco",
+      "options": [
+        "Seleccionar usuario",
+        "Seleccionar ejemplar disponible",
+        "Revisar los datos",
+        "Confirmar préstamo",
+        "Mostrar resultado"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "Completa las oraciones con los conceptos correctos.",
+      "instructions": "Marca en el editor como respuestas las palabras indicadas entre llaves dobles.",
+      "correct_order": [],
+      "config": {
+        "sentences": [
+          "El {{foco}} indica el control que recibe el teclado.",
+          "La tecla {{Tab}} recorre los controles."
+        ],
+        "bank": [
+          "raton",
+          "brillo"
+        ]
+      },
+      "explanation": "El foco visible permite saber dónde se ejecutará una acción.",
+      "id": "UI-2-P10",
+      "topic": "2.1",
+      "origin": "Solo agregar preguntas al banco",
+      "options": [],
+      "answer": 0
+    },
+    {
+      "type": "match",
+      "prompt": "Relaciona cada concepto con su definición.",
+      "instructions": "Une cada elemento con una sola correspondencia correcta.",
+      "correct_order": [],
+      "config": {
+        "pairs": [
+          {
+            "left": "Campo vacío obligatorio",
+            "right": "Solicitar el dato que falta"
+          },
+          {
+            "left": "Ejemplar no disponible",
+            "right": "Pedir seleccionar otro ejemplar"
+          },
+          {
+            "left": "Envío correcto",
+            "right": "Mostrar confirmación de préstamo"
+          }
+        ]
+      },
+      "explanation": "El mensaje debe corresponder al problema o resultado concreto.",
+      "id": "UI-2-P11",
+      "topic": "2.1",
+      "origin": "Solo agregar preguntas al banco",
+      "options": [],
+      "answer": 0
+    },
+    {
+      "type": "crossword",
+      "prompt": "Resuelve el crucigrama de conceptos.",
+      "instructions": "Escribe las palabras en mayúsculas, sin espacios ni acentos.",
+      "correct_order": [],
+      "config": {
+        "crossword": {
+          "rows": 5,
+          "cols": 5,
+          "entries": [
+            {
+              "word": "FOCO",
+              "clue": "Indicador del control activo",
+              "row": 3,
+              "col": 0,
+              "direction": "across"
+            },
+            {
+              "word": "ERROR",
+              "clue": "Estado de un dato inválido",
+              "row": 0,
+              "col": 1,
+              "direction": "down"
+            }
+          ]
+        }
+      },
+      "explanation": "El foco debe seguir visible cuando se corrige un error.",
+      "id": "UI-2-P12",
+      "topic": "2.1",
+      "origin": "Solo agregar preguntas al banco",
+      "options": [],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Qué debe conservar el usuario al corregir un campo?",
+      "options": [
+        "Los otros datos válidos",
+        "Solo el fondo de pantalla",
+        "Una sesión nueva",
+        "Un formulario vacío"
+      ],
+      "answer": 0,
+      "config": {},
+      "explanation": "La corrección no debe obligar a repetir trabajo válido.",
+      "id": "UI-2-P13",
+      "topic": "2.1",
+      "origin": "Crear desde evaluación y guardar también en banco"
+    },
+    {
+      "type": "mcq",
+      "prompt": "¿Qué evidencia sirve para un problema de foco?",
+      "options": [
+        "Una secuencia que muestre el recorrido con teclado",
+        "Solo el APK",
+        "Una lista de contraseñas",
+        "La imagen de un libro"
+      ],
+      "answer": 0,
+      "config": {},
+      "explanation": "La evidencia debe mostrar el comportamiento que falla.",
+      "id": "UI-2-P14",
+      "topic": "2.1",
+      "origin": "Crear desde evaluación y guardar también en banco"
+    }
+  ],
+  "evaluations": [
+    {
+      "id": "UI-1-EV",
+      "topic": "1.1",
+      "title": "Evaluación de fundamentos visuales",
+      "description": "Resuelve preguntas y ejercicios sobre el caso de biblioteca. Revisa la retroalimentación al terminar.",
+      "bank_question_ids": [
+        "UI-1-P01",
+        "UI-1-P02",
+        "UI-1-P03",
+        "UI-1-P04",
+        "UI-1-P05",
+        "UI-1-P06",
+        "UI-1-P07",
+        "UI-1-P08",
+        "UI-1-P09",
+        "UI-1-P10",
+        "UI-1-P11",
+        "UI-1-P12"
+      ],
+      "new_question_ids": [
+        "UI-1-P13",
+        "UI-1-P14"
+      ],
+      "exercise_ids": [
+        "UI-1-E01",
+        "UI-1-E02",
+        "UI-1-E04",
+        "UI-1-E05",
+        "UI-1-E07",
+        "UI-1-E08",
+        "UI-1-E09",
+        "UI-1-E10"
+      ],
+      "save_new_questions_to_bank": true
+    },
+    {
+      "id": "UI-2-EV",
+      "topic": "2.1",
+      "title": "Evaluación de interacción y accesibilidad",
+      "description": "Resuelve preguntas y ejercicios sobre el caso de biblioteca. Revisa la retroalimentación al terminar.",
+      "bank_question_ids": [
+        "UI-2-P01",
+        "UI-2-P02",
+        "UI-2-P03",
+        "UI-2-P04",
+        "UI-2-P05",
+        "UI-2-P06",
+        "UI-2-P07",
+        "UI-2-P08",
+        "UI-2-P09",
+        "UI-2-P10",
+        "UI-2-P11",
+        "UI-2-P12"
+      ],
+      "new_question_ids": [
+        "UI-2-P13",
+        "UI-2-P14"
+      ],
+      "exercise_ids": [
+        "UI-2-E01",
+        "UI-2-E02",
+        "UI-2-E04",
+        "UI-2-E05",
+        "UI-2-E07",
+        "UI-2-E08",
+        "UI-2-E09",
+        "UI-2-E10"
+      ],
+      "save_new_questions_to_bank": true
+    }
+  ]
+}

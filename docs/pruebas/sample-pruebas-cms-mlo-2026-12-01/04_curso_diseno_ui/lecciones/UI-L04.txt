@@ -1,0 +1,14 @@
+﻿UI-L04 | Revisar interacción y accesibilidad
+Destino: grupo A, subtema 2.2
+
+CONTENIDO PARA COPIAR
+
+Una pantalla debe permitir localizar controles, entender sus nombres y completar la tarea con los medios disponibles. Al revisar con teclado, comprueba que el foco sea visible y siga un recorrido comprensible.
+
+En el formulario de préstamo, Tab debe recorrer usuario, ejemplar y acción de confirmación. Los controles deben poder activarse con teclado cuando corresponda. Si falta un dato obligatorio, el mensaje debe identificar el campo y la corrección necesaria.
+
+Prueba también el estado vacío del catálogo: busca un título inexistente y comprueba que la interfaz explique que no hay resultados. Después limpia los filtros y verifica que vuelva la lista.
+
+En PC, revisa que el aumento de zoom no oculte acciones ni mensajes. En el teléfono, comprueba que el contenido pueda desplazarse y que el teclado no impida completar los campos.
+
+Síntesis: evalúa tareas observables y registra el paso exacto donde aparece una dificultad.

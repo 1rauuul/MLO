@@ -1,0 +1,44 @@
+[
+  {
+    "url": "https://mlo.1siete.tech/login",
+    "status": 200,
+    "final": "https://mlo.1siete.tech/login"
+  },
+  {
+    "url": "https://mlo-enrichment.vercel.app/login",
+    "status": 200,
+    "final": "https://mlo-enrichment.vercel.app/login"
+  },
+  {
+    "url": "https://expo.dev/artifacts/eas/YrgMB5lVRkY8S0pQLmB4bPtAHpiwYMudcJpH7k7QGBQ.apk",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=lr9p3YHVfJI&format=json",
+    "status": 200,
+    "final": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=lr9p3YHVfJI&format=json",
+    "titulo": "Diseño de Base de Datos #4 Claves primarias y Foráneas",
+    "autor": "yacklyon"
+  },
+  {
+    "url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=0BstRqp6Svg&format=json",
+    "status": 200,
+    "final": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=0BstRqp6Svg&format=json",
+    "titulo": "💥 CONSULTAS SQL: INNER JOIN | CON PRÁCTICA | Bases de Datos ✅ Explicación FÁCIL #11",
+    "autor": "TodoCode"
+  },
+  {
+    "url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=_F4MTXXydWA&format=json",
+    "status": 200,
+    "final": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=_F4MTXXydWA&format=json",
+    "titulo": "JERARQUÍA VISUAL 👁 Qué es y cómo aplicarla en diseño gráfico + Ejemplos + BenQ PD3420Q",
+    "autor": "Hey Jaime"
+  },
+  {
+    "url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=9KkbQIkJOu0&format=json",
+    "status": 200,
+    "final": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=9KkbQIkJOu0&format=json",
+    "titulo": "Formularios Accesibles en HTML5: Semántica y Mejores Prácticas",
+    "autor": "yacklyon"
+  }
+]

@@ -1,0 +1,80 @@
+﻿<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Recursos de pruebas CMS y MLO</title><style>body{font:17px/1.55 system-ui;max-width:1000px;margin:50px auto;padding:0 24px;color:#142538}h1,h2{line-height:1.2}a{color:#1757a6}li{margin:8px 0}pre{white-space:pre-wrap;background:#f2f5f8;padding:22px}</style><h1>Recursos para probar CMS y MLO</h1><p>Ronda del 1 de diciembre de 2026. Completa los accesos y confirma el APK antes de iniciar.</p><p><a href="Entrega_sample_CMS_MLO.docx">Documento de entrega con apartado para el administrador</a> · <a href="01_accesos/CREDENCIALES_PARA_COMPLETAR.txt">Completar accesos</a> · <a href="02_enlaces_y_recursos/ENLACES.txt">Enlaces</a></p><h2>Instrucciones</h2><pre>PAQUETE DE CONTENIDO PARA PRUEBAS CMS Y MLO
+Ronda prevista: 1 de diciembre de 2026
+
+INICIO
+1. Completar 01_accesos/CREDENCIALES_PARA_COMPLETAR.txt, especialmente el administrador y el APK autorizado.
+2. Abrir 02_enlaces_y_recursos/ENLACES.txt y comprobar el entorno y el APK.
+3. Crear el maestro desde el administrador; el maestro crea su propia contraseña.
+4. Cargar manualmente ambos cursos desde sus carpetas, sin incluir contenido base.
+5. Ejecutar 06_pruebas/casos.csv y registrar resultados en 08_resultados.
+
+CONTENIDO POR CURSO
+- Dos unidades y cuatro subtemas.
+- Cuatro lecciones principales para A y una bienvenida compartida para A y B.
+- Dos imágenes y dos videos.
+- Diez ejemplos y diez ejercicios en 1.1, y otros diez de cada clase en 2.1.
+- Los ejemplos de ordenar se vinculan a su ejercicio mediante Añadir también un ejemplo resuelto. No se crean como ejemplos independientes. Por curso son 14 ejemplos independientes y 6 vinculados: 20 ejemplos en total.
+- Cada banco de diez actividades tiene 3 ordenar, 3 completar, 2 relacionar y 2 crucigramas.
+- Doce preguntas iniciales por subtema activo, con los cinco formatos de pregunta del editor.
+- Dos evaluaciones, cada una con doce preguntas del banco y dos nuevas, más ocho ejercicios.
+- Tras guardar las dos evaluaciones con sus preguntas nuevas, hay 28 preguntas de banco por curso.
+
+Los archivos TXT se utilizan para copiar los campos en el CMS. Carga las actividades desde el archivo de ejercicios y después crea los ejemplos independientes del archivo de ejemplos; los seis ejemplos de ordenar ya quedaron vinculados a sus ejercicios. contenido_referencia.json es una referencia de datos para revisar el paquete; no es un formato de importación del CMS. No ejecutar consultas ni insertar filas directamente para completar el recorrido.
+
+Los IDs BD-1-E01, por ejemplo, son etiquetas de este paquete. Anotar el título o enunciado correspondiente y los identificadores reales si se necesitan como evidencia.
+
+En completar, las llaves dobles indican las palabras que deben marcarse como respuestas en el editor; no se pegan como llaves literales. En los crucigramas, los TXT muestran filas y columnas desde 1; el JSON utiliza índices desde 0.
+
+Los videos son enlaces de YouTube; no se adjuntan archivos MP4. Sus metadatos respondieron correctamente en oEmbed el 30 de noviembre; debe comprobarse su reproducción durante la ronda. El login del CMS respondió HTTP 200. El enlace de APK histórico devuelve HTTP 404: sustituir por la compilación autorizada para la prueba.
+
+Las guías explican operación del CMS y acceso inicial de MLO. Para ejercicios, evaluaciones, sincronización y aislamiento, seguir los casos y el solucionario.
+</pre><h2>Archivos del paquete</h2><ul><li><a href="01_accesos/CREDENCIALES_PARA_COMPLETAR.txt">01_accesos/CREDENCIALES_PARA_COMPLETAR.txt</a></li>
+<li><a href="02_enlaces_y_recursos/ENLACES.txt">02_enlaces_y_recursos/ENLACES.txt</a></li>
+<li><a href="02_enlaces_y_recursos/imagenes.csv">02_enlaces_y_recursos/imagenes.csv</a></li>
+<li><a href="02_enlaces_y_recursos/videos.csv">02_enlaces_y_recursos/videos.csv</a></li>
+<li><a href="03_curso_bases_de_datos/01_estructura.txt">03_curso_bases_de_datos/01_estructura.txt</a></li>
+<li><a href="03_curso_bases_de_datos/actividades/BD-1_ejemplos.txt">03_curso_bases_de_datos/actividades/BD-1_ejemplos.txt</a></li>
+<li><a href="03_curso_bases_de_datos/actividades/BD-1_ejercicios.txt">03_curso_bases_de_datos/actividades/BD-1_ejercicios.txt</a></li>
+<li><a href="03_curso_bases_de_datos/actividades/BD-2_ejemplos.txt">03_curso_bases_de_datos/actividades/BD-2_ejemplos.txt</a></li>
+<li><a href="03_curso_bases_de_datos/actividades/BD-2_ejercicios.txt">03_curso_bases_de_datos/actividades/BD-2_ejercicios.txt</a></li>
+<li><a href="03_curso_bases_de_datos/contenido_referencia.json">03_curso_bases_de_datos/contenido_referencia.json</a></li>
+<li><a href="03_curso_bases_de_datos/evaluaciones/BD-1_evaluacion.txt">03_curso_bases_de_datos/evaluaciones/BD-1_evaluacion.txt</a></li>
+<li><a href="03_curso_bases_de_datos/evaluaciones/BD-2_evaluacion.txt">03_curso_bases_de_datos/evaluaciones/BD-2_evaluacion.txt</a></li>
+<li><a href="03_curso_bases_de_datos/lecciones/BD-L01.txt">03_curso_bases_de_datos/lecciones/BD-L01.txt</a></li>
+<li><a href="03_curso_bases_de_datos/lecciones/BD-L02.txt">03_curso_bases_de_datos/lecciones/BD-L02.txt</a></li>
+<li><a href="03_curso_bases_de_datos/lecciones/BD-L03.txt">03_curso_bases_de_datos/lecciones/BD-L03.txt</a></li>
+<li><a href="03_curso_bases_de_datos/lecciones/BD-L04.txt">03_curso_bases_de_datos/lecciones/BD-L04.txt</a></li>
+<li><a href="03_curso_bases_de_datos/lecciones/BIENVENIDA_COMPARTIDA.txt">03_curso_bases_de_datos/lecciones/BIENVENIDA_COMPARTIDA.txt</a></li>
+<li><a href="03_curso_bases_de_datos/preguntas/BD-1_banco_y_nuevas.txt">03_curso_bases_de_datos/preguntas/BD-1_banco_y_nuevas.txt</a></li>
+<li><a href="03_curso_bases_de_datos/preguntas/BD-2_banco_y_nuevas.txt">03_curso_bases_de_datos/preguntas/BD-2_banco_y_nuevas.txt</a></li>
+<li><a href="03_curso_bases_de_datos/recursos/BD-IMG01-modelo.png">03_curso_bases_de_datos/recursos/BD-IMG01-modelo.png</a></li>
+<li><a href="03_curso_bases_de_datos/recursos/BD-IMG02-normalizacion.png">03_curso_bases_de_datos/recursos/BD-IMG02-normalizacion.png</a></li>
+<li><a href="03_curso_bases_de_datos/recursos/biblioteca.csv">03_curso_bases_de_datos/recursos/biblioteca.csv</a></li>
+<li><a href="04_curso_diseno_ui/01_estructura.txt">04_curso_diseno_ui/01_estructura.txt</a></li>
+<li><a href="04_curso_diseno_ui/actividades/UI-1_ejemplos.txt">04_curso_diseno_ui/actividades/UI-1_ejemplos.txt</a></li>
+<li><a href="04_curso_diseno_ui/actividades/UI-1_ejercicios.txt">04_curso_diseno_ui/actividades/UI-1_ejercicios.txt</a></li>
+<li><a href="04_curso_diseno_ui/actividades/UI-2_ejemplos.txt">04_curso_diseno_ui/actividades/UI-2_ejemplos.txt</a></li>
+<li><a href="04_curso_diseno_ui/actividades/UI-2_ejercicios.txt">04_curso_diseno_ui/actividades/UI-2_ejercicios.txt</a></li>
+<li><a href="04_curso_diseno_ui/contenido_referencia.json">04_curso_diseno_ui/contenido_referencia.json</a></li>
+<li><a href="04_curso_diseno_ui/evaluaciones/UI-1_evaluacion.txt">04_curso_diseno_ui/evaluaciones/UI-1_evaluacion.txt</a></li>
+<li><a href="04_curso_diseno_ui/evaluaciones/UI-2_evaluacion.txt">04_curso_diseno_ui/evaluaciones/UI-2_evaluacion.txt</a></li>
+<li><a href="04_curso_diseno_ui/lecciones/BIENVENIDA_COMPARTIDA.txt">04_curso_diseno_ui/lecciones/BIENVENIDA_COMPARTIDA.txt</a></li>
+<li><a href="04_curso_diseno_ui/lecciones/UI-L01.txt">04_curso_diseno_ui/lecciones/UI-L01.txt</a></li>
+<li><a href="04_curso_diseno_ui/lecciones/UI-L02.txt">04_curso_diseno_ui/lecciones/UI-L02.txt</a></li>
+<li><a href="04_curso_diseno_ui/lecciones/UI-L03.txt">04_curso_diseno_ui/lecciones/UI-L03.txt</a></li>
+<li><a href="04_curso_diseno_ui/lecciones/UI-L04.txt">04_curso_diseno_ui/lecciones/UI-L04.txt</a></li>
+<li><a href="04_curso_diseno_ui/preguntas/UI-1_banco_y_nuevas.txt">04_curso_diseno_ui/preguntas/UI-1_banco_y_nuevas.txt</a></li>
+<li><a href="04_curso_diseno_ui/preguntas/UI-2_banco_y_nuevas.txt">04_curso_diseno_ui/preguntas/UI-2_banco_y_nuevas.txt</a></li>
+<li><a href="04_curso_diseno_ui/recursos/UI-IMG01-catalogo.png">04_curso_diseno_ui/recursos/UI-IMG01-catalogo.png</a></li>
+<li><a href="04_curso_diseno_ui/recursos/UI-IMG02-formulario.png">04_curso_diseno_ui/recursos/UI-IMG02-formulario.png</a></li>
+<li><a href="05_soluciones/solucionario.csv">05_soluciones/solucionario.csv</a></li>
+<li><a href="06_pruebas/casos.csv">06_pruebas/casos.csv</a></li>
+<li><a href="06_pruebas/NEGATIVOS.txt">06_pruebas/NEGATIVOS.txt</a></li>
+<li><a href="06_pruebas/recursos_negativos/formato-no-admitido.txt">06_pruebas/recursos_negativos/formato-no-admitido.txt</a></li>
+<li><a href="07_guias/guiaCMS.docx">07_guias/guiaCMS.docx</a></li>
+<li><a href="07_guias/guiaMLO.docx">07_guias/guiaMLO.docx</a></li>
+<li><a href="08_resultados/evidencias/LEEME.txt">08_resultados/evidencias/LEEME.txt</a></li>
+<li><a href="08_resultados/incidencias.csv">08_resultados/incidencias.csv</a></li>
+<li><a href="08_resultados/resultados.csv">08_resultados/resultados.csv</a></li>
+<li><a href="Entrega_sample_CMS_MLO.docx">Entrega_sample_CMS_MLO.docx</a></li>
+<li><a href="LEEME.txt">LEEME.txt</a></li></ul></html>

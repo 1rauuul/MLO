@@ -1,0 +1,13 @@
+﻿Título: Evaluación de consultas y operaciones sql
+Descripción: Resuelve preguntas y ejercicios sobre el caso de biblioteca. Revisa la retroalimentación al terminar.
+Destino: grupo A, subtema 2.1
+Modo: Construir evaluación completa
+1. Seleccionar del banco: BD-2-P01, BD-2-P02, BD-2-P03, BD-2-P04, BD-2-P05, BD-2-P06, BD-2-P07, BD-2-P08, BD-2-P09, BD-2-P10, BD-2-P11, BD-2-P12
+2. Crear las dos preguntas nuevas: BD-2-P13, BD-2-P14
+3. Activar Guardar también las nuevas preguntas en el banco.
+4. Seleccionar estos ocho ejercicios: BD-2-E01, BD-2-E02, BD-2-E04, BD-2-E05, BD-2-E07, BD-2-E08, BD-2-E09, BD-2-E10
+5. Revisar y guardar.
+
+Conjunto preparado: 14 preguntas y 8 ejercicios (dos de cada formato). La política del intento puede seleccionar 10 preguntas y 5 ejercicios; no confundir ese mínimo con el total preparado.
+Resultado: evaluación completa creada y las dos preguntas nuevas aparecen también en el banco.
+Comprobar la calificación con el archivo 05_soluciones/solucionario.csv. Los conjuntos aleatorios deben comprobarse con los reactivos efectivamente mostrados.

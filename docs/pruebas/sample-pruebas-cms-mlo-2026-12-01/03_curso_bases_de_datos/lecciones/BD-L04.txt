@@ -1,0 +1,14 @@
+﻿BD-L04 | Registrar operaciones completas y seguras
+Destino: grupo A, subtema 2.2
+
+CONTENIDO PARA COPIAR
+
+Registrar un préstamo implica guardar la operación y cambiar la disponibilidad del ejemplar. Si solo se guarda una de esas acciones, los datos quedan inconsistentes: puede aparecer un préstamo sin que el ejemplar deje de estar disponible.
+
+Una transacción agrupa cambios que deben confirmarse juntos. BEGIN inicia el conjunto, COMMIT confirma y ROLLBACK revierte lo que aún no se ha confirmado. La aplicación debe comprobar primero que el ejemplar esté disponible.
+
+Secuencia conceptual: iniciar la transacción, insertar el préstamo, actualizar el ejemplar y confirmar. Si una validación o escritura falla, se revierte el conjunto y se informa al usuario. Este paquete no requiere instalar un servidor SQL; la consulta y los datos se usan como contenido didáctico del CMS.
+
+Comprobación: tras confirmar, el préstamo existe y el ejemplar está ocupado. Tras revertir una operación fallida, el ejemplar conserva su disponibilidad anterior.
+
+Síntesis: una operación de negocio completa debe dejar un estado coherente.

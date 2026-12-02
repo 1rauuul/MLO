@@ -1,0 +1,35 @@
+﻿ACCESOS PARA LA RONDA DE PRUEBAS
+Fecha de ejecución: ______________________________
+Responsable: ____________________________________
+URL del entorno confirmado: https://mlo.1siete.tech
+Versión del CMS o identificador del despliegue: __________________________
+URL de descarga del APK autorizado: ___________________________________
+Versión del APK o identificador de compilación: _________________________
+
+ADMINISTRADOR DEL CMS
+Correo: _______________________________________________________________
+Contraseña: ___________________________________________________________
+Responsable del acceso y recuperación: _________________________________
+
+MAESTRO DE PRUEBA
+Nombre: _______________________________________________________________
+Correo donde recibirá la invitación: ___________________________________
+Contraseña creada por el maestro: ______________________________________
+
+ALUMNO A
+Nombre: ______________________ Usuario: ________________________________
+Correo: _______________________________________________________________
+Contraseña: ___________________________________________________________
+
+ALUMNO B
+Nombre: ______________________ Usuario: ________________________________
+Correo: _______________________________________________________________
+Contraseña: ___________________________________________________________
+
+GRUPOS CREADOS DURANTE LA RONDA
+BD A: _______________________ Código: _________________________________
+BD B: _______________________ Código: _________________________________
+UI A: _______________________ Código: _________________________________
+UI B: _______________________ Código: _________________________________
+
+El paquete se entrega con estos campos vacíos. Completa el acceso del administrador antes de la sesión. El administrador invita al maestro y el maestro crea su contraseña. Los alumnos se registran desde MLO. Los códigos de clase y enlaces de invitación se generan durante la prueba.

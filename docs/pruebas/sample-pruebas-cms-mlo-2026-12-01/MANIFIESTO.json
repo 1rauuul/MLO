@@ -1,0 +1,261 @@
+{
+  "fecha": "2026-11-30",
+  "ronda": "2026-12-01",
+  "archivos": [
+    {
+      "ruta": "01_accesos/CREDENCIALES_PARA_COMPLETAR.txt",
+      "bytes": 2001,
+      "sha256": "531cd57cc14210c2a94db4eb75f0d1715cd5e070e7eb96f0a603f28875513e91"
+    },
+    {
+      "ruta": "02_enlaces_y_recursos/ENLACES.txt",
+      "bytes": 1433,
+      "sha256": "6a2d5cb31d5ebf56a1d2df2d864603c189389a26a0fa308093760a97a1e2c7ba"
+    },
+    {
+      "ruta": "02_enlaces_y_recursos/imagenes.csv",
+      "bytes": 669,
+      "sha256": "208b028d4df23f31ea92b3ce814c9a7948bbc6ddb77c2ef1237c44603ef35463"
+    },
+    {
+      "ruta": "02_enlaces_y_recursos/videos.csv",
+      "bytes": 699,
+      "sha256": "46c50ca7853490b39cf262ee4f3c9ace498bb958fa3eb49a74254e9e938344c4"
+    },
+    {
+      "ruta": "03_curso_bases_de_datos/01_estructura.txt",
+      "bytes": 997,
+      "sha256": "f80ba27d8555de22d55f5d1bc9b85df5d83618efa1f954207c8204fdbd65d394"
+    },
+    {
+      "ruta": "03_curso_bases_de_datos/actividades/BD-1_ejemplos.txt",
+      "bytes": 13697,
+      "sha256": "d37d52a8934f23f7d0d3d6ba032e0dfec4a0003411ccb79be43a73ea6bd30afe"
+    },
+    {
+      "ruta": "03_curso_bases_de_datos/actividades/BD-1_ejercicios.txt",
+      "bytes": 8118,
+      "sha256": "de6e0c83b2a75fd253df0f7efe42fbcad06447dfca665098c6b7106cd9c2e924"
+    },
+    {
+      "ruta": "03_curso_bases_de_datos/actividades/BD-2_ejemplos.txt",
+      "bytes": 12775,
+      "sha256": "c9706802cbbb2949ae1af2248664c30d9795b4ccf9c789deb467b248c37bec8d"
+    },
+    {
+      "ruta": "03_curso_bases_de_datos/actividades/BD-2_ejercicios.txt",
+      "bytes": 7388,
+      "sha256": "53677817897345958ee5f1476f55925c6e93844a753651b59b96471a5f0ebfaa"
+    },
+    {
+      "ruta": "03_curso_bases_de_datos/contenido_referencia.json",
+      "bytes": 74167,
+      "sha256": "0a0e3f32d017c421eec095f446cc4ed583dc6bbbf8a03961ea9cdfb422d355da"
+    },
+    {
+      "ruta": "03_curso_bases_de_datos/evaluaciones/BD-1_evaluacion.txt",
+      "bytes": 1105,
+      "sha256": "2934161203ad24967a04f2edea3362d630b5bbd721a7cd319e98dd8a50f0b606"
+    },
+    {
+      "ruta": "03_curso_bases_de_datos/evaluaciones/BD-2_evaluacion.txt",
+      "bytes": 1102,
+      "sha256": "9d062c381d66b9086d985ee3ba3a35a06b72c6fdc29efb559a1782228fa15a30"
+    },
+    {
+      "ruta": "03_curso_bases_de_datos/lecciones/BD-L01.txt",
+      "bytes": 1330,
+      "sha256": "692788aef69585ad5450425d32212c525ef69a2de459310e67c6b954bda2a5c5"
+    },
+    {
+      "ruta": "03_curso_bases_de_datos/lecciones/BD-L02.txt",
+      "bytes": 1513,
+      "sha256": "3345515d2aa6d577b6cae2074494d34f1be69df2d2bea1f069d234008f5d9456"
+    },
+    {
+      "ruta": "03_curso_bases_de_datos/lecciones/BD-L03.txt",
+      "bytes": 1281,
+      "sha256": "fab0859ee02e2b6fc8e8654174298601a7b5f1f615b8fed79b94225a66e70dce"
+    },
+    {
+      "ruta": "03_curso_bases_de_datos/lecciones/BD-L04.txt",
+      "bytes": 1153,
+      "sha256": "a220c56ac7210d002666b1accf19748ef89c0f7db195e75f1073e26c84d272e2"
+    },
+    {
+      "ruta": "03_curso_bases_de_datos/lecciones/BIENVENIDA_COMPARTIDA.txt",
+      "bytes": 480,
+      "sha256": "b78835652df0b9bcd91570527ade7e85fe0ed1fdf29ed040600de967860af5ea"
+    },
+    {
+      "ruta": "03_curso_bases_de_datos/preguntas/BD-1_banco_y_nuevas.txt",
+      "bytes": 6174,
+      "sha256": "5c97723ba9401a6dfafba77bc8fc80f36e35185b43ad47f3497aea297cbc1b81"
+    },
+    {
+      "ruta": "03_curso_bases_de_datos/preguntas/BD-2_banco_y_nuevas.txt",
+      "bytes": 5431,
+      "sha256": "b2817f5e26f046a5f09f2f2254a65dafbbe4106919e5bec051633af55d6a0ac0"
+    },
+    {
+      "ruta": "03_curso_bases_de_datos/recursos/BD-IMG01-modelo.png",
+      "bytes": 23098,
+      "sha256": "141ebc3c8b4c54b98be1cf9659e0fb0f7e31522651127e28f6c3c497402cd2cc"
+    },
+    {
+      "ruta": "03_curso_bases_de_datos/recursos/BD-IMG02-normalizacion.png",
+      "bytes": 27936,
+      "sha256": "c6b3943180914e7ad29f2f9b28ab8938094601bb6806057262967d7d9097479a"
+    },
+    {
+      "ruta": "03_curso_bases_de_datos/recursos/biblioteca.csv",
+      "bytes": 387,
+      "sha256": "076712879a786ed55b99051cd4adff2225038d46a5617993b4c31fb04b57f66c"
+    },
+    {
+      "ruta": "04_curso_diseno_ui/01_estructura.txt",
+      "bytes": 1061,
+      "sha256": "c31261f3755bb44e4c159ff6ec2576c1638b01ac03f663bb7eeee4fbd9f82c79"
+    },
+    {
+      "ruta": "04_curso_diseno_ui/actividades/UI-1_ejemplos.txt",
+      "bytes": 13522,
+      "sha256": "4345c41ad44d1e05e717727612c1a1a291520f41e52b4c653ff44d46955e98e5"
+    },
+    {
+      "ruta": "04_curso_diseno_ui/actividades/UI-1_ejercicios.txt",
+      "bytes": 7970,
+      "sha256": "325f2e3a53f9214bb04bac715549a6b0040dee615e3507b7b73b3b04a05de78d"
+    },
+    {
+      "ruta": "04_curso_diseno_ui/actividades/UI-2_ejemplos.txt",
+      "bytes": 13290,
+      "sha256": "defd256c4b0ef643a34688e8204dedc99dd735458077e52e39b648d1c8b6d81a"
+    },
+    {
+      "ruta": "04_curso_diseno_ui/actividades/UI-2_ejercicios.txt",
+      "bytes": 7771,
+      "sha256": "c25a721337e8a2f64a9e2586b34a7f65a59f93921b367b7a3317f1faa7c5fbda"
+    },
+    {
+      "ruta": "04_curso_diseno_ui/contenido_referencia.json",
+      "bytes": 75192,
+      "sha256": "bc018c87d2d6b0021af8ddfb6a1c838fc9faeae8df30ef3bc20cb1d6a4851199"
+    },
+    {
+      "ruta": "04_curso_diseno_ui/evaluaciones/UI-1_evaluacion.txt",
+      "bytes": 1095,
+      "sha256": "001d9954039c5664fc89d9cde4a04aba3d68887228eb03fa4503137f77c79dbd"
+    },
+    {
+      "ruta": "04_curso_diseno_ui/evaluaciones/UI-2_evaluacion.txt",
+      "bytes": 1103,
+      "sha256": "014d57ccdb6a1cce7d22d1c0f7f3509d6ae0e6037e4e95a3a04a5759c5db426c"
+    },
+    {
+      "ruta": "04_curso_diseno_ui/lecciones/BIENVENIDA_COMPARTIDA.txt",
+      "bytes": 485,
+      "sha256": "6b871080bba640d0ebd4bc8fa848164d3608ab213e7152b9570e4cc430c853f8"
+    },
+    {
+      "ruta": "04_curso_diseno_ui/lecciones/UI-L01.txt",
+      "bytes": 1378,
+      "sha256": "2bcd6aa358d3dea6f5194c493796b21d2be0e3f23f7dd2b34c15d8edd6edc31f"
+    },
+    {
+      "ruta": "04_curso_diseno_ui/lecciones/UI-L02.txt",
+      "bytes": 1321,
+      "sha256": "953395e43eb299a78983b1ab902ee1d5796e82d327f420ae6e578981973b3a31"
+    },
+    {
+      "ruta": "04_curso_diseno_ui/lecciones/UI-L03.txt",
+      "bytes": 1494,
+      "sha256": "b95ca84aa98c64561f41bb43df09a25563b70e7bf9a3ab271c1b4589761d44b6"
+    },
+    {
+      "ruta": "04_curso_diseno_ui/lecciones/UI-L04.txt",
+      "bytes": 1060,
+      "sha256": "1693afe8b5dec29576787320d319f6aa08f4e51d0f241544e42f322aaa31b575"
+    },
+    {
+      "ruta": "04_curso_diseno_ui/preguntas/UI-1_banco_y_nuevas.txt",
+      "bytes": 6284,
+      "sha256": "d2c7af25973cfa4766a7ce4fcd80cd9288faa0b07d894824136f72d788bf5871"
+    },
+    {
+      "ruta": "04_curso_diseno_ui/preguntas/UI-2_banco_y_nuevas.txt",
+      "bytes": 6253,
+      "sha256": "c2e45a57f37f3fb7934a14f82b638f05297e7820c83e7fbeaeca1e3252f5a725"
+    },
+    {
+      "ruta": "04_curso_diseno_ui/recursos/UI-IMG01-catalogo.png",
+      "bytes": 24389,
+      "sha256": "d6d3f8bc4c404f0fc8be4175f4bd199a958023ab4ec37cef31d2608b38f7fdd9"
+    },
+    {
+      "ruta": "04_curso_diseno_ui/recursos/UI-IMG02-formulario.png",
+      "bytes": 17204,
+      "sha256": "1daa742f9004a5d3c664c57b6f48c3bb460fa1bb0e68aba49d108fa1eafed08f"
+    },
+    {
+      "ruta": "05_soluciones/solucionario.csv",
+      "bytes": 12730,
+      "sha256": "a984224ea51dd0f369a6ac5b941e5f23011d1dd919c40568a8549f670a54015c"
+    },
+    {
+      "ruta": "06_pruebas/casos.csv",
+      "bytes": 3708,
+      "sha256": "3093ccc4a0e44a34af7fc91fa27e48efd090790f67585a1d0aec4447d4158a61"
+    },
+    {
+      "ruta": "06_pruebas/NEGATIVOS.txt",
+      "bytes": 1215,
+      "sha256": "4c629e11c33481dcb37ce70250323e598fb7d5ea2fd25664f28d3d89ad5e3d34"
+    },
+    {
+      "ruta": "06_pruebas/recursos_negativos/formato-no-admitido.txt",
+      "bytes": 108,
+      "sha256": "79e8885efc8114d93f3df7a7ac9e46d31661fc43175f78b6fb32bc4f66d947df"
+    },
+    {
+      "ruta": "07_guias/guiaCMS.docx",
+      "bytes": 3401638,
+      "sha256": "4b25cfd8b3b63390247e523c20419bd9745bf169301b928b7d843c1c01616b50"
+    },
+    {
+      "ruta": "07_guias/guiaMLO.docx",
+      "bytes": 2082965,
+      "sha256": "1856f080ea9382eb164a65e07a3911d3bdd46c626aab565f5efadc239d8e438a"
+    },
+    {
+      "ruta": "08_resultados/evidencias/LEEME.txt",
+      "bytes": 209,
+      "sha256": "381733acbe08c9fbdf1e6217cc5d6a45c84ab240ea65893fe124a42ced59c5f8"
+    },
+    {
+      "ruta": "08_resultados/incidencias.csv",
+      "bytes": 99,
+      "sha256": "4ad893dbc453c734b9e750446fcb3f130da43a2831af113aaa2a1d5e1e8395ee"
+    },
+    {
+      "ruta": "08_resultados/resultados.csv",
+      "bytes": 746,
+      "sha256": "0f58eb0bf1c7f208f6844dea1ca54062110faf672f6fbb467cfd017a1b695122"
+    },
+    {
+      "ruta": "ABRIR_PRIMERO.html",
+      "bytes": 9176,
+      "sha256": "1706c0e75ad469a0330a4d6934c02bcc4df39143e14d29cf8aa68c52b3d3aadd"
+    },
+    {
+      "ruta": "Entrega_sample_CMS_MLO.docx",
+      "bytes": 34655,
+      "sha256": "57b7a56eb433fe3aace5296b3b5c5ec80d6817e479a71c580cf3259028a47f2f"
+    },
+    {
+      "ruta": "LEEME.txt",
+      "bytes": 2746,
+      "sha256": "76d1738ea2313246c00ded2ae60c8b1ce979f68d25cbd1b5cd513053249bf272"
+    }
+  ]
+}

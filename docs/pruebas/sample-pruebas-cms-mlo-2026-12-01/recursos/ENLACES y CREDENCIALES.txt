@@ -1,0 +1,14 @@
+﻿ENLACES
+
+CMS https://mlo.1siete.tech
+Inicio de sesión: https://mlo.1siete.tech/login
+
+Administración de maestros: https://mlo.1siete.tech/admin/maestros
+
+
+Videos:
+BD claves y relaciones: https://www.youtube.com/watch?v=lr9p3YHVfJI
+BD consultas JOIN: https://www.youtube.com/watch?v=0BstRqp6Svg
+UI jerarquía visual: https://www.youtube.com/watch?v=_F4MTXXydWA
+UI formularios: https://www.youtube.com/watch?v=9KkbQIkJOu0
+

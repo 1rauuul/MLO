@@ -1,0 +1,131 @@
+﻿
+
+BD-1-E01 | Ordenar
+Enunciado: Ordena el diseño de una tabla desde los requisitos hasta su registro de prueba.
+Instrucciones: Coloca los elementos en el orden indicado por la consigna.
+Elementos en orden correcto:
+1. Identificar los datos del libro
+2. Definir columnas y tipos
+3. Elegir la clave primaria
+4. Crear la tabla
+5. Insertar un libro de prueba
+Solución: Identificar los datos del libro → Definir columnas y tipos → Elegir la clave primaria → Crear la tabla → Insertar un libro de prueba
+Explicación final: Primero se identifica la información; después se estructura, se identifica y se prueba.
+Añadir también un ejemplo resuelto: ACTIVADO
+Título del ejemplo: Ordenar en la biblioteca 1-1
+Pasos de solución:
+1. Qué debe hacer: Identifica los datos de la consigna: Ordena el diseño de una tabla desde los requisitos hasta su registro de prueba.
+   Por qué: La solución debe responder a la tarea concreta.
+2. Qué debe hacer: Aplica la solución: Identificar los datos del libro → Definir columnas y tipos → Elegir la clave primaria → Crear la tabla → Insertar un libro de prueba
+   Por qué: Primero se identifica la información; después se estructura, se identifica y se prueba.
+3. Qué debe hacer: Comprueba el resultado y explica la relación con la lección.
+   Por qué: Revisar cada elemento permite detectar respuestas intercambiadas o incompletas.
+Ayudas: Revisa el concepto en la lección del mismo subtema. | Comprueba cada elemento antes de finalizar.
+
+BD-1-E02 | Ordenar
+Enunciado: Ordena la creación de tablas cuando Prestamo depende de Ejemplar y Ejemplar depende de Libro.
+Instrucciones: Coloca los elementos en el orden indicado por la consigna.
+Elementos en orden correcto:
+1. Crear Libro
+2. Crear Ejemplar con referencia a Libro
+3. Crear Prestamo con referencia a Ejemplar
+Solución: Crear Libro → Crear Ejemplar con referencia a Libro → Crear Prestamo con referencia a Ejemplar
+Explicación final: Una clave foránea requiere que la tabla referenciada exista primero.
+Añadir también un ejemplo resuelto: ACTIVADO
+Título del ejemplo: Ordenar en la biblioteca 1-2
+Pasos de solución:
+1. Qué debe hacer: Identifica los datos de la consigna: Ordena la creación de tablas cuando Prestamo depende de Ejemplar y Ejemplar depende de Libro.
+   Por qué: La solución debe responder a la tarea concreta.
+2. Qué debe hacer: Aplica la solución: Crear Libro → Crear Ejemplar con referencia a Libro → Crear Prestamo con referencia a Ejemplar
+   Por qué: Una clave foránea requiere que la tabla referenciada exista primero.
+3. Qué debe hacer: Comprueba el resultado y explica la relación con la lección.
+   Por qué: Revisar cada elemento permite detectar respuestas intercambiadas o incompletas.
+Ayudas: Revisa el concepto en la lección del mismo subtema. | Comprueba cada elemento antes de finalizar.
+
+BD-1-E03 | Ordenar
+Enunciado: Ordena la eliminación de registros para respetar las referencias de este ejemplo.
+Instrucciones: Coloca los elementos en el orden indicado por la consigna.
+Elementos en orden correcto:
+1. Eliminar el préstamo del ejemplar
+2. Eliminar el ejemplar del libro
+3. Eliminar el libro
+Solución: Eliminar el préstamo del ejemplar → Eliminar el ejemplar del libro → Eliminar el libro
+Explicación final: Los registros dependientes se retiran antes que sus referencias cuando no hay borrado en cascada.
+Añadir también un ejemplo resuelto: ACTIVADO
+Título del ejemplo: Ordenar en la biblioteca 1-3
+Pasos de solución:
+1. Qué debe hacer: Identifica los datos de la consigna: Ordena la eliminación de registros para respetar las referencias de este ejemplo.
+   Por qué: La solución debe responder a la tarea concreta.
+2. Qué debe hacer: Aplica la solución: Eliminar el préstamo del ejemplar → Eliminar el ejemplar del libro → Eliminar el libro
+   Por qué: Los registros dependientes se retiran antes que sus referencias cuando no hay borrado en cascada.
+3. Qué debe hacer: Comprueba el resultado y explica la relación con la lección.
+   Por qué: Revisar cada elemento permite detectar respuestas intercambiadas o incompletas.
+Ayudas: Revisa el concepto en la lección del mismo subtema. | Comprueba cada elemento antes de finalizar.
+
+BD-1-E04 | Completar
+Enunciado: Completa las oraciones con los conceptos correctos.
+Instrucciones: Marca en el editor como respuestas las palabras indicadas entre llaves dobles.
+Oraciones (las llaves dobles indican las palabras que debes marcar; no se pegan como llaves en el editor):
+Una {{fila}} representa un registro.
+Una {{columna}} representa un atributo.
+Palabras adicionales: pantalla, carpeta
+Solución: fila; columna
+Explicación final: Fila es un registro y columna es un dato del mismo tipo.
+
+BD-1-E05 | Completar
+Enunciado: Completa las oraciones con los conceptos correctos.
+Instrucciones: Marca en el editor como respuestas las palabras indicadas entre llaves dobles.
+Oraciones (las llaves dobles indican las palabras que debes marcar; no se pegan como llaves en el editor):
+La clave {{primaria}} identifica de forma única un registro.
+La clave {{foranea}} referencia una clave de otra tabla.
+Palabras adicionales: visual, temporal
+Solución: primaria; foranea
+Explicación final: Las claves permiten identificar y relacionar registros; se utiliza foranea sin acento como palabra de la actividad.
+
+BD-1-E06 | Completar
+Enunciado: Completa las oraciones con los conceptos correctos.
+Instrucciones: Marca en el editor como respuestas las palabras indicadas entre llaves dobles.
+Oraciones (las llaves dobles indican las palabras que debes marcar; no se pegan como llaves en el editor):
+Separar datos repetidos ayuda a la {{normalizacion}}.
+La integridad {{referencial}} evita referencias inexistentes.
+Palabras adicionales: animacion, decorativa
+Solución: normalizacion; referencial
+Explicación final: La normalización reduce redundancia; la integridad referencial mantiene relaciones válidas.
+
+BD-1-E07 | Relacionar
+Enunciado: Relaciona cada concepto con su definición.
+Instrucciones: Une cada elemento con una sola correspondencia correcta.
+Pares correctos:
+Libro | Obra descrita por título e ISBN
+Ejemplar | Copia física de un libro
+Prestamo | Registro de entrega y devolución
+Solución: Libro = Obra descrita por título e ISBN; Ejemplar = Copia física de un libro; Prestamo = Registro de entrega y devolución
+Explicación final: Una obra puede tener varias copias y cada préstamo corresponde a una copia.
+
+BD-1-E08 | Relacionar
+Enunciado: Relaciona cada concepto con su definición.
+Instrucciones: Une cada elemento con una sola correspondencia correcta.
+Pares correctos:
+Clave primaria | Identificador único del registro
+Clave foránea | Referencia a otra tabla
+Restricción NOT NULL | Obliga a proporcionar un valor
+Solución: Clave primaria = Identificador único del registro; Clave foránea = Referencia a otra tabla; Restricción NOT NULL = Obliga a proporcionar un valor
+Explicación final: Cada restricción cumple una función diferente de integridad.
+
+BD-1-E09 | Crucigrama
+Enunciado: Resuelve el crucigrama de conceptos.
+Instrucciones: Escribe las palabras en mayúsculas, sin espacios ni acentos.
+Cuadrícula: 5 filas x 5 columnas. Posiciones del CMS desde 1.
+TABLA | Pista: Estructura que agrupa registros | Fila 4 | Columna 1 | Horizontal
+FILA | Pista: Registro horizontal de una tabla | Fila 1 | Columna 2 | Vertical
+Solución: TABLA; FILA
+Explicación final: TABLA y FILA comparten una letra en la cuadrícula.
+
+BD-1-E10 | Crucigrama
+Enunciado: Resuelve el crucigrama de conceptos.
+Instrucciones: Escribe las palabras en mayúsculas, sin espacios ni acentos.
+Cuadrícula: 5 filas x 5 columnas. Posiciones del CMS desde 1.
+CLAVE | Pista: Atributo identificador o de referencia | Fila 3 | Columna 1 | Horizontal
+VALOR | Pista: Dato guardado en una celda | Fila 1 | Columna 2 | Vertical
+Solución: CLAVE; VALOR
+Explicación final: Una clave usa valores para identificar o relacionar registros.

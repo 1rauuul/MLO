@@ -1,0 +1,18 @@
+﻿SAMPLE Diseño de interfaces de usuario para escritorio
+Descripción: Diseña el catálogo y el formulario de una biblioteca con jerarquía visual, componentes y criterios de accesibilidad.
+Nivel: Fundamental
+Cargar contenido base: DESACTIVADO
+Grupos nuevos: UI SAMPLE A y UI SAMPLE B
+Sustituye SAMPLE por la fecha o identificador de la ejecución para no mezclar pruebas.
+
+Unidad 1: Fundamentos visuales | Color Violeta
+Subtema 1.1: Jerarquía y composición
+Subtema 1.2: Componentes y consistencia
+Unidad 2: Interacción y accesibilidad | Color Ámbar
+Subtema 2.1: Formularios y estados
+Subtema 2.2: Evaluación de interfaces
+
+Destino: todas las lecciones principales, ejemplos, ejercicios y evaluaciones van al grupo A.
+Bienvenida compartida: crear una lección adicional de bienvenida para A y B; B solo recibe esa bienvenida.
+No copiar bancos ni evaluaciones a B. Esto permite comprobar el aislamiento.
+Las actividades se concentran en 1.1 y 2.1. Los subtemas 1.2 y 2.2 tienen lección y no requieren un recorrido de diez actividades.

@@ -1,0 +1,22 @@
+﻿UI-L03 | Diseñar el formulario de préstamo
+Destino: grupo A, subtema 2.1
+
+CONTENIDO PARA COPIAR
+
+El formulario debe solicitar los datos que permiten registrar un préstamo: usuario y ejemplar disponible. Cada campo necesita una etiqueta clara. El marcador de posición puede ayudar con un ejemplo, pero no sustituye la etiqueta.
+
+La validación debe conservar los datos válidos y señalar el campo que requiere corrección. Selecciona un ejemplar disponible comunica una acción concreta; Error no explica qué debe cambiar el usuario.
+
+Al enviar, el estado de carga indica que la operación sigue pendiente. La interfaz debe evitar envíos duplicados y mostrar una confirmación cuando termine. Si ocurre un error de conexión, el usuario necesita saber que la operación no se completó o que debe comprobar su estado.
+
+Recorrido: seleccionar usuario, seleccionar ejemplar, revisar la información y confirmar. El resultado esperado es una confirmación con los datos del préstamo.
+
+Síntesis: etiquetas visibles, validación concreta y confirmación forman parte de la tarea.
+
+Imagen: recursos/UI-IMG02-formulario.png
+Texto alternativo: Formulario de préstamo con validación junto al campo.
+Pie de imagen: Formulario de préstamo con validación junto al campo.
+
+Video: https://www.youtube.com/watch?v=9KkbQIkJOu0
+Título del bloque: Diseñar el formulario de préstamo
+Después del video: escribe qué concepto del recurso se aplica al caso de la biblioteca.

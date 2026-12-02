@@ -1,0 +1,18 @@
+﻿UI-L02 | Tipografía color y componentes consistentes
+Destino: grupo A, subtema 1.2
+
+CONTENIDO PARA COPIAR
+
+La jerarquía tipográfica expresa la relación entre página, sección y detalle. El título de página debe ser reconocible; los títulos de tarjeta deben compartir tamaño y peso; el texto de apoyo no debe competir con la información principal.
+
+El color puede comunicar disponibilidad o estado, pero debe acompañarse de palabras o símbolos comprensibles. Una etiqueta Disponible evita depender únicamente de un punto verde. Los mensajes de error deben explicar qué ocurrió y cómo continuar.
+
+Un componente reúne reglas reutilizables: un campo mantiene etiqueta, control y mensaje; una tarjeta conserva estructura y espaciado; un botón muestra sus estados normal, de carga o deshabilitado.
+
+Comprobación: compara dos tarjetas del catálogo. Ambas deben colocar el título, la disponibilidad y la acción en posiciones coherentes. Los controles equivalentes deben responder de la misma manera.
+
+Síntesis: reutilizar patrones ayuda a predecir cómo funciona cada pantalla.
+
+Video: https://www.youtube.com/watch?v=_F4MTXXydWA
+Título del bloque: Tipografía color y componentes consistentes
+Después del video: escribe qué concepto del recurso se aplica al caso de la biblioteca.

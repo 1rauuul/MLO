@@ -1,0 +1,23 @@
+﻿{
+  "courses": [
+    {
+      "key": "BD",
+      "lessons": 5,
+      "examples": 20,
+      "exercises": 20,
+      "questions": 28,
+      "evaluations": 2
+    },
+    {
+      "key": "UI",
+      "lessons": 5,
+      "examples": 20,
+      "exercises": 20,
+      "questions": 28,
+      "evaluations": 2
+    }
+  ],
+  "images": 4,
+  "videos": 4,
+  "cases": 22
+}
