@@ -5,15 +5,19 @@ import { applyStagedClassReleases } from '@/shared/services/content/classSync';
 
 export interface StagedApplyResult {
   failed: string[];
+  failedCourses: string[];
+  failedClasses: string[];
 }
 
 /** Aplica en orden los releases de curso y de clase ya descargados. */
 export async function applyPendingContent(db: SQLiteDatabase): Promise<StagedApplyResult> {
   const courses = await applyStoredV3Content(db);
-  if (courses.failed.length > 0) {
-    return courses;
-  }
-  return applyStagedClassReleases(db);
+  const classes = await applyStagedClassReleases(db);
+  return {
+    failed: [...courses.failed, ...classes.failed],
+    failedCourses: courses.failed,
+    failedClasses: classes.failed,
+  };
 }
 
 /**

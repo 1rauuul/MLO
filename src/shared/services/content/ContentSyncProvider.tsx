@@ -34,6 +34,7 @@ export interface ContentSyncValue {
   applying: boolean;
   updated: boolean;
   blocked: boolean;
+  error: string | null;
   checkNow: () => Promise<void>;
   applyUpdate: () => Promise<void>;
   dismissUpdate: () => void;
@@ -47,6 +48,7 @@ const noSync: ContentSyncValue = {
   applying: false,
   updated: false,
   blocked: false,
+  error: null,
   checkNow: async () => {},
   applyUpdate: async () => {},
   dismissUpdate: () => {},
@@ -67,6 +69,7 @@ export function ContentSyncProvider({ children }: { children: ReactNode }) {
   const [updateAvailable, setUpdateAvailable] = useState(false);
   const [applying, setApplying] = useState(false);
   const [updated, setUpdated] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [active, setActive] = useState(
     AppState.currentState !== 'background' && AppState.currentState !== 'inactive',
   );
@@ -159,16 +162,25 @@ export function ContentSyncProvider({ children }: { children: ReactNode }) {
     }
     applyingRef.current = true;
     setApplying(true);
+    setError(null);
     try {
       const result = await applyPendingContent(db);
       if (result.failed.length === 0) {
         pendingApplyRef.current = false;
         setUpdateAvailable(false);
         setUpdated(true);
-      } else if (__DEV__) {
-        console.warn('[content] actualización incompleta', result.failed);
+      } else {
+        setUpdateAvailable(true);
+        setError(
+          'No se pudo actualizar todo el contenido. Se aplicó lo disponible; inténtalo de nuevo.',
+        );
+        if (__DEV__) {
+          console.warn('[content] actualización incompleta', result.failed);
+        }
       }
     } catch (caught) {
+      setUpdateAvailable(true);
+      setError('No se pudo actualizar el contenido. Revisa la conexión e inténtalo de nuevo.');
       if (__DEV__) {
         console.warn('[content] no se pudo aplicar el contenido', caught);
       }
@@ -180,6 +192,7 @@ export function ContentSyncProvider({ children }: { children: ReactNode }) {
 
   const dismissUpdate = useCallback(() => {
     setUpdateAvailable(false);
+    setError(null);
   }, []);
 
   useEffect(() => {
@@ -229,11 +242,12 @@ export function ContentSyncProvider({ children }: { children: ReactNode }) {
       applying,
       updated,
       blocked,
+      error,
       checkNow,
       applyUpdate,
       dismissUpdate,
     }),
-    [checking, updateAvailable, applying, updated, blocked, checkNow, applyUpdate, dismissUpdate],
+    [checking, updateAvailable, applying, updated, blocked, error, checkNow, applyUpdate, dismissUpdate],
   );
 
   return <ContentSyncContext.Provider value={value}>{children}</ContentSyncContext.Provider>;

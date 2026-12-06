@@ -12,6 +12,8 @@ interface ConfirmModalProps {
   /** `null` oculta el botón de cancelar (diálogo informativo). */
   cancelLabel?: string | null;
   destructive?: boolean;
+  busy?: boolean;
+  error?: string | null;
   onConfirm: () => void;
   onCancel?: () => void;
 }
@@ -23,6 +25,8 @@ export function ConfirmModal({
   confirmLabel = 'Salir',
   cancelLabel = 'Cancelar',
   destructive,
+  busy = false,
+  error,
   onConfirm,
   onCancel,
 }: ConfirmModalProps) {
@@ -39,14 +43,29 @@ export function ConfirmModal({
           <AppText variant="small" style={{ marginTop: spacing.xs }}>
             {message}
           </AppText>
+          {error ? (
+            <AppText
+              variant="small"
+              color={colors.danger}
+              accessibilityLiveRegion="assertive"
+              style={{ marginTop: spacing.sm }}>
+              {error}
+            </AppText>
+          ) : null}
           <View style={{ gap: spacing.sm, marginTop: spacing.lg }}>
             <PrimaryButton
-              label={confirmLabel}
+              label={busy ? 'Actualizando…' : confirmLabel}
               onPress={onConfirm}
+              disabled={busy}
+              loading={busy}
               style={destructive ? { backgroundColor: colors.dangerStrong } : undefined}
             />
             {cancelLabel !== null ? (
-              <SecondaryButton label={cancelLabel} onPress={onCancel ?? onConfirm} />
+              <SecondaryButton
+                label={cancelLabel}
+                onPress={onCancel ?? onConfirm}
+                disabled={busy}
+              />
             ) : null}
           </View>
         </View>

@@ -32,6 +32,7 @@ jest.mock('@/features/classes/model/classRepository', () => ({
   updateClassMetadata: jest.fn(async () => {}),
 }));
 jest.mock('@/shared/services/content/applyV3Content', () => ({
+  applyStoredV3Content: jest.fn(async () => ({ failed: [] })),
   applyV3GroupRelease: jest.fn(async () => {}),
 }));
 jest.mock('@/shared/services/content/coursesV3', () => ({
@@ -299,9 +300,31 @@ describe('stageClassRelease y applyStagedClassReleases', () => {
         release_v3: JSON.stringify(release),
       },
     ]);
-    const applyDb = { getAllAsync } as unknown as SQLiteDatabase;
+    const getFirstAsync = jest.fn(async () => ({
+      version: String(release.courseRef.version),
+      hash: release.courseRef.hash,
+      applied_hash: release.courseRef.hash,
+    }));
+    const applyDb = { getAllAsync, getFirstAsync } as unknown as SQLiteDatabase;
 
     await expect(applyStagedClassReleases(applyDb)).resolves.toEqual({ failed: [] });
     expect(mockApply).toHaveBeenCalledWith(applyDb, release, 'class-demo');
+  });
+
+  it('no aplica el grupo si el curso padre no está aplicado', async () => {
+    const getAllAsync = jest.fn(async () => [
+      {
+        class_id: 'class-demo',
+        course_catalog_id: 'demo',
+        release_v3: JSON.stringify(release),
+      },
+    ]);
+    const getFirstAsync = jest.fn(async () => null);
+    const applyDb = { getAllAsync, getFirstAsync } as unknown as SQLiteDatabase;
+
+    await expect(applyStagedClassReleases(applyDb)).resolves.toEqual({
+      failed: ['class-demo'],
+    });
+    expect(mockApply).not.toHaveBeenCalled();
   });
 });

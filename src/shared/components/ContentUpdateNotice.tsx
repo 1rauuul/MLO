@@ -10,7 +10,7 @@ import { useTheme } from '@/shared/theme/ThemeProvider';
 
 /** Modal de confirmación y aviso breve de actualización. */
 export function ContentUpdateNotice() {
-  const { updateAvailable, applying, updated, blocked, applyUpdate, dismissUpdate } =
+  const { updateAvailable, applying, updated, blocked, error, applyUpdate, dismissUpdate } =
     useContentSync();
   const { colors, radius, spacing } = useTheme();
   const insets = useSafeAreaInsets();
@@ -18,11 +18,13 @@ export function ContentUpdateNotice() {
   return (
     <>
       <ConfirmModal
-        visible={updateAvailable && !blocked && !applying}
+        visible={updateAvailable && !blocked}
         title="Contenido nuevo disponible"
         message="Hay una actualización de contenido. Puedes aplicarla ahora o continuar y verla más tarde."
         confirmLabel="Actualizar ahora"
         cancelLabel="Más tarde"
+        busy={applying}
+        error={error}
         onConfirm={() => void applyUpdate()}
         onCancel={dismissUpdate}
       />

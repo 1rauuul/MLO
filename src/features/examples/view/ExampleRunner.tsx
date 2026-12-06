@@ -152,6 +152,12 @@ export function ExampleRunner({
     <View>
       {header}
 
+      {example?.prompt.trim() && example.prompt.trim() !== title.trim() ? (
+        <AppText variant="small" color={colors.muted} style={styles.consigna}>
+          {example.prompt}
+        </AppText>
+      ) : null}
+
       <AppText variant="small" color={colors.muted} style={styles.hint}>
         Resuélvelo tú; si te atoras, usa una pista (no te da la respuesta).
       </AppText>
@@ -240,6 +246,7 @@ const styles = StyleSheet.create({
   cell: { flex: 1, lineHeight: 18 },
   justified: { textAlign: 'justify' },
   hint: { lineHeight: 18 },
+  consigna: { lineHeight: 18, marginBottom: 8 },
   hintBox: { padding: 12 },
   controls: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   control: { flexGrow: 1, flexBasis: '46%', minWidth: 130, borderWidth: 1 },

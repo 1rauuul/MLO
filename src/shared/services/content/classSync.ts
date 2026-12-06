@@ -7,7 +7,10 @@ import {
   selectClassSyncState,
   updateClassMetadata,
 } from '@/features/classes/model/classRepository';
-import { applyV3GroupRelease } from '@/shared/services/content/applyV3Content';
+import {
+  applyStoredV3Content,
+  applyV3GroupRelease,
+} from '@/shared/services/content/applyV3Content';
 import { fetchGroupRelease, parseGroupRelease, registerJoinedCourse } from '@/shared/services/content/coursesV3';
 import { cacheMediaInGroupRelease } from '@/shared/services/content/mediaCache';
 import { fetchClassPreview } from '@/shared/services/content/remoteContent';
@@ -101,6 +104,10 @@ export async function stageClassContent(
       );
       changed = staged.changed || changed;
       if (staged.initial) {
+        // El release de grupo referencia el manifiesto del curso padre. En el
+        // primer join no hay una actualización que confirmar, así que aplicamos
+        // el curso antes de exponer el contenido del grupo.
+        await applyStoredV3Content(db, membership.courseCatalogId);
         const applied = await applyStagedClassReleases(db, membership.classId);
         failed.push(...applied.failed);
       }
@@ -174,6 +181,31 @@ export interface ClassApplyResult {
   failed: string[];
 }
 
+async function hasParentCourseRef(
+  db: SQLiteDatabase,
+  catalogId: string,
+  courseRef: { version: number; hash: string },
+): Promise<boolean> {
+  // El curso base no se descarga como manifiesto en la app.
+  if (catalogId === 'base') return true;
+  const row = await db.getFirstAsync<{
+    version: string;
+    hash: string;
+    applied_hash: string | null;
+  }>(
+    `SELECT version, hash, applied_hash
+       FROM remote_courses
+      WHERE catalog_id = ?`,
+    catalogId,
+  );
+  return Boolean(
+    row &&
+      row.applied_hash === row.hash &&
+      row.hash === courseRef.hash &&
+      Number(row.version) === courseRef.version,
+  );
+}
+
 /** Aplica los releases v3 ya descargados cuya hash no es la aplicada. */
 export async function applyStagedClassReleases(
   db: SQLiteDatabase,
@@ -209,6 +241,15 @@ export async function applyStagedClassReleases(
     try {
       const parsed: unknown = JSON.parse(row.release_v3);
       const release = parseGroupRelease(parsed, row.course_catalog_id);
+      if (!(await hasParentCourseRef(db, row.course_catalog_id, release.courseRef))) {
+        failed.push(row.class_id);
+        if (__DEV__) {
+          console.warn(
+            `[classes] ${row.class_id} espera el curso ${row.course_catalog_id} v${release.courseRef.version}`,
+          );
+        }
+        continue;
+      }
       await applyV3GroupRelease(db, release, row.class_id);
     } catch (caught) {
       failed.push(row.class_id);

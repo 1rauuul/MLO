@@ -82,7 +82,11 @@ beforeEach(() => {
   mockRefreshCourseList.mockResolvedValue(false);
   mockStageClassContent.mockResolvedValue({ changed: false, failed: [] });
   mockHasPendingContent.mockResolvedValue(false);
-  mockApplyPendingContent.mockResolvedValue({ failed: [] });
+  mockApplyPendingContent.mockResolvedValue({
+    failed: [],
+    failedCourses: [],
+    failedClasses: [],
+  });
 });
 
 afterEach(() => {

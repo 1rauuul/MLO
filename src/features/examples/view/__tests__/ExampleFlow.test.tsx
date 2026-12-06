@@ -196,6 +196,29 @@ describe('Ejemplos sequential flow', () => {
     expect(getByText('Pista 1: Pista curada')).toBeTruthy();
   });
 
+  it('muestra la consigna del ejemplo solo en la fase de acompañamiento', () => {
+    const consigna = 'Aplica la regla de precedencia en este caso.';
+    mockEngine = {
+      ...makeEngine([firstExercise], 0),
+      currentExample: {
+        id: 'ex-1',
+        lessonId: 'lesson-2',
+        type: 'fill',
+        title: 'Ejemplo propio',
+        prompt: consigna,
+        config: {},
+        steps: [{ text: 'Paso curado', why: 'Razón curada' }],
+        hints: [],
+        explanation: '',
+      },
+    };
+    const { getByRole, queryByText, getByText } = render(<ExamplesScreen />);
+
+    expect(queryByText(consigna)).toBeNull();
+    fireEvent.press(getByRole('button', { name: 'Ahora inténtalo tú' }));
+    expect(getByText(consigna)).toBeTruthy();
+  });
+
   it('revela pistas con Ver pista', () => {
     const { getByRole, getByText } = render(<ExamplesScreen />);
 

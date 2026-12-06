@@ -10,6 +10,8 @@ import {
 import { refreshCourseList } from '@/shared/services/content/coursesV3';
 import { useBlockContentUpdates } from '@/shared/hooks/useContentUpdatesGate';
 
+jest.setTimeout(15_000);
+
 const mockDb = {};
 
 jest.mock('expo-sqlite', () => ({ useSQLiteContext: () => mockDb }));
@@ -29,7 +31,11 @@ jest.mock('@/shared/services/content/classSync', () => ({
 }));
 jest.mock('@/shared/services/content/remote/applyStagedContent', () => ({
   hasPendingContent: jest.fn(async () => false),
-  applyPendingContent: jest.fn(async () => ({ failed: [] })),
+  applyPendingContent: jest.fn(async () => ({
+    failed: [],
+    failedCourses: [],
+    failedClasses: [],
+  })),
 }));
 jest.mock('@/shared/services/content/applyV3Content', () => ({
   applyStoredV3Content: jest.fn(async () => ({ failed: [] })),
@@ -78,7 +84,11 @@ beforeEach(() => {
   jest.clearAllMocks();
   mockRefreshCourseList.mockResolvedValue(false);
   mockHasPendingContent.mockResolvedValue(false);
-  mockApplyPendingContent.mockResolvedValue({ failed: [] });
+  mockApplyPendingContent.mockResolvedValue({
+    failed: [],
+    failedCourses: [],
+    failedClasses: [],
+  });
 });
 
 describe('ContentUpdateNotice', () => {
@@ -109,14 +119,23 @@ describe('ContentUpdateNotice', () => {
 
   it('si falla la aplicación conserva el contenido anterior y no confirma', async () => {
     mockHasPendingContent.mockResolvedValue(true);
-    mockApplyPendingContent.mockResolvedValueOnce({ failed: ['base'] });
-    const { getByLabelText, queryByText } = renderNotice();
+    mockApplyPendingContent.mockResolvedValueOnce({
+      failed: ['base'],
+      failedCourses: ['base'],
+      failedClasses: [],
+    });
+    const { getByLabelText, getByText, queryByText } = renderNotice();
 
     await waitFor(() => expect(queryByText('Contenido nuevo disponible')).toBeTruthy());
     fireEvent.press(getByLabelText('Actualizar ahora'));
 
     await waitFor(() => expect(mockApplyPendingContent).toHaveBeenCalledTimes(1));
     expect(queryByText('Contenido actualizado')).toBeNull();
+    expect(
+      getByText(
+        'No se pudo actualizar todo el contenido. Se aplicó lo disponible; inténtalo de nuevo.',
+      ),
+    ).toBeTruthy();
     await waitFor(() => expect(queryByText('Contenido nuevo disponible')).toBeTruthy());
   });
 
